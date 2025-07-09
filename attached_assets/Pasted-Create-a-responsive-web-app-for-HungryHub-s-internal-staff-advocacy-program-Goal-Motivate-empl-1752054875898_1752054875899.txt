@@ -1,0 +1,81 @@
+Create a responsive web app for HungryHub's internal staff advocacy program.
+
+🧩 Goal:
+Motivate employees to post on TikTok or Instagram about HungryHub restaurant experiences. The site should support weekly preset content challenges, allow staff to create their own content ideas, and show guaranteed + bonus rewards. It should also include a leaderboard for individuals and teams.
+
+📄 Pages to Build:
+
+1. **Homepage**
+   - Header: HungryHub logo + navigation (Home | Leaderboard | Submit Post | Resources)
+   - Hero section: "🎉 Turn Your Foodie Life Into Free Meals!"
+   - Weekly Highlight: “This Week’s Challenge”
+     - Challenge name, short description, requirements
+     - Rewards (e.g., ฿100 credit for posting, bonus for viral posts)
+     - CTA button: “Join This Challenge”
+   - Leaderboard preview (Top 5 individuals)
+   - Department leaderboard preview (Top 3 teams)
+
+2. **Leaderboard Page**
+   - Show top individual contributors by:
+     - Most posts
+     - Total views
+     - Bonus wins
+   - Team Leaderboard:
+     - Show combined team score (Marketing, Sales, Tech, etc.)
+     - Department of the Month badge
+   - Filter by Week / Month
+
+3. **Submit Post Page**
+   - Form Fields:
+     - Name
+     - Department
+     - TikTok or IG Link
+     - Challenge Type:
+       - 🔘 Preset Challenge (Dropdown: Buffet Reaction, Date Night, Booking Tips, Hidden Gem)
+       - 🔘 Create Your Own (Input field to describe idea)
+   - Checkbox confirmation:
+     - ✅ I tagged @HungryHub and used the hashtag #HungryHubStaffUGC
+   - Button: “Submit My Post”
+   - On submission: store post in list (MVP = localStorage or Firebase-ready)
+
+4. **Resources Page**
+   - Example posts (image or video thumbnails)
+   - Downloadable logo & asset pack
+   - Content creation tips
+   - Link to TikTok trending sounds
+   - Creative inspiration section (e.g., best performing past posts)
+
+5. **Rewards Page**
+   - 📋 Table of Guaranteed Rewards:
+     - Post = ฿100 credit
+     - Story = ฿50 credit
+     - Use trending audio = Double credit
+     - 3 posts in a month = Free meal
+   - 🎁 Bonus Rewards:
+     - 5K+ views = free dinner
+     - 50+ comments = boba drop
+     - Most creative = surprise box
+   - 🧑‍🤝‍🧑 Team Rewards (internal only)
+     - Most posts by team = team lunch
+     - Most combined views = snack drop
+     - Winning team raffle = staycation
+
+🎨 Design:
+- Follow HungryHub app design cues
+- Use warm color palette: red (#D62828), beige (#FFF3E2), black text
+- Clean Airbnb-style layout
+- Friendly rounded buttons, emoji icons
+- Mobile-first responsive UI
+
+📦 Tech Stack:
+- HTML/CSS/JS or React
+- Use localStorage for MVP data OR Firebase if possible
+- Structure app in modular components (challenge card, leaderboard table, post form)
+
+💡 Bonus:
+- On the homepage, show a rotating spotlight for:
+   - “Advocate of the Week”
+   - “Creative Post of the Month”
+   - “Top Team This Week”
+
+Build this as a functional MVP ready to deploy internally and easy to scale later for consumer use.

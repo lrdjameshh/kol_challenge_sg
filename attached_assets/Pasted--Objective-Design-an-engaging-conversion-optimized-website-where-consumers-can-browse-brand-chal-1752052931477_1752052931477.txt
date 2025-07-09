@@ -1,0 +1,121 @@
+💡 Objective: Design an engaging, conversion-optimized website where consumers can browse brand challenges, participate, earn rewards, and track their progress.
+
+🖥️ Website Structure & Layout
+1️⃣ Homepage – Engaging, Minimalist, and Gamified
+
+Header:
+
+Clean logo & search bar
+
+“🔍 Find brand challenges” (search function)
+
+Call-to-action (CTA): “Sign up & start earning!”
+
+Hero Section (Above the Fold):
+
+Bold Headline: "Turn Your Social Media into Cash & Rewards!"
+
+Subtext: "Post, Tag, Earn. Get discounts & cashback from your favorite brands by sharing your content."
+
+Main CTA Button: “Join & Start Earning”
+
+Dynamic Brand Challenge Feed (Live, Updating in Real-Time)
+
+Users see 5 featured brand challenges (e.g., Nike, Sephora, Apple, Starbucks, H&M).
+
+Thumbnail images & quick rewards preview (e.g., “Post a story, earn $5 credit”).
+
+Filters: “💰 High Rewards,” “🔥 Trending Challenges,” “📸 Best for Instagram,” “🎥 Video Challenges.”
+
+Social Proof Section (Trust-Building)
+
+“👥 500K+ Users Have Earned Rewards”
+
+Featured user-generated content (UGC) slideshow
+
+Testimonials: “I got a free Starbucks drink just for posting my coffee!”
+
+2️⃣ Challenge Page (For Each Brand)
+🔹 Example: Nike’s Challenge Page
+
+Challenge Title: "Show Off Your Nike Kicks & Earn 10% Off!"
+
+Visual: Carousel of UGC posts from previous participants.
+
+Steps to Participate (Simple, Numbered List):
+
+Take a photo wearing your Nike sneakers.
+
+Post it on Instagram with #NikeLoyalty & tag @Nike.
+
+Submit your post via our platform & get your reward!
+
+Reward Breakdown:
+
+✅ Photo Post: 10% discount
+
+✅ Video Post: $5 cashback
+
+✅ Story Mention: 50 bonus points
+
+Leaderboard Section:
+
+“🔥 Top Earners This Week” (Gamification)
+
+Users ranked based on participation & engagement.
+
+CTA Button: “Join This Challenge Now”
+
+3️⃣ User Dashboard (Post & Track Rewards)
+
+Personalized Welcome:
+
+“Welcome, [Username]! You’ve earned $35 in rewards!”
+
+“🎯 Your Next Goal: Earn $50 & Unlock VIP Status.”
+
+Rewards Wallet (Shows All Earnings & Cashback)
+
+💰 Balance: $35
+
+🎟️ Redeemable Rewards: Nike (10% Off), Starbucks ($5 Gift Card)
+
+Past Participation History (Keep Users Engaged)
+
+✅ Nike UGC Post → Rewarded
+
+✅ Sephora Review → Pending
+
+⏳ H&M Story → Processing
+
+Quick “Post Again” CTA to Encourage Recurring Engagement
+
+4️⃣ Discover Page – Multi-Brand Challenges in One Place
+
+“🔥 Featured Challenges” Section
+
+Example: Starbucks: “Post your drink, get a free one!”
+
+Example: Sephora: “Review a product, earn points.”
+
+Example: H&M: “Share your outfit, win a gift card.”
+
+Filter by Social Platform (Instagram, TikTok, Facebook, Twitter, YouTube, Blog).
+
+Filter by Reward Type (Cashback, Discounts, Gift Cards, VIP Access).
+
+5️⃣ FAQ & Support Page (For Trust & Clarity)
+🔹 Common Questions Answered Simply:
+
+“How do I earn rewards?” → Post content, tag brands, get rewarded!
+
+“Is this legit?” → Yes! We partner with top brands & process rewards automatically.
+
+“How long does it take to get paid?” → Instant for discounts, 24h for cashback.
+
+🎨 Design Style & Aesthetic
+✅ Modern, Clean UI (Think Airbnb, Duolingo)
+✅ Soft Colors & Playful Icons (Gamified feel)
+✅ Big Buttons & Simple Navigation (Mobile-first design)
+✅ Dynamic Feeds & AI Personalization (Auto-recommend challenges based on behavior)
+
