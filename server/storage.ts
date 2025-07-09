@@ -155,6 +155,7 @@ export class MemStorage implements IStorage {
         views: 45200,
         earnings: 200,
         createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+        customDescription: null,
       },
       {
         userId: 2,
@@ -166,6 +167,7 @@ export class MemStorage implements IStorage {
         views: 0,
         earnings: 0,
         createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+        customDescription: null,
       },
     ];
 
@@ -229,7 +231,11 @@ export class MemStorage implements IStorage {
 
   async createChallenge(insertChallenge: InsertChallenge): Promise<Challenge> {
     const id = this.currentChallengeId++;
-    const challenge: Challenge = { id, ...insertChallenge };
+    const challenge: Challenge = { 
+      id, 
+      ...insertChallenge,
+      endDate: new Date(insertChallenge.endDate)
+    };
     this.challenges.set(id, challenge);
     return challenge;
   }
@@ -256,6 +262,8 @@ export class MemStorage implements IStorage {
     const post: Post = {
       id,
       ...insertPost,
+      challengeId: insertPost.challengeId || null,
+      customDescription: insertPost.customDescription || null,
       status: "pending",
       views: 0,
       earnings: 0,

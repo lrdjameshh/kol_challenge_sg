@@ -9,7 +9,8 @@ interface ChallengeCardProps {
 }
 
 export default function ChallengeCard({ challenge, onJoin }: ChallengeCardProps) {
-  const daysLeft = Math.ceil((challenge.endDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  const endDate = new Date(challenge.endDate);
+  const daysLeft = Math.ceil((endDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
   
   return (
     <Card className="shadow-lg">
