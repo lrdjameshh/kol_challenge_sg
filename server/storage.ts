@@ -133,6 +133,33 @@ export class MemStorage implements IStorage {
         isActive: 1,
         endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days from now
       },
+      {
+        name: "Foodie Challenge Series",
+        description: "Create engaging food challenge content featuring HungryHub partner restaurants.",
+        type: "preset",
+        requirements: ["Feature spicy food challenge or eating contest", "Show genuine reactions", "Tag restaurant partner"],
+        rewards: { "TikTok Post": 250, "Instagram Post": 200, "Story mention": 100 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000), // 21 days from now
+      },
+      {
+        name: "Behind the Scenes",
+        description: "Show the kitchen magic and staff interactions at HungryHub restaurants.",
+        type: "preset",
+        requirements: ["Get permission from restaurant", "Show cooking process or staff interactions", "Highlight restaurant atmosphere"],
+        rewards: { "TikTok Post": 300, "Instagram Post": 250, "Story mention": 125 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 28 * 24 * 60 * 60 * 1000), // 28 days from now
+      },
+      {
+        name: "Group Dining Experience",
+        description: "Showcase group dining experiences and social moments at restaurants.",
+        type: "preset",
+        requirements: ["Feature group of 3+ people", "Show sharing dishes or celebrations", "Demonstrate booking for groups"],
+        rewards: { "TikTok Post": 220, "Instagram Post": 180, "Story mention": 90 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 35 * 24 * 60 * 60 * 1000), // 35 days from now
+      },
     ];
 
     challengeData.forEach(challenge => {

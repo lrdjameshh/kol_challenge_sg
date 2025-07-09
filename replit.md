@@ -4,6 +4,19 @@
 
 This is a responsive web application for HungryHub's internal staff advocacy program. The app motivates employees to post on TikTok and Instagram about HungryHub restaurant experiences through weekly challenges, leaderboards, and rewards.
 
+## Recent Changes
+
+**July 9, 2025 - Enhanced Challenges and Rewards**
+- Added 3 new creative challenge templates:
+  - Foodie Challenge Series (spicy food challenges, eating contests)
+  - Behind the Scenes (kitchen magic, staff interactions)
+  - Group Dining Experience (group bookings, social moments)
+- Updated comprehensive reward structure with two categories:
+  - Person-based rewards: Bubble tea, restaurant meals, cash-back, rooftop access, gift cards, surprise boxes, free subscriptions, extra day off, spa experiences
+  - Team-based rewards: Team subscriptions, team recognition, team lunches, snack selection, team cash-back, staycations, restaurant partnerships
+- Improved rewards page layout with 4-column grid for better mobile display
+- Added informational banner explaining the new reward system
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

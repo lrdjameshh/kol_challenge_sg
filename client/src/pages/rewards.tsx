@@ -37,48 +37,121 @@ export default function Rewards() {
     }
   ];
 
-  const bonusRewards = [
+  const personalRewards = [
     {
-      emoji: "🔥",
-      title: "Viral Post",
-      description: "5K+ views within 24 hours",
-      reward: "Free Dinner",
-      gradient: "from-yellow-100 to-orange-100"
-    },
-    {
-      emoji: "💬",
-      title: "High Engagement",
-      description: "50+ comments on your post",
-      reward: "Boba Drop",
+      emoji: "🧋",
+      title: "Bubble Tea",
+      description: "Individual achievement reward",
+      reward: "Free Bubble Tea",
       gradient: "from-purple-100 to-pink-100"
     },
     {
-      emoji: "🎨",
-      title: "Most Creative",
-      description: "Selected by management weekly",
+      emoji: "🍽️",
+      title: "Free Restaurant 1",
+      description: "Dining credit at partner restaurant",
+      reward: "Free Meal",
+      gradient: "from-blue-100 to-cyan-100"
+    },
+    {
+      emoji: "💰",
+      title: "Cash-Back",
+      description: "Direct monetary reward",
+      reward: "Cash Back",
+      gradient: "from-green-100 to-teal-100"
+    },
+    {
+      emoji: "🏠",
+      title: "Free Rooftop",
+      description: "Special rooftop dining experience",
+      reward: "Rooftop Access",
+      gradient: "from-orange-100 to-red-100"
+    },
+    {
+      emoji: "🎁",
+      title: "Gift Card",
+      description: "Flexible reward options",
+      reward: "Gift Card",
+      gradient: "from-yellow-100 to-orange-100"
+    },
+    {
+      emoji: "🎡",
+      title: "Surprise Meal Box",
+      description: "Mystery dining experience",
       reward: "Surprise Box",
+      gradient: "from-pink-100 to-purple-100"
+    },
+    {
+      emoji: "🎫",
+      title: "Free Subscription",
+      description: "HungryHub premium access",
+      reward: "Free Subscription",
+      gradient: "from-indigo-100 to-blue-100"
+    },
+    {
+      emoji: "🍽️",
+      title: "Free Restaurant 3",
+      description: "Premium dining experience",
+      reward: "Premium Meal",
+      gradient: "from-teal-100 to-green-100"
+    },
+    {
+      emoji: "🌅",
+      title: "Extra 1 Day Off",
+      description: "Additional personal day",
+      reward: "Day Off",
+      gradient: "from-cyan-100 to-blue-100"
+    },
+    {
+      emoji: "🧘",
+      title: "Field Trip (Spa Day)",
+      description: "Wellness and relaxation reward",
+      reward: "Spa Experience",
       gradient: "from-green-100 to-teal-100"
     }
   ];
 
   const teamRewards = [
     {
-      emoji: "📊",
-      title: "Most Posts",
-      description: "Team with highest post count monthly",
-      reward: "Team Lunch"
-    },
-    {
-      emoji: "👀",
-      title: "Most Views",
-      description: "Team with highest combined views",
-      reward: "Snack Drop"
+      emoji: "🆓",
+      title: "Free Subscription",
+      description: "Team achievement reward",
+      reward: "Team Subscription"
     },
     {
       emoji: "🏆",
-      title: "Winning Team",
-      description: "Monthly department winner raffle",
-      reward: "Staycation"
+      title: "Team of the Month",
+      description: "Monthly winning team recognition",
+      reward: "Team Recognition"
+    },
+    {
+      emoji: "🍽️",
+      title: "Team Lunch on HH",
+      description: "Company-sponsored team dining",
+      reward: "Team Lunch"
+    },
+    {
+      emoji: "🍿",
+      title: "Choose Their Snacks",
+      description: "Team selects office snacks",
+      reward: "Snack Selection"
+    },
+    {
+      emoji: "💰",
+      title: "Cash-Back",
+      description: "Team monetary reward",
+      reward: "Team Cash-Back"
+    },
+    {
+      emoji: "🏨",
+      title: "Staycation",
+      description: "Team hotel experience with restaurant testing",
+      reward: "Team Staycation"
+    },
+    {
+      emoji: "🔄",
+      title: "Interchange with Restaurant",
+      description: "Team collaboration with partner restaurants",
+      reward: "Restaurant Partnership"
     }
   ];
 
@@ -87,6 +160,12 @@ export default function Rewards() {
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-hungryhub-dark mb-2">🎁 Rewards Structure</h2>
         <p className="text-gray-600">Earn rewards for every post and unlock special bonuses</p>
+        <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+          <p className="text-sm text-blue-800">
+            <strong>New Reward System:</strong> We've expanded our rewards to include both individual achievements and team-based incentives. 
+            From bubble tea to staycations, there's something for everyone!
+          </p>
+        </div>
       </div>
 
       {/* Guaranteed Rewards */}
@@ -150,20 +229,20 @@ export default function Rewards() {
         </CardContent>
       </Card>
 
-      {/* Bonus Rewards */}
+      {/* Personal Rewards */}
       <Card className="shadow-lg mb-8">
         <CardHeader>
-          <CardTitle>🎉 Bonus Rewards</CardTitle>
+          <CardTitle>👤 Person Based Rewards</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid md:grid-cols-3 gap-6">
-            {bonusRewards.map((reward, index) => (
-              <div key={index} className={`bg-gradient-to-br ${reward.gradient} rounded-lg p-6`}>
+          <div className="grid md:grid-cols-4 gap-4">
+            {personalRewards.map((reward, index) => (
+              <div key={index} className={`bg-gradient-to-br ${reward.gradient} rounded-lg p-4`}>
                 <div className="text-center">
-                  <span className="text-4xl mb-3 block">{reward.emoji}</span>
-                  <h4 className="font-semibold text-hungryhub-dark mb-2">{reward.title}</h4>
-                  <p className="text-sm text-gray-600 mb-4">{reward.description}</p>
-                  <p className="font-bold text-hungryhub-red text-lg">{reward.reward}</p>
+                  <span className="text-3xl mb-2 block">{reward.emoji}</span>
+                  <h4 className="font-semibold text-hungryhub-dark mb-1 text-sm">{reward.title}</h4>
+                  <p className="text-xs text-gray-600 mb-2">{reward.description}</p>
+                  <p className="font-bold text-hungryhub-red text-sm">{reward.reward}</p>
                 </div>
               </div>
             ))}
@@ -174,17 +253,17 @@ export default function Rewards() {
       {/* Team Rewards */}
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>🤝 Team Rewards</CardTitle>
+          <CardTitle>👥 Team Based Rewards</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-4 gap-4">
             {teamRewards.map((reward, index) => (
-              <div key={index} className="bg-hungryhub-beige rounded-lg p-6">
+              <div key={index} className="bg-hungryhub-beige rounded-lg p-4">
                 <div className="text-center">
-                  <span className="text-4xl mb-3 block">{reward.emoji}</span>
-                  <h4 className="font-semibold text-hungryhub-dark mb-2">{reward.title}</h4>
-                  <p className="text-sm text-gray-600 mb-4">{reward.description}</p>
-                  <p className="font-bold text-hungryhub-red text-lg">{reward.reward}</p>
+                  <span className="text-3xl mb-2 block">{reward.emoji}</span>
+                  <h4 className="font-semibold text-hungryhub-dark mb-1 text-sm">{reward.title}</h4>
+                  <p className="text-xs text-gray-600 mb-2">{reward.description}</p>
+                  <p className="font-bold text-hungryhub-red text-sm">{reward.reward}</p>
                 </div>
               </div>
             ))}
