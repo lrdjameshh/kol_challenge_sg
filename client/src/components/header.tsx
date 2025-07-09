@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { cn } from "@/lib/utils";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const navigation = [
+  { name: "🏠 Home", href: "/" },
+  { name: "🏆 Leaderboard", href: "/leaderboard" },
+  { name: "📝 Submit Post", href: "/submit" },
+  { name: "📚 Resources", href: "/resources" },
+  { name: "🎁 Rewards", href: "/rewards" },
+];
+
+export default function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+
+  return (
+    <header className="bg-white shadow-sm sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center">
+            <Link href="/" className="flex-shrink-0">
+              <h1 className="text-2xl font-bold text-hungryhub-red">🍽️ HungryHub</h1>
+            </Link>
+          </div>
+          
+          <nav className="hidden md:block">
+            <div className="ml-10 flex items-baseline space-x-4">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={cn(
+                    "nav-link",
+                    location === item.href && "active"
+                  )}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+          
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-hungryhub-red hover:text-hungryhub-dark"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
+        </div>
+      </div>
+      
+      {/* Mobile menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "mobile-nav-link",
+                  location === item.href && "active"
+                )}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

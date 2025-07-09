@@ -1,0 +1,325 @@
+import { users, challenges, posts, departments, type User, type InsertUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment } from "@shared/schema";
+
+export interface IStorage {
+  // Users
+  getUser(id: number): Promise<User | undefined>;
+  getUserByName(name: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  getAllUsers(): Promise<User[]>;
+  updateUser(id: number, updates: Partial<User>): Promise<User>;
+
+  // Challenges
+  getChallenge(id: number): Promise<Challenge | undefined>;
+  getAllChallenges(): Promise<Challenge[]>;
+  getActiveChallenges(): Promise<Challenge[]>;
+  createChallenge(challenge: InsertChallenge): Promise<Challenge>;
+
+  // Posts
+  getPost(id: number): Promise<Post | undefined>;
+  getAllPosts(): Promise<Post[]>;
+  getPostsByUser(userId: number): Promise<Post[]>;
+  getPostsByChallenge(challengeId: number): Promise<Post[]>;
+  createPost(post: InsertPost): Promise<Post>;
+  updatePost(id: number, updates: Partial<Post>): Promise<Post>;
+
+  // Departments
+  getDepartment(id: number): Promise<Department | undefined>;
+  getDepartmentByName(name: string): Promise<Department | undefined>;
+  getAllDepartments(): Promise<Department[]>;
+  createDepartment(department: InsertDepartment): Promise<Department>;
+  updateDepartment(id: number, updates: Partial<Department>): Promise<Department>;
+
+  // Leaderboard
+  getIndividualLeaderboard(): Promise<User[]>;
+  getTeamLeaderboard(): Promise<Department[]>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<number, User>;
+  private challenges: Map<number, Challenge>;
+  private posts: Map<number, Post>;
+  private departments: Map<number, Department>;
+  private currentUserId: number;
+  private currentChallengeId: number;
+  private currentPostId: number;
+  private currentDepartmentId: number;
+
+  constructor() {
+    this.users = new Map();
+    this.challenges = new Map();
+    this.posts = new Map();
+    this.departments = new Map();
+    this.currentUserId = 1;
+    this.currentChallengeId = 1;
+    this.currentPostId = 1;
+    this.currentDepartmentId = 1;
+    this.initializeData();
+  }
+
+  private initializeData() {
+    // Initialize departments
+    const departmentData = [
+      { name: "Marketing", totalPosts: 12, totalViews: 180500, totalEarnings: 2100, memberCount: 6 },
+      { name: "Tech", totalPosts: 9, totalViews: 142300, totalEarnings: 1650, memberCount: 8 },
+      { name: "Sales", totalPosts: 7, totalViews: 95700, totalEarnings: 1200, memberCount: 5 },
+      { name: "Operations", totalPosts: 5, totalViews: 78200, totalEarnings: 850, memberCount: 4 },
+      { name: "Customer Success", totalPosts: 3, totalViews: 45000, totalEarnings: 600, memberCount: 3 },
+      { name: "Human Resources", totalPosts: 2, totalViews: 25000, totalEarnings: 400, memberCount: 2 },
+    ];
+
+    departmentData.forEach(dept => {
+      const department: Department = {
+        id: this.currentDepartmentId++,
+        ...dept,
+      };
+      this.departments.set(department.id, department);
+    });
+
+    // Initialize users
+    const userData = [
+      { name: "Sarah Kim", department: "Marketing", totalPosts: 8, totalViews: 45200, totalEarnings: 1200 },
+      { name: "Mike Chen", department: "Tech", totalPosts: 6, totalViews: 38100, totalEarnings: 950 },
+      { name: "Lisa Wong", department: "Sales", totalPosts: 5, totalViews: 32500, totalEarnings: 800 },
+      { name: "Alex Johnson", department: "Operations", totalPosts: 4, totalViews: 28300, totalEarnings: 650 },
+      { name: "Emma Davis", department: "Customer Success", totalPosts: 3, totalViews: 22100, totalEarnings: 500 },
+      { name: "David Park", department: "Marketing", totalPosts: 4, totalViews: 35300, totalEarnings: 900 },
+      { name: "Jessica Liu", department: "Tech", totalPosts: 3, totalViews: 26200, totalEarnings: 700 },
+      { name: "Tom Wilson", department: "Sales", totalPosts: 2, totalViews: 18200, totalEarnings: 400 },
+    ];
+
+    userData.forEach(user => {
+      const newUser: User = {
+        id: this.currentUserId++,
+        ...user,
+      };
+      this.users.set(newUser.id, newUser);
+    });
+
+    // Initialize challenges
+    const challengeData = [
+      {
+        name: "Buffet Reaction Challenge",
+        description: "Show your genuine reaction to our partner buffet restaurants! Film yourself trying different dishes and share your honest thoughts.",
+        type: "preset",
+        requirements: ["Post on TikTok or Instagram with #HungryHubStaffUGC", "Tag @HungryHub in your post", "Include at least 3 different dishes"],
+        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
+      },
+      {
+        name: "Date Night Special",
+        description: "Showcase romantic dining experiences and couple-friendly restaurants on our platform.",
+        type: "preset",
+        requirements: ["Feature romantic restaurant atmosphere", "Show couple dining experience", "Mention HungryHub booking"],
+        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
+      },
+      {
+        name: "Booking Tips & Tricks",
+        description: "Demonstrate how easy it is to book restaurants using the HungryHub app.",
+        type: "preset",
+        requirements: ["Show app booking process", "Highlight key features", "Include booking confirmation"],
+        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
+      },
+      {
+        name: "Hidden Gem Discovery",
+        description: "Share unique restaurants and special experiences that people might not know about.",
+        type: "preset",
+        requirements: ["Feature lesser-known restaurant", "Show unique dishes or ambiance", "Explain what makes it special"],
+        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        isActive: 1,
+        endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days from now
+      },
+    ];
+
+    challengeData.forEach(challenge => {
+      const newChallenge: Challenge = {
+        id: this.currentChallengeId++,
+        ...challenge,
+      };
+      this.challenges.set(newChallenge.id, newChallenge);
+    });
+
+    // Initialize sample posts
+    const postData = [
+      {
+        userId: 1,
+        challengeId: 1,
+        challengeName: "Buffet Reaction Challenge",
+        platform: "tiktok",
+        postUrl: "https://tiktok.com/@sarahkim/video123",
+        status: "approved",
+        views: 45200,
+        earnings: 200,
+        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+      },
+      {
+        userId: 2,
+        challengeId: 4,
+        challengeName: "Hidden Gem Discovery",
+        platform: "instagram",
+        postUrl: "https://instagram.com/p/ABC123",
+        status: "pending",
+        views: 0,
+        earnings: 0,
+        createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+      },
+    ];
+
+    postData.forEach(post => {
+      const newPost: Post = {
+        id: this.currentPostId++,
+        ...post,
+      };
+      this.posts.set(newPost.id, newPost);
+    });
+  }
+
+  // Users
+  async getUser(id: number): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByName(name: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.name === name);
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = this.currentUserId++;
+    const user: User = {
+      id,
+      ...insertUser,
+      totalPosts: 0,
+      totalViews: 0,
+      totalEarnings: 0,
+    };
+    this.users.set(id, user);
+    return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.users.values());
+  }
+
+  async updateUser(id: number, updates: Partial<User>): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error(`User with id ${id} not found`);
+    }
+    const updatedUser = { ...user, ...updates };
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  // Challenges
+  async getChallenge(id: number): Promise<Challenge | undefined> {
+    return this.challenges.get(id);
+  }
+
+  async getAllChallenges(): Promise<Challenge[]> {
+    return Array.from(this.challenges.values());
+  }
+
+  async getActiveChallenges(): Promise<Challenge[]> {
+    return Array.from(this.challenges.values()).filter(challenge => challenge.isActive === 1);
+  }
+
+  async createChallenge(insertChallenge: InsertChallenge): Promise<Challenge> {
+    const id = this.currentChallengeId++;
+    const challenge: Challenge = { id, ...insertChallenge };
+    this.challenges.set(id, challenge);
+    return challenge;
+  }
+
+  // Posts
+  async getPost(id: number): Promise<Post | undefined> {
+    return this.posts.get(id);
+  }
+
+  async getAllPosts(): Promise<Post[]> {
+    return Array.from(this.posts.values());
+  }
+
+  async getPostsByUser(userId: number): Promise<Post[]> {
+    return Array.from(this.posts.values()).filter(post => post.userId === userId);
+  }
+
+  async getPostsByChallenge(challengeId: number): Promise<Post[]> {
+    return Array.from(this.posts.values()).filter(post => post.challengeId === challengeId);
+  }
+
+  async createPost(insertPost: InsertPost): Promise<Post> {
+    const id = this.currentPostId++;
+    const post: Post = {
+      id,
+      ...insertPost,
+      status: "pending",
+      views: 0,
+      earnings: 0,
+      createdAt: new Date(),
+    };
+    this.posts.set(id, post);
+    return post;
+  }
+
+  async updatePost(id: number, updates: Partial<Post>): Promise<Post> {
+    const post = this.posts.get(id);
+    if (!post) {
+      throw new Error(`Post with id ${id} not found`);
+    }
+    const updatedPost = { ...post, ...updates };
+    this.posts.set(id, updatedPost);
+    return updatedPost;
+  }
+
+  // Departments
+  async getDepartment(id: number): Promise<Department | undefined> {
+    return this.departments.get(id);
+  }
+
+  async getDepartmentByName(name: string): Promise<Department | undefined> {
+    return Array.from(this.departments.values()).find(dept => dept.name === name);
+  }
+
+  async getAllDepartments(): Promise<Department[]> {
+    return Array.from(this.departments.values());
+  }
+
+  async createDepartment(insertDepartment: InsertDepartment): Promise<Department> {
+    const id = this.currentDepartmentId++;
+    const department: Department = {
+      id,
+      ...insertDepartment,
+      totalPosts: 0,
+      totalViews: 0,
+      totalEarnings: 0,
+      memberCount: 0,
+    };
+    this.departments.set(id, department);
+    return department;
+  }
+
+  async updateDepartment(id: number, updates: Partial<Department>): Promise<Department> {
+    const department = this.departments.get(id);
+    if (!department) {
+      throw new Error(`Department with id ${id} not found`);
+    }
+    const updatedDepartment = { ...department, ...updates };
+    this.departments.set(id, updatedDepartment);
+    return updatedDepartment;
+  }
+
+  // Leaderboard
+  async getIndividualLeaderboard(): Promise<User[]> {
+    return Array.from(this.users.values()).sort((a, b) => b.totalEarnings - a.totalEarnings);
+  }
+
+  async getTeamLeaderboard(): Promise<Department[]> {
+    return Array.from(this.departments.values()).sort((a, b) => b.totalEarnings - a.totalEarnings);
+  }
+}
+
+export const storage = new MemStorage();

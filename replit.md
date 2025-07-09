@@ -1,0 +1,113 @@
+# HungryHub Staff Advocacy Web App
+
+## Overview
+
+This is a responsive web application for HungryHub's internal staff advocacy program. The app motivates employees to post on TikTok and Instagram about HungryHub restaurant experiences through weekly challenges, leaderboards, and rewards.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+The frontend is built with React and TypeScript using Vite as the build tool. It follows a modern component-based architecture with:
+
+- **UI Framework**: React with TypeScript
+- **Build Tool**: Vite for development and production builds
+- **UI Components**: Radix UI components with shadcn/ui styling
+- **Styling**: Tailwind CSS with custom theming for HungryHub branding
+- **Routing**: Wouter for client-side routing
+- **State Management**: TanStack Query for server state management
+- **Forms**: React Hook Form with Zod validation
+
+### Backend Architecture
+
+The backend uses Express.js with TypeScript in a RESTful API pattern:
+
+- **Runtime**: Node.js with Express framework
+- **Database**: PostgreSQL with Drizzle ORM
+- **Schema**: Centralized database schema in `shared/schema.ts`
+- **Storage**: Abstracted storage layer with in-memory fallback
+- **Build**: ESBuild for server bundling
+
+### Development Environment
+
+- **Hot Reload**: Vite dev server with HMR
+- **Type Safety**: Full TypeScript coverage across client and server
+- **Development Tools**: Replit integration with error overlay and cartographer
+
+## Key Components
+
+### Database Schema
+
+The application uses four main entities:
+
+1. **Users**: Staff members with departments and performance metrics
+2. **Challenges**: Weekly preset challenges with requirements and rewards
+3. **Posts**: User submissions with social media links and approval status
+4. **Departments**: Team-based leaderboards and statistics
+
+### API Endpoints
+
+- `GET /api/users` - Retrieve all users
+- `POST /api/users` - Create new user
+- `GET /api/challenges` - Get all challenges
+- `GET /api/challenges/active` - Get active challenges
+- `POST /api/posts` - Submit new post
+- `GET /api/leaderboard/individual` - Individual rankings
+- `GET /api/leaderboard/team` - Department rankings
+
+### Frontend Pages
+
+1. **Homepage**: Hero section with weekly challenges and leaderboard previews
+2. **Leaderboard**: Individual and team rankings with filtering
+3. **Submit Post**: Form for submitting social media posts
+4. **Resources**: Content creation guidelines and brand assets
+5. **Rewards**: Reward structure and bonus information
+
+## Data Flow
+
+1. **User Authentication**: Simple form-based user identification by name and department
+2. **Challenge Participation**: Users select preset challenges or create custom content
+3. **Post Submission**: Social media links are submitted with required confirmations
+4. **Approval Process**: Posts go through pending -> approved/rejected status
+5. **Leaderboard Updates**: Automatic calculation of individual and team rankings
+6. **Rewards Tracking**: Earnings and achievements are tracked per user
+
+## External Dependencies
+
+### Frontend Dependencies
+
+- **UI Libraries**: Radix UI primitives for accessible components
+- **State Management**: TanStack Query for server state caching
+- **Form Handling**: React Hook Form with Zod validation
+- **Styling**: Tailwind CSS with class-variance-authority
+- **Date Handling**: date-fns for date formatting
+
+### Backend Dependencies
+
+- **Database**: Neon serverless PostgreSQL
+- **ORM**: Drizzle ORM with PostgreSQL adapter
+- **Validation**: Zod schema validation
+- **Session Management**: Connect-pg-simple for session storage
+
+## Deployment Strategy
+
+The application is configured for deployment on Replit with:
+
+- **Build Process**: Vite builds the client, ESBuild bundles the server
+- **Environment**: NODE_ENV-based configuration
+- **Database**: PostgreSQL connection via DATABASE_URL environment variable
+- **Static Assets**: Served through Express with Vite middleware in development
+- **Production**: Compiled client assets served from `/dist/public`
+
+### Build Commands
+
+- `npm run dev` - Development server with hot reload
+- `npm run build` - Production build (client + server)
+- `npm run start` - Production server
+- `npm run db:push` - Database schema migration
+
+The application uses a monorepo structure with shared TypeScript definitions and a unified build process optimized for the Replit environment.
