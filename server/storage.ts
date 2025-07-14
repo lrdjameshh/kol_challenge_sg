@@ -57,12 +57,12 @@ export class MemStorage implements IStorage {
   }
 
   private initializeData() {
-    // Initialize departments for team competition (Aug 1 - Sep 15)
+    // Initialize departments for team competition (Aug 1 - Sep 15) - 11 people total
     const departmentData = [
-      { name: "PPT Team", totalPosts: 12, totalViews: 180500, totalEarnings: 2100, memberCount: 6 },
-      { name: "Sales Team", totalPosts: 7, totalViews: 95700, totalEarnings: 1200, memberCount: 5 },
-      { name: "Accounting and Ops Team", totalPosts: 5, totalViews: 78200, totalEarnings: 850, memberCount: 4 },
-      { name: "Marketing Team", totalPosts: 9, totalViews: 142300, totalEarnings: 1650, memberCount: 8 },
+      { name: "PPT Team", totalPosts: 12, totalViews: 180500, totalEarnings: 2100, memberCount: 3 },
+      { name: "Sales Team", totalPosts: 7, totalViews: 95700, totalEarnings: 1200, memberCount: 2 },
+      { name: "Accounting and Ops Team", totalPosts: 5, totalViews: 78200, totalEarnings: 850, memberCount: 2 },
+      { name: "Marketing Team", totalPosts: 9, totalViews: 142300, totalEarnings: 1650, memberCount: 2 },
       { name: "Surasit & Mik (Founders)", totalPosts: 15, totalViews: 220000, totalEarnings: 2500, memberCount: 2 },
     ];
 
@@ -74,15 +74,16 @@ export class MemStorage implements IStorage {
       this.departments.set(department.id, department);
     });
 
-    // Initialize users for team competition
+    // Initialize users for team competition - exactly 11 people total
     const userData = [
       { name: "Sarah Kim", department: "Marketing Team", totalPosts: 8, totalViews: 45200, totalEarnings: 1200 },
+      { name: "James Wilson", department: "Marketing Team", totalPosts: 4, totalViews: 35300, totalEarnings: 900 },
       { name: "Mike Chen", department: "PPT Team", totalPosts: 6, totalViews: 38100, totalEarnings: 950 },
-      { name: "Lisa Wong", department: "Sales Team", totalPosts: 5, totalViews: 32500, totalEarnings: 800 },
-      { name: "Alex Johnson", department: "Accounting and Ops Team", totalPosts: 4, totalViews: 28300, totalEarnings: 650 },
       { name: "Emma Davis", department: "PPT Team", totalPosts: 3, totalViews: 22100, totalEarnings: 500 },
-      { name: "David Park", department: "Marketing Team", totalPosts: 4, totalViews: 35300, totalEarnings: 900 },
+      { name: "Amy Zhang", department: "PPT Team", totalPosts: 3, totalViews: 22100, totalEarnings: 500 },
+      { name: "Lisa Wong", department: "Sales Team", totalPosts: 5, totalViews: 32500, totalEarnings: 800 },
       { name: "Jessica Liu", department: "Sales Team", totalPosts: 3, totalViews: 26200, totalEarnings: 700 },
+      { name: "Alex Johnson", department: "Accounting and Ops Team", totalPosts: 4, totalViews: 28300, totalEarnings: 650 },
       { name: "Tom Wilson", department: "Accounting and Ops Team", totalPosts: 2, totalViews: 18200, totalEarnings: 400 },
       { name: "Surasit", department: "Surasit & Mik (Founders)", totalPosts: 8, totalViews: 120000, totalEarnings: 1500 },
       { name: "Mik", department: "Surasit & Mik (Founders)", totalPosts: 7, totalViews: 100000, totalEarnings: 1000 },

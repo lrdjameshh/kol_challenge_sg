@@ -112,46 +112,46 @@ export default function Rewards() {
 
   const teamRewards = [
     {
-      emoji: "🆓",
-      title: "Free Subscription",
-      description: "Team achievement reward",
-      reward: "Team Subscription"
-    },
-    {
-      emoji: "🏆",
-      title: "Team of the Month",
-      description: "Monthly winning team recognition",
-      reward: "Team Recognition"
-    },
-    {
-      emoji: "🍽️",
-      title: "Team Lunch on HH",
-      description: "Company-sponsored team dining",
-      reward: "Team Lunch"
+      emoji: "🧘",
+      title: "Spa Day / Cinema Day",
+      description: "2 winners get ultimate relaxation experience",
+      reward: "฿8,800 value",
+      quantity: "2 winners"
     },
     {
       emoji: "🍿",
-      title: "Choose Their Snacks",
-      description: "Team selects office snacks",
-      reward: "Snack Selection"
+      title: "Choose Team Snack",
+      description: "Winning team selects office snacks",
+      reward: "฿770 value",
+      quantity: "1 team"
     },
     {
-      emoji: "💰",
-      title: "Cash-Back",
-      description: "Team monetary reward",
-      reward: "Team Cash-Back"
+      emoji: "🏠",
+      title: "Rooftop Experience",
+      description: "Exclusive rooftop dining access",
+      reward: "฿11,000 value",
+      quantity: "1 team"
     },
     {
-      emoji: "🏨",
-      title: "Staycation",
-      description: "Team hotel experience with restaurant testing",
-      reward: "Team Staycation"
+      emoji: "🍽️",
+      title: "Free Restaurant Tier 1",
+      description: "Premium dining experience",
+      reward: "฿4,400 value",
+      quantity: "1 team"
     },
     {
-      emoji: "🔄",
-      title: "Interchange with Restaurant",
-      description: "Team collaboration with partner restaurants",
-      reward: "Restaurant Partnership"
+      emoji: "🧋",
+      title: "Bubble Tea / Coffee",
+      description: "Team refreshment package",
+      reward: "฿715 value",
+      quantity: "11 people"
+    },
+    {
+      emoji: "🏆",
+      title: "Team Medals",
+      description: "Victory medals for winning team",
+      reward: "฿2,500 value",
+      quantity: "1 per person"
     }
   ];
 
@@ -229,23 +229,16 @@ export default function Rewards() {
         </CardContent>
       </Card>
 
-      {/* Personal Rewards */}
-      <Card className="shadow-lg mb-8">
+      {/* Team Competition Notice */}
+      <Card className="shadow-lg mb-8 border-purple-200">
         <CardHeader>
-          <CardTitle>👤 Person Based Rewards</CardTitle>
+          <CardTitle className="text-purple-600">🚨 Team Competition Only - No Individual Participation</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid md:grid-cols-4 gap-4">
-            {personalRewards.map((reward, index) => (
-              <div key={index} className={`bg-gradient-to-br ${reward.gradient} rounded-lg p-4`}>
-                <div className="text-center">
-                  <span className="text-3xl mb-2 block">{reward.emoji}</span>
-                  <h4 className="font-semibold text-hungryhub-dark mb-1 text-sm">{reward.title}</h4>
-                  <p className="text-xs text-gray-600 mb-2">{reward.description}</p>
-                  <p className="font-bold text-hungryhub-red text-sm">{reward.reward}</p>
-                </div>
-              </div>
-            ))}
+          <div className="bg-purple-50 p-4 rounded-lg">
+            <p className="text-purple-800 font-medium mb-2">August 1 - September 15, 2025</p>
+            <p className="text-purple-700">This competition is exclusively for teams. All rewards are team-based with a total budget of ฿30,000 and 11 team members competing across 5 teams.</p>
+            <p className="text-purple-600 text-sm mt-2">Teams: PPT Team, Sales Team, Accounting and Ops Team, Marketing Team, and Surasit & Mik (Founders)</p>
           </div>
         </CardContent>
       </Card>
@@ -256,7 +249,7 @@ export default function Rewards() {
           <CardTitle>👥 Team Based Rewards</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid md:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {teamRewards.map((reward, index) => (
               <div key={index} className="bg-hungryhub-beige rounded-lg p-4">
                 <div className="text-center">
@@ -264,6 +257,7 @@ export default function Rewards() {
                   <h4 className="font-semibold text-hungryhub-dark mb-1 text-sm">{reward.title}</h4>
                   <p className="text-xs text-gray-600 mb-2">{reward.description}</p>
                   <p className="font-bold text-hungryhub-red text-sm">{reward.reward}</p>
+                  <p className="text-xs text-purple-600 mt-1">{reward.quantity}</p>
                 </div>
               </div>
             ))}

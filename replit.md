@@ -6,22 +6,26 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 ## Recent Changes
 
-**July 14, 2025 - Team Competition Implementation**
-- Implemented team-based competition structure for August 1 - September 15, 2025
-- Updated team structure with 5 competing teams:
-  - PPT Team
-  - Sales Team  
-  - Accounting and Ops Team
-  - Marketing Team
-  - Surasit & Mik (Founders) - positioned as "person to beat"
-- Added 4 new competition-specific challenges:
-  - Team Competition Challenge (฿400 TikTok, ฿300 Instagram)
-  - Spa Day Cinema Challenge (฿400 TikTok, ฿350 Instagram)
-  - Rooftop Experience Challenge (฿1000 TikTok, ฿800 Instagram)
-  - Free Restaurant Tier 1 Challenge (฿400 TikTok, ฿350 Instagram)
-- Updated all user departments to match team structure
-- Added prominent team competition banner on homepage
-- Updated submit-post form dropdown with new team options
+**July 14, 2025 - Team Competition Implementation (TEAM ONLY)**
+- Implemented TEAM-ONLY competition structure for August 1 - September 15, 2025
+- NO individual participation - teams compete for shared rewards
+- Total competition budget: ฿30,000 across 11 people in 5 teams
+- Team structure and member counts:
+  - PPT Team (3 members)
+  - Sales Team (2 members)  
+  - Accounting and Ops Team (2 members)
+  - Marketing Team (2 members)
+  - Surasit & Mik (Founders) (2 members)
+- Team-based reward structure:
+  - Spa Day / Cinema Day: ฿8,800 value (2 winners)
+  - Rooftop Experience: ฿11,000 value (1 team)
+  - Free Restaurant Tier 1: ฿4,400 value (1 team)
+  - Choose Team Snack: ฿770 value (1 team)
+  - Bubble Tea / Coffee: ฿715 value (11 people)
+  - Team Medals: ฿2,500 value (1 per person)
+- Added team competition notices across all pages
+- Updated leaderboard to emphasize team-only competition
+- Modified homepage banner to show team competition details
 
 **July 9, 2025 - Enhanced Challenges and Rewards**
 - Added 3 new creative challenge templates:

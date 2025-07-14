@@ -45,14 +45,14 @@ export default function Home() {
       <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-lg shadow-xl mb-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold mb-2">🏆 Team Competition Live!</h2>
-            <p className="text-lg">August 1 - September 15 | PPT Team vs Sales Team vs Accounting & Ops vs Marketing vs Surasit & Mik</p>
-            <p className="text-sm mt-2 opacity-90">Compete for exclusive rewards: Spa Days, Rooftop Access, Free Restaurants & More!</p>
+            <h2 className="text-2xl font-bold mb-2">🏆 TEAM COMPETITION ONLY</h2>
+            <p className="text-lg">August 1 - September 15 | 11 People, 5 Teams, ฿30,000 Budget</p>
+            <p className="text-sm mt-2 opacity-90">Teams compete for: Spa Days (฿8,800), Rooftop (฿11,000), Free Restaurants, Medals & More!</p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold">VS</div>
-            <div className="text-sm">Person to Beat:</div>
-            <div className="text-lg font-semibold">Surasit & Mik</div>
+            <div className="text-3xl font-bold">5</div>
+            <div className="text-sm">Teams</div>
+            <div className="text-lg font-semibold">11 People</div>
           </div>
         </div>
       </div>
