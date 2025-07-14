@@ -46,8 +46,8 @@ export default function Home() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold mb-2">🏆 TEAM COMPETITION ONLY</h2>
-            <p className="text-lg">August 1 - September 15 | 11 People, 5 Teams, ฿30,000 Budget</p>
-            <p className="text-sm mt-2 opacity-90">Teams compete for: Spa Days (฿8,800), Rooftop (฿11,000), Free Restaurants, Medals & More!</p>
+            <p className="text-lg">August 1 - September 15 | 11 People, 5 Teams</p>
+            <p className="text-sm mt-2 opacity-90">Teams compete for: Spa Days, Rooftop Access, Free Restaurants, Medals & More!</p>
           </div>
           <div className="text-right">
             <div className="text-3xl font-bold">5</div>

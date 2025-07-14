@@ -34,7 +34,7 @@ export default function Leaderboard() {
         <h2 className="text-3xl font-bold text-hungryhub-dark mb-2">🏆 Team Competition Leaderboard</h2>
         <div className="mb-4 p-4 bg-purple-50 rounded-lg border border-purple-200">
           <p className="text-purple-800 font-medium">
-            <strong>TEAM COMPETITION ONLY:</strong> August 1 - September 15 | No individual participation. 11 people competing across 5 teams for ฿30,000 in rewards.
+            <strong>TEAM COMPETITION ONLY:</strong> August 1 - September 15 | No individual participation. 11 people competing across 5 teams for amazing rewards.
           </p>
         </div>
         <div className="flex flex-wrap gap-4">

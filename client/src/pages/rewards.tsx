@@ -115,42 +115,42 @@ export default function Rewards() {
       emoji: "🧘",
       title: "Spa Day / Cinema Day",
       description: "2 winners get ultimate relaxation experience",
-      reward: "฿8,800 value",
+      reward: "Relaxation Experience",
       quantity: "2 winners"
     },
     {
       emoji: "🍿",
       title: "Choose Team Snack",
       description: "Winning team selects office snacks",
-      reward: "฿770 value",
+      reward: "Snack Selection",
       quantity: "1 team"
     },
     {
       emoji: "🏠",
       title: "Rooftop Experience",
       description: "Exclusive rooftop dining access",
-      reward: "฿11,000 value",
+      reward: "Rooftop Access",
       quantity: "1 team"
     },
     {
       emoji: "🍽️",
       title: "Free Restaurant Tier 1",
       description: "Premium dining experience",
-      reward: "฿4,400 value",
+      reward: "Premium Dining",
       quantity: "1 team"
     },
     {
       emoji: "🧋",
       title: "Bubble Tea / Coffee",
       description: "Team refreshment package",
-      reward: "฿715 value",
+      reward: "Team Refreshments",
       quantity: "11 people"
     },
     {
       emoji: "🏆",
       title: "Team Medals",
       description: "Victory medals for winning team",
-      reward: "฿2,500 value",
+      reward: "Victory Medals",
       quantity: "1 per person"
     }
   ];
@@ -237,7 +237,7 @@ export default function Rewards() {
         <CardContent>
           <div className="bg-purple-50 p-4 rounded-lg">
             <p className="text-purple-800 font-medium mb-2">August 1 - September 15, 2025</p>
-            <p className="text-purple-700">This competition is exclusively for teams. All rewards are team-based with a total budget of ฿30,000 and 11 team members competing across 5 teams.</p>
+            <p className="text-purple-700">This competition is exclusively for teams. All rewards are team-based with 11 team members competing across 5 teams.</p>
             <p className="text-purple-600 text-sm mt-2">Teams: PPT Team, Sales Team, Accounting and Ops Team, Marketing Team, and Surasit & Mik (Founders)</p>
           </div>
         </CardContent>

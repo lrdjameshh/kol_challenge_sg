@@ -9,7 +9,7 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 **July 14, 2025 - Team Competition Implementation (TEAM ONLY)**
 - Implemented TEAM-ONLY competition structure for August 1 - September 15, 2025
 - NO individual participation - teams compete for shared rewards
-- Total competition budget: ฿30,000 across 11 people in 5 teams
+- 11 people competing across 5 teams
 - Team structure and member counts:
   - PPT Team (3 members)
   - Sales Team (2 members)  
@@ -17,12 +17,12 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
   - Marketing Team (2 members)
   - Surasit & Mik (Founders) (2 members)
 - Team-based reward structure:
-  - Spa Day / Cinema Day: ฿8,800 value (2 winners)
-  - Rooftop Experience: ฿11,000 value (1 team)
-  - Free Restaurant Tier 1: ฿4,400 value (1 team)
-  - Choose Team Snack: ฿770 value (1 team)
-  - Bubble Tea / Coffee: ฿715 value (11 people)
-  - Team Medals: ฿2,500 value (1 per person)
+  - Spa Day / Cinema Day (2 winners)
+  - Rooftop Experience (1 team)
+  - Free Restaurant Tier 1 (1 team)
+  - Choose Team Snack (1 team)
+  - Bubble Tea / Coffee (11 people)
+  - Team Medals (1 per person)
 - Added team competition notices across all pages
 - Updated leaderboard to emphasize team-only competition
 - Modified homepage banner to show team competition details
