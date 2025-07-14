@@ -104,7 +104,7 @@ export class MemStorage implements IStorage {
         description: "Show your genuine reaction to our partner buffet restaurants! Film yourself trying different dishes and share your honest thoughts.",
         type: "preset",
         requirements: ["Post on TikTok or Instagram with #HungryHubStaffUGC", "Tag @HungryHub in your post", "Include at least 3 different dishes"],
-        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000), // 3 days from now
       },
@@ -113,7 +113,7 @@ export class MemStorage implements IStorage {
         description: "Showcase romantic dining experiences and couple-friendly restaurants on our platform.",
         type: "preset",
         requirements: ["Feature romantic restaurant atmosphere", "Show couple dining experience", "Mention HungryHub booking"],
-        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
       },
@@ -122,7 +122,7 @@ export class MemStorage implements IStorage {
         description: "Demonstrate how easy it is to book restaurants using the HungryHub app.",
         type: "preset",
         requirements: ["Show app booking process", "Highlight key features", "Include booking confirmation"],
-        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000), // 10 days from now
       },
@@ -131,7 +131,7 @@ export class MemStorage implements IStorage {
         description: "Share unique restaurants and special experiences that people might not know about.",
         type: "preset",
         requirements: ["Feature lesser-known restaurant", "Show unique dishes or ambiance", "Explain what makes it special"],
-        rewards: { "TikTok Post": 200, "Instagram Post": 150, "Story mention": 75 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000), // 14 days from now
       },
@@ -140,7 +140,7 @@ export class MemStorage implements IStorage {
         description: "Create engaging food challenge content featuring HungryHub partner restaurants.",
         type: "preset",
         requirements: ["Feature spicy food challenge or eating contest", "Show genuine reactions", "Tag restaurant partner"],
-        rewards: { "TikTok Post": 250, "Instagram Post": 200, "Story mention": 100 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 21 * 24 * 60 * 60 * 1000), // 21 days from now
       },
@@ -149,7 +149,7 @@ export class MemStorage implements IStorage {
         description: "Show the kitchen magic and staff interactions at HungryHub restaurants.",
         type: "preset",
         requirements: ["Get permission from restaurant", "Show cooking process or staff interactions", "Highlight restaurant atmosphere"],
-        rewards: { "TikTok Post": 300, "Instagram Post": 250, "Story mention": 125 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 28 * 24 * 60 * 60 * 1000), // 28 days from now
       },
@@ -158,7 +158,7 @@ export class MemStorage implements IStorage {
         description: "Showcase group dining experiences and social moments at restaurants.",
         type: "preset",
         requirements: ["Feature group of 3+ people", "Show sharing dishes or celebrations", "Demonstrate booking for groups"],
-        rewards: { "TikTok Post": 220, "Instagram Post": 180, "Story mention": 90 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(Date.now() + 35 * 24 * 60 * 60 * 1000), // 35 days from now
       },
@@ -167,7 +167,7 @@ export class MemStorage implements IStorage {
         description: "August 1-15 September team competition! Show your team spirit and compete for amazing rewards.",
         type: "preset",
         requirements: ["Post during Aug 1 - Sep 15", "Represent your team", "Use #HungryHubTeamComp"],
-        rewards: { "TikTok Post": 400, "Instagram Post": 300, "Story mention": 150 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(2025, 8, 15), // September 15, 2025
       },
@@ -176,7 +176,7 @@ export class MemStorage implements IStorage {
         description: "Create content worth the ultimate relaxation reward - spa day or cinema experience!",
         type: "preset",
         requirements: ["High-quality creative content", "Showcase premium dining experience", "Exceptional engagement"],
-        rewards: { "TikTok Post": 400, "Instagram Post": 350, "Story mention": 200 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(2025, 8, 15), // September 15, 2025
       },
@@ -185,7 +185,7 @@ export class MemStorage implements IStorage {
         description: "Earn access to exclusive rooftop dining with outstanding content creation!",
         type: "preset",
         requirements: ["Viral-worthy content", "Show unique dining perspectives", "Exceptional storytelling"],
-        rewards: { "TikTok Post": 1000, "Instagram Post": 800, "Story mention": 500 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(2025, 8, 15), // September 15, 2025
       },
@@ -194,7 +194,7 @@ export class MemStorage implements IStorage {
         description: "Create content that earns you a free meal at our top-tier restaurant partners!",
         type: "preset",
         requirements: ["Premium content quality", "Feature restaurant highlights", "Strong audience engagement"],
-        rewards: { "TikTok Post": 400, "Instagram Post": 350, "Story mention": 200 },
+        rewards: { "TikTok Post": "Team Points", "Instagram Post": "Team Points", "Story mention": "Team Points" },
         isActive: 1,
         endDate: new Date(2025, 8, 15), // September 15, 2025
       },

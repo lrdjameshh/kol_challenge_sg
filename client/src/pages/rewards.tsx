@@ -112,46 +112,46 @@ export default function Rewards() {
 
   const teamRewards = [
     {
-      emoji: "🧘",
-      title: "Spa Day / Cinema Day",
-      description: "2 winners get ultimate relaxation experience",
+      emoji: "🧖",
+      title: "Spa / Cinema Day (2p)",
+      description: "Relax and recharge",
       reward: "Relaxation Experience",
-      quantity: "2 winners"
+      quantity: "22 total"
     },
     {
-      emoji: "🍿",
-      title: "Choose Team Snack",
-      description: "Winning team selects office snacks",
+      emoji: "🌇",
+      title: "Rooftop Party",
+      description: "Full team night out",
+      reward: "Team Night Out",
+      quantity: "1 party"
+    },
+    {
+      emoji: "🍟",
+      title: "Choose Your Team Snack",
+      description: "You decide, we deliver",
       reward: "Snack Selection",
       quantity: "1 team"
     },
     {
-      emoji: "🏠",
-      title: "Rooftop Experience",
-      description: "Exclusive rooftop dining access",
-      reward: "Rooftop Access",
-      quantity: "1 team"
-    },
-    {
-      emoji: "🍽️",
-      title: "Free Restaurant Tier 1",
-      description: "Premium dining experience",
+      emoji: "🍔",
+      title: "Free Restaurant (Tier 1)",
+      description: "Go anywhere you love on us",
       reward: "Premium Dining",
-      quantity: "1 team"
+      quantity: "11 total"
     },
     {
       emoji: "🧋",
       title: "Bubble Tea / Coffee",
-      description: "Team refreshment package",
-      reward: "Team Refreshments",
-      quantity: "11 people"
+      description: "Weekly drops for active teams",
+      reward: "Weekly Refreshments",
+      quantity: "110 total"
     },
     {
-      emoji: "🏆",
-      title: "Team Medals",
-      description: "Victory medals for winning team",
-      reward: "Victory Medals",
-      quantity: "1 per person"
+      emoji: "🏅",
+      title: "Medals",
+      description: "Custom engraved for MVPs",
+      reward: "Custom Medals",
+      quantity: "5 total"
     }
   ];
 

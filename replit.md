@@ -6,9 +6,10 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 ## Recent Changes
 
-**July 14, 2025 - Team Competition Implementation (TEAM ONLY)**
-- Implemented TEAM-ONLY competition structure for August 1 - September 15, 2025
+**July 14, 2025 - "Hungry Hub, Beyond the buffet" Team Competition**
+- Implemented TEAM-ONLY competition "Hungry Hub, Beyond the buffet" for August 1 - September 15, 2025
 - NO individual participation - teams compete for shared rewards
+- Removed ALL cash rewards from challenges - replaced with "Team Points" system
 - 11 people competing across 5 teams
 - Team structure and member counts:
   - PPT Team (3 members)
@@ -16,13 +17,13 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
   - Accounting and Ops Team (2 members)
   - Marketing Team (2 members)
   - Surasit & Mik (Founders) (2 members)
-- Team-based reward structure:
-  - Spa Day / Cinema Day (2 winners)
-  - Rooftop Experience (1 team)
-  - Free Restaurant Tier 1 (1 team)
-  - Choose Team Snack (1 team)
-  - Bubble Tea / Coffee (11 people)
-  - Team Medals (1 per person)
+- Updated team-based reward structure:
+  - Spa / Cinema Day (2p): 22 total
+  - Rooftop Party: 1 party
+  - Choose Your Team Snack: 1 team
+  - Free Restaurant (Tier 1): 11 total
+  - Bubble Tea / Coffee: 110 total (weekly drops)
+  - Custom Medals: 5 total (for MVPs)
 - Added team competition notices across all pages
 - Updated leaderboard to emphasize team-only competition
 - Modified homepage banner to show team competition details
