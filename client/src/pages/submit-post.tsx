@@ -147,12 +147,11 @@ export default function SubmitPost() {
                             <SelectValue placeholder="Select your department" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="marketing">Marketing</SelectItem>
-                            <SelectItem value="tech">Tech</SelectItem>
-                            <SelectItem value="sales">Sales</SelectItem>
-                            <SelectItem value="operations">Operations</SelectItem>
-                            <SelectItem value="customer-success">Customer Success</SelectItem>
-                            <SelectItem value="hr">Human Resources</SelectItem>
+                            <SelectItem value="PPT Team">PPT Team</SelectItem>
+                            <SelectItem value="Sales Team">Sales Team</SelectItem>
+                            <SelectItem value="Accounting and Ops Team">Accounting and Ops Team</SelectItem>
+                            <SelectItem value="Marketing Team">Marketing Team</SelectItem>
+                            <SelectItem value="Surasit & Mik (Founders)">Surasit & Mik (Founders)</SelectItem>
                           </SelectContent>
                         </Select>
                       </FormControl>

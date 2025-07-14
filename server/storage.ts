@@ -57,14 +57,13 @@ export class MemStorage implements IStorage {
   }
 
   private initializeData() {
-    // Initialize departments
+    // Initialize departments for team competition (Aug 1 - Sep 15)
     const departmentData = [
-      { name: "Marketing", totalPosts: 12, totalViews: 180500, totalEarnings: 2100, memberCount: 6 },
-      { name: "Tech", totalPosts: 9, totalViews: 142300, totalEarnings: 1650, memberCount: 8 },
-      { name: "Sales", totalPosts: 7, totalViews: 95700, totalEarnings: 1200, memberCount: 5 },
-      { name: "Operations", totalPosts: 5, totalViews: 78200, totalEarnings: 850, memberCount: 4 },
-      { name: "Customer Success", totalPosts: 3, totalViews: 45000, totalEarnings: 600, memberCount: 3 },
-      { name: "Human Resources", totalPosts: 2, totalViews: 25000, totalEarnings: 400, memberCount: 2 },
+      { name: "PPT Team", totalPosts: 12, totalViews: 180500, totalEarnings: 2100, memberCount: 6 },
+      { name: "Sales Team", totalPosts: 7, totalViews: 95700, totalEarnings: 1200, memberCount: 5 },
+      { name: "Accounting and Ops Team", totalPosts: 5, totalViews: 78200, totalEarnings: 850, memberCount: 4 },
+      { name: "Marketing Team", totalPosts: 9, totalViews: 142300, totalEarnings: 1650, memberCount: 8 },
+      { name: "Surasit & Mik (Founders)", totalPosts: 15, totalViews: 220000, totalEarnings: 2500, memberCount: 2 },
     ];
 
     departmentData.forEach(dept => {
@@ -75,16 +74,18 @@ export class MemStorage implements IStorage {
       this.departments.set(department.id, department);
     });
 
-    // Initialize users
+    // Initialize users for team competition
     const userData = [
-      { name: "Sarah Kim", department: "Marketing", totalPosts: 8, totalViews: 45200, totalEarnings: 1200 },
-      { name: "Mike Chen", department: "Tech", totalPosts: 6, totalViews: 38100, totalEarnings: 950 },
-      { name: "Lisa Wong", department: "Sales", totalPosts: 5, totalViews: 32500, totalEarnings: 800 },
-      { name: "Alex Johnson", department: "Operations", totalPosts: 4, totalViews: 28300, totalEarnings: 650 },
-      { name: "Emma Davis", department: "Customer Success", totalPosts: 3, totalViews: 22100, totalEarnings: 500 },
-      { name: "David Park", department: "Marketing", totalPosts: 4, totalViews: 35300, totalEarnings: 900 },
-      { name: "Jessica Liu", department: "Tech", totalPosts: 3, totalViews: 26200, totalEarnings: 700 },
-      { name: "Tom Wilson", department: "Sales", totalPosts: 2, totalViews: 18200, totalEarnings: 400 },
+      { name: "Sarah Kim", department: "Marketing Team", totalPosts: 8, totalViews: 45200, totalEarnings: 1200 },
+      { name: "Mike Chen", department: "PPT Team", totalPosts: 6, totalViews: 38100, totalEarnings: 950 },
+      { name: "Lisa Wong", department: "Sales Team", totalPosts: 5, totalViews: 32500, totalEarnings: 800 },
+      { name: "Alex Johnson", department: "Accounting and Ops Team", totalPosts: 4, totalViews: 28300, totalEarnings: 650 },
+      { name: "Emma Davis", department: "PPT Team", totalPosts: 3, totalViews: 22100, totalEarnings: 500 },
+      { name: "David Park", department: "Marketing Team", totalPosts: 4, totalViews: 35300, totalEarnings: 900 },
+      { name: "Jessica Liu", department: "Sales Team", totalPosts: 3, totalViews: 26200, totalEarnings: 700 },
+      { name: "Tom Wilson", department: "Accounting and Ops Team", totalPosts: 2, totalViews: 18200, totalEarnings: 400 },
+      { name: "Surasit", department: "Surasit & Mik (Founders)", totalPosts: 8, totalViews: 120000, totalEarnings: 1500 },
+      { name: "Mik", department: "Surasit & Mik (Founders)", totalPosts: 7, totalViews: 100000, totalEarnings: 1000 },
     ];
 
     userData.forEach(user => {
@@ -159,6 +160,42 @@ export class MemStorage implements IStorage {
         rewards: { "TikTok Post": 220, "Instagram Post": 180, "Story mention": 90 },
         isActive: 1,
         endDate: new Date(Date.now() + 35 * 24 * 60 * 60 * 1000), // 35 days from now
+      },
+      {
+        name: "Team Competition Challenge",
+        description: "August 1-15 September team competition! Show your team spirit and compete for amazing rewards.",
+        type: "preset",
+        requirements: ["Post during Aug 1 - Sep 15", "Represent your team", "Use #HungryHubTeamComp"],
+        rewards: { "TikTok Post": 400, "Instagram Post": 300, "Story mention": 150 },
+        isActive: 1,
+        endDate: new Date(2025, 8, 15), // September 15, 2025
+      },
+      {
+        name: "Spa Day Cinema Challenge",
+        description: "Create content worth the ultimate relaxation reward - spa day or cinema experience!",
+        type: "preset",
+        requirements: ["High-quality creative content", "Showcase premium dining experience", "Exceptional engagement"],
+        rewards: { "TikTok Post": 400, "Instagram Post": 350, "Story mention": 200 },
+        isActive: 1,
+        endDate: new Date(2025, 8, 15), // September 15, 2025
+      },
+      {
+        name: "Rooftop Experience Challenge",
+        description: "Earn access to exclusive rooftop dining with outstanding content creation!",
+        type: "preset",
+        requirements: ["Viral-worthy content", "Show unique dining perspectives", "Exceptional storytelling"],
+        rewards: { "TikTok Post": 1000, "Instagram Post": 800, "Story mention": 500 },
+        isActive: 1,
+        endDate: new Date(2025, 8, 15), // September 15, 2025
+      },
+      {
+        name: "Free Restaurant Tier 1 Challenge",
+        description: "Create content that earns you a free meal at our top-tier restaurant partners!",
+        type: "preset",
+        requirements: ["Premium content quality", "Feature restaurant highlights", "Strong audience engagement"],
+        rewards: { "TikTok Post": 400, "Instagram Post": 350, "Story mention": 200 },
+        isActive: 1,
+        endDate: new Date(2025, 8, 15), // September 15, 2025
       },
     ];
 

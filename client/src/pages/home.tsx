@@ -41,6 +41,22 @@ export default function Home() {
 
   return (
     <div className="animate-fade-in">
+      {/* Team Competition Banner */}
+      <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-lg shadow-xl mb-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-2xl font-bold mb-2">🏆 Team Competition Live!</h2>
+            <p className="text-lg">August 1 - September 15 | PPT Team vs Sales Team vs Accounting & Ops vs Marketing vs Surasit & Mik</p>
+            <p className="text-sm mt-2 opacity-90">Compete for exclusive rewards: Spa Days, Rooftop Access, Free Restaurants & More!</p>
+          </div>
+          <div className="text-right">
+            <div className="text-3xl font-bold">VS</div>
+            <div className="text-sm">Person to Beat:</div>
+            <div className="text-lg font-semibold">Surasit & Mik</div>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <div className="bg-gradient-to-r from-hungryhub-red to-red-600 rounded-2xl p-8 mb-8 text-white">
         <div className="max-w-3xl">
