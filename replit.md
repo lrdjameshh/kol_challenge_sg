@@ -6,6 +6,15 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 ## Recent Changes
 
+**July 24, 2025 - Database Integration**
+- Migrated from in-memory storage to PostgreSQL database using Neon
+- Updated storage layer from MemStorage to DatabaseStorage implementation
+- Added database relations for users, sessions, posts, challenges, and departments
+- Configured Drizzle ORM with Neon serverless PostgreSQL
+- Successfully pushed database schema with `npm run db:push`
+- All API endpoints now use persistent database storage
+- Enhanced data integrity and persistence across application restarts
+
 **July 14, 2025 - "Hungry Hub, Beyond the buffet" Team Competition**
 - Implemented TEAM-ONLY competition "Hungry Hub, Beyond the buffet" for August 1 - September 15, 2025
 - NO individual participation - teams compete for shared rewards
@@ -62,9 +71,9 @@ The frontend is built with React and TypeScript using Vite as the build tool. It
 The backend uses Express.js with TypeScript in a RESTful API pattern:
 
 - **Runtime**: Node.js with Express framework
-- **Database**: PostgreSQL with Drizzle ORM
-- **Schema**: Centralized database schema in `shared/schema.ts`
-- **Storage**: Abstracted storage layer with in-memory fallback
+- **Database**: Neon PostgreSQL with Drizzle ORM for persistent storage
+- **Schema**: Centralized database schema in `shared/schema.ts` with relations
+- **Storage**: DatabaseStorage implementation with full PostgreSQL integration
 - **Build**: ESBuild for server bundling
 
 ### Development Environment

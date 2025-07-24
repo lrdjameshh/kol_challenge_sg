@@ -1,4 +1,5 @@
 import { pgTable, text, serial, integer, timestamp, json } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -31,7 +32,7 @@ export const challenges = pgTable("challenges", {
   description: text("description").notNull(),
   type: text("type").notNull(), // 'preset' or 'custom'
   requirements: json("requirements").$type<string[]>().notNull(),
-  rewards: json("rewards").$type<Record<string, number>>().notNull(),
+  rewards: json("rewards").$type<Record<string, string | number>>().notNull(),
   isActive: integer("is_active").notNull().default(1),
   endDate: timestamp("end_date").notNull(),
 });
@@ -112,6 +113,34 @@ export type Session = typeof sessions.$inferSelect;
 export type Challenge = typeof challenges.$inferSelect;
 export type Post = typeof posts.$inferSelect;
 export type Department = typeof departments.$inferSelect;
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  sessions: many(sessions),
+  posts: many(posts),
+}));
+
+export const sessionsRelations = relations(sessions, ({ one }) => ({
+  user: one(users, {
+    fields: [sessions.userId],
+    references: [users.id],
+  }),
+}));
+
+export const postsRelations = relations(posts, ({ one }) => ({
+  user: one(users, {
+    fields: [posts.userId],
+    references: [users.id],
+  }),
+  challenge: one(challenges, {
+    fields: [posts.challengeId],
+    references: [challenges.id],
+  }),
+}));
+
+export const challengesRelations = relations(challenges, ({ many }) => ({
+  posts: many(posts),
+}));
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type InsertSession = z.infer<typeof insertSessionSchema>;
