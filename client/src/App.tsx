@@ -1,41 +1,132 @@
-import { Switch, Route } from "wouter";
+import React from "react";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Leaderboard from "@/pages/leaderboard";
 import SubmitPost from "@/pages/submit-post";
 import Resources from "@/pages/resources";
 import Rewards from "@/pages/rewards";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
 import Header from "@/components/header";
+
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { user, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  React.useEffect(() => {
+    if (!isLoading && !user) {
+      setLocation("/login");
+    }
+  }, [user, isLoading, setLocation]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-hungryhub-red"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null;
+  }
+
+  return <>{children}</>;
+}
 
 function Router() {
   return (
-    <div className="min-h-screen bg-hungryhub-beige">
-      <Header />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/leaderboard" component={Leaderboard} />
-          <Route path="/submit" component={SubmitPost} />
-          <Route path="/resources" component={Resources} />
-          <Route path="/rewards" component={Rewards} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-    </div>
+    <Switch>
+      {/* Auth routes - no protection needed */}
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
+      
+      {/* Protected routes */}
+      <Route path="/">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <Home />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
+      <Route path="/leaderboard">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <Leaderboard />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
+      <Route path="/submit">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <SubmitPost />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
+      <Route path="/resources">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <Resources />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
+      <Route path="/rewards">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <Rewards />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

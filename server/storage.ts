@@ -1,6 +1,15 @@
-import { users, challenges, posts, departments, type User, type InsertUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment } from "@shared/schema";
+import { users, challenges, posts, departments, sessions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment } from "@shared/schema";
+import bcrypt from "bcryptjs";
 
 export interface IStorage {
+  // Authentication
+  registerUser(userData: RegisterUser): Promise<User>;
+  loginUser(credentials: LoginUser): Promise<{ user: User; token: string } | null>;
+  createSession(userId: number): Promise<Session>;
+  getSessionByToken(token: string): Promise<Session | undefined>;
+  deleteSession(token: string): Promise<void>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+
   // Users
   getUser(id: number): Promise<User | undefined>;
   getUserByName(name: string): Promise<User | undefined>;
@@ -36,6 +45,7 @@ export interface IStorage {
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
+  private sessions: Map<string, Session>;
   private challenges: Map<number, Challenge>;
   private posts: Map<number, Post>;
   private departments: Map<number, Department>;
@@ -46,6 +56,7 @@ export class MemStorage implements IStorage {
 
   constructor() {
     this.users = new Map();
+    this.sessions = new Map();
     this.challenges = new Map();
     this.posts = new Map();
     this.departments = new Map();
@@ -92,6 +103,12 @@ export class MemStorage implements IStorage {
     userData.forEach(user => {
       const newUser: User = {
         id: this.currentUserId++,
+        email: `${user.name.toLowerCase().replace(' ', '.')}@hungryhub.com`,
+        password: bcrypt.hashSync('password123', 10),
+        fullName: user.name,
+        nickname: user.name.split(' ')[0],
+        photo: null,
+        createdAt: new Date(),
         ...user,
       };
       this.users.set(newUser.id, newUser);
@@ -243,6 +260,84 @@ export class MemStorage implements IStorage {
       };
       this.posts.set(newPost.id, newPost);
     });
+  }
+
+  // Authentication methods
+  async registerUser(userData: RegisterUser): Promise<User> {
+    // Check if user already exists
+    const existingUser = await this.getUserByEmail(userData.email);
+    if (existingUser) {
+      throw new Error('User with this email already exists');
+    }
+
+    const hashedPassword = bcrypt.hashSync(userData.password, 10);
+    const user: User = {
+      id: this.currentUserId++,
+      email: userData.email,
+      password: hashedPassword,
+      fullName: userData.fullName,
+      nickname: userData.nickname,
+      photo: userData.photo || null,
+      name: userData.fullName, // For backward compatibility
+      department: null,
+      totalPosts: 0,
+      totalViews: 0,
+      totalEarnings: 0,
+      createdAt: new Date(),
+    };
+
+    this.users.set(user.id, user);
+    return user;
+  }
+
+  async loginUser(credentials: LoginUser): Promise<{ user: User; token: string } | null> {
+    const user = await this.getUserByEmail(credentials.email);
+    if (!user) {
+      return null;
+    }
+
+    const isValidPassword = bcrypt.compareSync(credentials.password, user.password);
+    if (!isValidPassword) {
+      return null;
+    }
+
+    const session = await this.createSession(user.id);
+    return { user, token: session.token };
+  }
+
+  async createSession(userId: number): Promise<Session> {
+    const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
+
+    const session: Session = {
+      id: Math.floor(Math.random() * 1000000),
+      userId,
+      token,
+      expiresAt,
+      createdAt: new Date(),
+    };
+
+    this.sessions.set(token, session);
+    return session;
+  }
+
+  async getSessionByToken(token: string): Promise<Session | undefined> {
+    const session = this.sessions.get(token);
+    if (!session || session.expiresAt < new Date()) {
+      if (session) {
+        this.sessions.delete(token);
+      }
+      return undefined;
+    }
+    return session;
+  }
+
+  async deleteSession(token: string): Promise<void> {
+    this.sessions.delete(token);
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.email === email);
   }
 
   // Users

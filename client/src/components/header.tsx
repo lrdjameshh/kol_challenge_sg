@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ProfilePopup from "@/components/profile-popup";
 
 const navigation = [
   { name: "🏠 Home", href: "/" },
@@ -42,8 +43,13 @@ export default function Header() {
               ))}
             </div>
           </nav>
-          
-          <div className="md:hidden">
+
+          <div className="flex items-center gap-4">
+            <div className="hidden md:block">
+              <ProfilePopup />
+            </div>
+            
+            <div className="md:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -52,6 +58,7 @@ export default function Header() {
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -73,6 +80,9 @@ export default function Header() {
                 {item.name}
               </Link>
             ))}
+            <div className="pt-4 border-t border-gray-200 mt-4">
+              <ProfilePopup />
+            </div>
           </div>
         </div>
       )}

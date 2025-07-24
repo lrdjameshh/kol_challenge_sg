@@ -1,10 +1,86 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Authentication routes
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const userData = registerUserSchema.parse(req.body);
+      const user = await storage.registerUser(userData);
+      const { password, ...userWithoutPassword } = user;
+      res.status(201).json({ user: userWithoutPassword });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid registration data", errors: error.errors });
+      } else {
+        res.status(400).json({ message: error instanceof Error ? error.message : "Registration failed" });
+      }
+    }
+  });
+
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const credentials = loginUserSchema.parse(req.body);
+      const result = await storage.loginUser(credentials);
+      
+      if (!result) {
+        res.status(401).json({ message: "Invalid email or password" });
+        return;
+      }
+
+      const { password, ...userWithoutPassword } = result.user;
+      res.json({ user: userWithoutPassword, token: result.token });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid login data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Login failed" });
+      }
+    }
+  });
+
+  app.post("/api/auth/logout", async (req, res) => {
+    try {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (token) {
+        await storage.deleteSession(token);
+      }
+      res.json({ message: "Logout successful" });
+    } catch (error) {
+      res.status(500).json({ message: "Logout failed" });
+    }
+  });
+
+  app.get("/api/auth/me", async (req, res) => {
+    try {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        res.status(401).json({ message: "Authentication required" });
+        return;
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        res.status(401).json({ message: "Invalid or expired token" });
+        return;
+      }
+
+      const user = await storage.getUser(session.userId);
+      if (!user) {
+        res.status(401).json({ message: "User not found" });
+        return;
+      }
+
+      const { password, ...userWithoutPassword } = user;
+      res.json({ user: userWithoutPassword });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch user profile" });
+    }
+  });
+
   // Users
   app.get("/api/users", async (req, res) => {
     try {

@@ -4,11 +4,25 @@ import { z } from "zod";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  department: text("department").notNull(),
+  email: text("email").notNull().unique(),
+  password: text("password").notNull(),
+  fullName: text("full_name").notNull(),
+  nickname: text("nickname").notNull(),
+  photo: text("photo"),
+  name: text("name").notNull(), // Keep for backward compatibility
+  department: text("department"),
   totalPosts: integer("total_posts").notNull().default(0),
   totalViews: integer("total_views").notNull().default(0),
   totalEarnings: integer("total_earnings").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const sessions = pgTable("sessions", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id).notNull(),
+  token: text("token").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const challenges = pgTable("challenges", {
@@ -50,6 +64,27 @@ export const insertUserSchema = createInsertSchema(users).omit({
   totalPosts: true,
   totalViews: true,
   totalEarnings: true,
+  createdAt: true,
+});
+
+export const registerUserSchema = z.object({
+  email: z.string().email().refine((email) => email.endsWith('@hungryhub.com'), {
+    message: "Email must be from hungryhub.com domain"
+  }),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  fullName: z.string().min(2, "Full name is required"),
+  nickname: z.string().min(2, "Nickname is required"),
+  photo: z.string().optional(),
+});
+
+export const loginUserSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1, "Password is required"),
+});
+
+export const insertSessionSchema = createInsertSchema(sessions).omit({
+  id: true,
+  createdAt: true,
 });
 
 export const insertChallengeSchema = createInsertSchema(challenges).omit({
@@ -73,10 +108,15 @@ export const insertDepartmentSchema = createInsertSchema(departments).omit({
 });
 
 export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
+export type Session = typeof sessions.$inferSelect;
 export type Challenge = typeof challenges.$inferSelect;
-export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
 export type Post = typeof posts.$inferSelect;
-export type InsertPost = z.infer<typeof insertPostSchema>;
 export type Department = typeof departments.$inferSelect;
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type InsertSession = z.infer<typeof insertSessionSchema>;
+export type RegisterUser = z.infer<typeof registerUserSchema>;
+export type LoginUser = z.infer<typeof loginUserSchema>;
+export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
+export type InsertPost = z.infer<typeof insertPostSchema>;
 export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
