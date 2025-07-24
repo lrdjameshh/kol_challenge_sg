@@ -47,12 +47,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const verifyToken = async (authToken: string) => {
     try {
-      const response = await apiRequest("/api/auth/me", {
+      const response = await fetch("/api/auth/me", {
         headers: {
           Authorization: `Bearer ${authToken}`,
         },
       });
-      setUser(response.user);
+      
+      if (response.ok) {
+        const userData = await response.json();
+        setUser(userData.user);
+      } else {
+        logout();
+      }
     } catch (error) {
       console.error("Token verification failed:", error);
       logout();
@@ -73,12 +79,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     
     // Call logout endpoint if token exists
-    const storedToken = localStorage.getItem("auth_token");
-    if (storedToken) {
-      apiRequest("/api/auth/logout", {
+    if (token) {
+      fetch("/api/auth/logout", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${storedToken}`,
+          Authorization: `Bearer ${token}`,
         },
       }).catch(console.error);
     }
