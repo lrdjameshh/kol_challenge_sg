@@ -68,7 +68,7 @@ export default function ProfilePopup() {
                     {user.department ? (
                       <Badge variant="outline">{user.department}</Badge>
                     ) : (
-                      <span className="text-gray-400">No team assigned</span>
+                      <span className="text-gray-400">No team yet</span>
                     )}
                   </span>
                 </div>

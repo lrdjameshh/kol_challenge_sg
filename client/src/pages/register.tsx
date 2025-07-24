@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { registerUserSchema, type RegisterUser } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
@@ -34,6 +35,7 @@ export default function Register() {
       fullName: "",
       nickname: "",
       photo: "",
+      department: "",
     },
   });
 
@@ -150,6 +152,31 @@ export default function Register() {
                         disabled={isLoading}
                       />
                     </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="department"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Team</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select your team" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="PPT Team">PPT Team</SelectItem>
+                        <SelectItem value="Sales Team">Sales Team</SelectItem>
+                        <SelectItem value="Accounting and Ops Team">Accounting and Ops Team</SelectItem>
+                        <SelectItem value="Marketing Team">Marketing Team</SelectItem>
+                        <SelectItem value="Surasit & Mik (Founders)">Surasit & Mik (Founders)</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}

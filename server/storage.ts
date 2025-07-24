@@ -64,7 +64,7 @@ export class DatabaseStorage implements IStorage {
         nickname: userData.nickname,
         photo: userData.photo || null,
         name: userData.fullName, // For backward compatibility
-        department: null,
+        department: userData.department || null,
       })
       .returning();
     return user;

@@ -76,6 +76,7 @@ export const registerUserSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   nickname: z.string().min(2, "Nickname is required"),
   photo: z.string().optional(),
+  department: z.string().min(1, "Please select your team"),
 });
 
 export const loginUserSchema = z.object({
