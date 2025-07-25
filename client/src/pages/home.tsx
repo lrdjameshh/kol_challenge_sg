@@ -1,29 +1,65 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Link } from "wouter";
 import ChallengeCard from "@/components/challenge-card";
 import SpotlightCard from "@/components/spotlight-card";
 import { Challenge, User, Department } from "@shared/schema";
+import heroImage from "@assets/image_1753420853426.png";
 
 export default function Home() {
   const { data: challenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
   });
 
-  const { data: individualLeaderboard, isLoading: individualLoading } = useQuery<User[]>({
-    queryKey: ["/api/leaderboard/individual"],
-  });
-
   const { data: teamLeaderboard, isLoading: teamLoading } = useQuery<Department[]>({
     queryKey: ["/api/leaderboard/team"],
   });
 
-  const weeklyChallenge = challenges?.[0];
-  const topUsers = individualLeaderboard?.slice(0, 3) || [];
+  // Template challenges for showcase
+  const templateChallenges = [
+    {
+      id: 1,
+      title: "🍜 Foodie Adventure Challenge",
+      description: "Share your most creative dining moments",
+      emoji: "🍜",
+      gradient: "from-orange-400 to-red-500",
+      deadline: "Dec 31, 2025",
+      points: "500 points",
+      details: "Create content showcasing unique dishes, behind-the-scenes moments, or creative food presentations. Perfect for TikTok videos and Instagram stories!",
+      requirements: ["Post on TikTok or Instagram", "Tag @HungryHub", "Include restaurant location", "Show genuine dining experience"],
+      tips: ["Use trending sounds for better reach", "Film in good lighting", "Show your authentic reaction", "Engage with comments"]
+    },
+    {
+      id: 2,
+      title: "🎥 Behind the Scenes Magic",
+      description: "Show the kitchen wizardry and staff interactions",
+      emoji: "🎥",
+      gradient: "from-purple-400 to-pink-500",
+      deadline: "Dec 31, 2025",
+      points: "750 points",
+      details: "Capture the magic happening behind the scenes - chef preparations, staff teamwork, kitchen energy, or service excellence moments.",
+      requirements: ["Get permission from restaurant staff", "Focus on positive interactions", "Highlight HungryHub experience", "Minimum 30 seconds for video"],
+      tips: ["Ask chefs about signature dishes", "Show plating process", "Capture team dynamics", "Use multiple angles"]
+    },
+    {
+      id: 3,
+      title: "👥 Group Dining Experience",
+      description: "Celebrate social moments and group bookings",
+      emoji: "👥",
+      gradient: "from-blue-400 to-indigo-500",
+      deadline: "Dec 31, 2025",
+      points: "650 points",
+      details: "Showcase the social aspect of dining - group celebrations, team lunches, date nights, or family gatherings booked through HungryHub.",
+      requirements: ["Feature group of 3+ people", "Show dining atmosphere", "Highlight social interaction", "Mention HungryHub booking"],
+      tips: ["Capture candid moments", "Show table setup", "Include group reactions", "Film toast or celebration moments"]
+    }
+  ];
+
   const topTeams = teamLeaderboard?.slice(0, 3) || [];
 
-  if (challengesLoading || individualLoading || teamLoading) {
+  if (challengesLoading || teamLoading) {
     return (
       <div className="animate-fade-in">
         <div className="animate-pulse space-y-8">
@@ -57,40 +93,126 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl p-8 mb-8 text-white shadow-2xl overflow-hidden relative">
-        <div className="absolute top-0 right-0 text-8xl opacity-10 transform rotate-12">🍽️</div>
-        <div className="absolute bottom-0 left-0 text-6xl opacity-10">🎉</div>
-        <div className="max-w-3xl relative z-10">
-          <h2 className="text-5xl font-bold mb-4 animate-pulse">🎉 Turn Your Foodie Life Into Epic Rewards!</h2>
-          <p className="text-xl mb-6 text-red-100 leading-relaxed">
-            Share your HungryHub restaurant experiences on TikTok & Instagram. Create amazing content, 
-            compete with your team, and win incredible prizes! 🏆
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/submit">
-              <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-3 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300">
-                🚀 Submit Content Now
-              </Button>
-            </Link>
-            <Link href="/rewards">
-              <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-3 text-lg font-bold transition-all duration-300">
-                🎁 View Rewards
-              </Button>
-            </Link>
+      {/* Hero Section with Image */}
+      <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl mb-8 text-white shadow-2xl overflow-hidden relative">
+        <div className="grid md:grid-cols-2 items-center min-h-[500px]">
+          <div className="p-8 relative z-10">
+            <div className="absolute top-0 right-0 text-6xl opacity-20">🍽️</div>
+            <h2 className="text-5xl font-bold mb-6 animate-bounce">Transform Your Dining Experiences Into Rewards!</h2>
+            <p className="text-xl mb-6 text-red-100 leading-relaxed">
+              Our staff advocacy program turns every HungryHub restaurant visit into an opportunity. 
+              Share authentic moments, create engaging content, and help build our community while earning amazing rewards.
+            </p>
+            <p className="text-lg mb-8 text-red-200">
+              From spa days to team celebrations, your creativity drives both personal rewards and team success in our "Beyond the Buffet" competition.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/submit">
+                <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-3 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300">
+                  🚀 Start Creating
+                </Button>
+              </Link>
+              <Link href="/rewards">
+                <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-3 text-lg font-bold transition-all duration-300">
+                  🎁 View Rewards
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className="relative h-full min-h-[500px]">
+            <img 
+              src={heroImage} 
+              alt="HungryHub Dining Experience" 
+              className="w-full h-full object-cover rounded-r-2xl"
+            />
+            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-red-600/20 rounded-r-2xl"></div>
           </div>
         </div>
       </div>
 
-      {/* Weekly Challenge Highlight */}
-      {weeklyChallenge && (
-        <div className="mb-8">
-          <ChallengeCard 
-            challenge={weeklyChallenge} 
-            onJoin={() => window.location.href = "/submit"}
-          />
+      {/* Active Challenges Section */}
+      <div className="mb-8">
+        <h3 className="text-3xl font-bold text-hungryhub-dark mb-6 text-center animate-pulse">
+          🎯 Active Challenges - Join the Fun!
+        </h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {templateChallenges.map((challenge) => (
+            <Dialog key={challenge.id}>
+              <DialogTrigger asChild>
+                <Card className={`cursor-pointer transform hover:scale-105 transition-all duration-300 hover:shadow-2xl border-2 border-transparent hover:border-hungryhub-red`}>
+                  <CardContent className="p-6">
+                    <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${challenge.gradient} flex items-center justify-center text-2xl mb-4 mx-auto`}>
+                      {challenge.emoji}
+                    </div>
+                    <h4 className="text-xl font-bold text-center mb-3 text-hungryhub-dark">
+                      {challenge.title}
+                    </h4>
+                    <p className="text-gray-600 text-center mb-4">
+                      {challenge.description}
+                    </p>
+                    <div className="text-center space-y-2">
+                      <div className="text-sm text-hungryhub-red font-semibold">
+                        Earn {challenge.points}
+                      </div>
+                      <div className="text-xs text-gray-500">
+                        Deadline: {challenge.deadline}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl flex items-center gap-3">
+                    <span className="text-3xl">{challenge.emoji}</span>
+                    {challenge.title}
+                  </DialogTitle>
+                  <DialogDescription className="text-base text-gray-600">
+                    {challenge.details}
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <div>
+                    <h4 className="font-bold text-lg mb-3 text-hungryhub-red">📋 Requirements</h4>
+                    <ul className="space-y-2">
+                      {challenge.requirements.map((req, index) => (
+                        <li key={index} className="flex items-center gap-2">
+                          <span className="w-2 h-2 bg-hungryhub-red rounded-full"></span>
+                          {req}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-lg mb-3 text-green-600">💡 Tips for Success</h4>
+                    <ul className="space-y-2">
+                      {challenge.tips.map((tip, index) => (
+                        <li key={index} className="flex items-center gap-2">
+                          <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                          {tip}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="bg-gradient-to-r from-hungryhub-red/10 to-red-200/20 p-4 rounded-lg">
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <div className="font-bold text-hungryhub-red">Reward: {challenge.points}</div>
+                        <div className="text-sm text-gray-600">Deadline: {challenge.deadline}</div>
+                      </div>
+                      <Link href="/submit">
+                        <Button className="bg-hungryhub-red hover:bg-red-700 text-white">
+                          🚀 Join Challenge
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          ))}
         </div>
-      )}
+      </div>
 
       {/* Rotating Spotlight */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -126,84 +248,55 @@ export default function Home() {
         />
       </div>
 
-      {/* Leaderboard Previews */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {/* Individual Leaderboard Preview */}
-        <Card className="shadow-lg">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-xl font-semibold text-hungryhub-dark">
-                🏆 Top Individual Contributors
-              </CardTitle>
-              <Link href="/leaderboard" className="text-hungryhub-red hover:underline">
-                View All
-              </Link>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {topUsers.map((user, index) => (
-                <div 
-                  key={user.id} 
-                  className={`flex items-center justify-between p-3 rounded-lg ${
-                    index === 0 ? 'bg-hungryhub-beige' : 'bg-gray-50'
-                  }`}
-                >
-                  <div className="flex items-center">
-                    <span className="text-2xl mr-3">
-                      {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
-                    </span>
-                    <div>
-                      <p className="font-semibold">{user.name}</p>
-                      <p className="text-sm text-gray-600">{user.department} • {user.totalPosts} posts</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-semibold text-hungryhub-red">฿{user.totalEarnings}</p>
-                    <p className="text-sm text-gray-600">{Math.floor(user.totalViews / 1000)}K views</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
+      {/* Team Leaderboard Preview */}
+      <div className="max-w-2xl mx-auto">
         {/* Team Leaderboard Preview */}
-        <Card className="shadow-lg">
-          <CardHeader>
+        <Card className="shadow-xl border-2 border-hungryhub-red">
+          <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white rounded-t-lg">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-xl font-semibold text-hungryhub-dark">
-                🏅 Department Rankings
+              <CardTitle className="text-xl font-semibold flex items-center gap-3">
+                <span className="text-2xl">🏅</span>
+                Team Leaderboard
               </CardTitle>
-              <Link href="/leaderboard" className="text-hungryhub-red hover:underline">
-                View All
+              <Link href="/leaderboard" className="text-white hover:text-red-200 underline">
+                View Full Board
               </Link>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
+          <CardContent className="p-6">
+            <div className="space-y-4">
               {topTeams.map((team, index) => (
                 <div 
                   key={team.id} 
-                  className={`flex items-center justify-between p-3 rounded-lg ${
-                    index === 0 ? 'bg-hungryhub-beige' : 'bg-gray-50'
+                  className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all duration-300 hover:shadow-lg ${
+                    index === 0 ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-300' : 
+                    index === 1 ? 'bg-gradient-to-r from-gray-50 to-slate-50 border-gray-300' :
+                    'bg-gradient-to-r from-orange-50 to-red-50 border-orange-300'
                   }`}
                 >
-                  <div className="flex items-center">
-                    <span className="text-2xl mr-3">
+                  <div className="flex items-center gap-4">
+                    <div className="text-3xl">
                       {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
-                    </span>
+                    </div>
                     <div>
-                      <p className="font-semibold">{team.name}</p>
-                      <p className="text-sm text-gray-600">{team.totalPosts} posts • {team.memberCount} members</p>
+                      <p className="font-bold text-lg text-hungryhub-dark">{team.name}</p>
+                      <p className="text-sm text-gray-600">
+                        {team.totalPosts} posts • {team.memberCount} team members
+                      </p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-hungryhub-red">฿{team.totalEarnings}</p>
-                    <p className="text-sm text-gray-600">{Math.floor(team.totalViews / 1000)}K views</p>
+                    <p className="font-bold text-xl text-hungryhub-red">{team.totalEarnings} pts</p>
+                    <p className="text-sm text-gray-600">{team.totalViews} views</p>
                   </div>
                 </div>
               ))}
+              {topTeams.length === 0 && (
+                <div className="text-center py-8 text-gray-500">
+                  <span className="text-4xl mb-2 block">🚀</span>
+                  Teams are forming... Be the first to submit content!
+                </div>
+              )}
             </div>
           </CardContent>
         </Card>
