@@ -47,6 +47,8 @@ export const posts = pgTable("posts", {
   status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
   views: integer("views").notNull().default(0),
   earnings: integer("earnings").notNull().default(0),
+  points: integer("points").notNull().default(0),
+  rewards: text("rewards").default(""),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   customDescription: text("custom_description"),
 });
@@ -98,6 +100,8 @@ export const insertPostSchema = createInsertSchema(posts).omit({
   status: true,
   views: true,
   earnings: true,
+  points: true,
+  rewards: true,
   createdAt: true,
 });
 

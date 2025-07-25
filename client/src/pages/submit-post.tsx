@@ -25,8 +25,6 @@ const formSchema = z.object({
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
-  usedHashtag: z.boolean().refine((val) => val === true, "You must use #HungryHubStaffUGC"),
-  isAuthentic: z.boolean().refine((val) => val === true, "Content must be authentic"),
 });
 
 export default function SubmitPost() {
@@ -51,8 +49,6 @@ export default function SubmitPost() {
       challengeId: undefined,
       customDescription: "",
       taggedHungryHub: false,
-      usedHashtag: false,
-      isAuthentic: false,
     },
   });
 
@@ -64,12 +60,12 @@ export default function SubmitPost() {
         : "Custom Challenge";
 
       const postData = {
-        userId: 1, // In a real app, this would come from auth
-        challengeId: data.challengeId,
+        userId: 1, // TODO: Replace with actual authenticated user ID
+        challengeId: data.challengeId || null,
         challengeName,
         platform,
         postUrl: data.postUrl,
-        customDescription: data.customDescription,
+        customDescription: data.customDescription || null,
       };
 
       return apiRequest("POST", "/api/posts", postData);
@@ -267,40 +263,7 @@ export default function SubmitPost() {
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="usedHashtag"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                        <FormControl>
-                          <Checkbox 
-                            checked={field.value} 
-                            onCheckedChange={field.onChange}
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel className="text-sm">I used the hashtag #HungryHubStaffUGC</FormLabel>
-                        </div>
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="isAuthentic"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                        <FormControl>
-                          <Checkbox 
-                            checked={field.value} 
-                            onCheckedChange={field.onChange}
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel className="text-sm">My content is authentic and represents my genuine experience</FormLabel>
-                        </div>
-                      </FormItem>
-                    )}
-                  />
+
                 </div>
               </div>
 
