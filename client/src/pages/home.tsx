@@ -7,6 +7,8 @@ import ChallengeCard from "@/components/challenge-card";
 import SpotlightCard from "@/components/spotlight-card";
 import { Challenge, User, Department } from "@shared/schema";
 import heroImage from "@assets/image_1753420853426.png";
+import chillAvatar from "@assets/Chill HH Avatar_1753421388869.png";
+import foodieAvatar from "@assets/avatar standing with knife and fork _1753421388869.png";
 
 export default function Home() {
   const { data: challenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
@@ -78,80 +80,114 @@ export default function Home() {
   return (
     <div className="animate-fade-in">
       {/* Team Competition Banner */}
-      <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-lg shadow-xl mb-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold mb-2">🏆 Hungry Hub, Beyond the buffet</h2>
-            <p className="text-lg">August 1 - September 15 | 11 People, 5 Teams</p>
-            <p className="text-sm mt-2 opacity-90">Teams compete for: 22 Spa Days, Rooftop Party, 11 Free Restaurants, Custom Medals & More!</p>
+      <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-xl shadow-xl mb-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="flex-1">
+            <h2 className="text-xl md:text-2xl font-bold mb-2 flex items-center gap-2">
+              🏆 Hungry Hub, Beyond the buffet
+            </h2>
+            <p className="text-base md:text-lg mb-2">August 1 - September 15</p>
+            <p className="text-sm opacity-90 leading-relaxed">
+              Teams compete for: Spa Days, Rooftop Party, Free Restaurants, Custom Medals & More!
+            </p>
           </div>
-          <div className="text-right">
-            <div className="text-3xl font-bold">5</div>
+          <div className="text-center md:text-right">
+            <div className="text-2xl md:text-3xl font-bold">5</div>
             <div className="text-sm">Teams</div>
-            <div className="text-lg font-semibold">11 People</div>
+            <div className="text-base md:text-lg font-semibold">11 People</div>
           </div>
         </div>
       </div>
 
       {/* Hero Section with Image */}
       <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl mb-8 text-white shadow-2xl overflow-hidden relative">
-        <div className="grid md:grid-cols-2 items-center min-h-[500px]">
-          <div className="p-8 relative z-10">
-            <div className="absolute top-0 right-0 text-6xl opacity-20">🍽️</div>
-            <h2 className="text-5xl font-bold mb-6 animate-bounce">Transform Your Dining Experiences Into Rewards!</h2>
-            <p className="text-xl mb-6 text-red-100 leading-relaxed">
-              Our staff advocacy program turns every HungryHub restaurant visit into an opportunity. 
-              Share authentic moments, create engaging content, and help build our community while earning amazing rewards.
-            </p>
-            <p className="text-lg mb-8 text-red-200">
-              From spa days to team celebrations, your creativity drives both personal rewards and team success in our "Beyond the Buffet" competition.
-            </p>
-            <div className="flex flex-wrap gap-4">
+        <div className="grid lg:grid-cols-2 gap-8 items-center p-8 min-h-[500px]">
+          <div className="relative z-10 space-y-6">
+            <div className="flex items-center gap-4 mb-4">
+              <img 
+                src={chillAvatar} 
+                alt="HungryHub Avatar" 
+                className="w-16 h-16 rounded-full bg-white/20 p-2"
+              />
+              <div className="text-sm">
+                <div className="font-bold">Transform Your Dining Experience</div>
+                <div className="opacity-90">Into Rewards!</div>
+              </div>
+            </div>
+            
+            <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
+              Transform Your Dining Experiences Into Rewards!
+            </h2>
+            
+            <div className="space-y-4 text-lg text-red-100">
+              <p className="leading-relaxed">
+                Our staff advocacy program turns every HungryHub restaurant visit into an opportunity. 
+                Share authentic moments, create engaging content, and help build our community while earning amazing rewards.
+              </p>
+              <p className="text-red-200">
+                From spa days to team celebrations, your creativity drives both personal rewards and team success in our "Beyond the Buffet" competition.
+              </p>
+            </div>
+            
+            <div className="flex flex-wrap gap-4 pt-4">
               <Link href="/submit">
-                <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-3 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300">
+                <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
                   🚀 Start Creating
                 </Button>
               </Link>
               <Link href="/rewards">
-                <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-3 text-lg font-bold transition-all duration-300">
+                <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-4 text-lg font-bold transition-all duration-300 flex items-center gap-2">
                   🎁 View Rewards
                 </Button>
               </Link>
             </div>
           </div>
-          <div className="relative h-full min-h-[500px]">
+          
+          <div className="relative">
             <img 
               src={heroImage} 
               alt="HungryHub Dining Experience" 
-              className="w-full h-full object-cover rounded-r-2xl"
+              className="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-2xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent to-red-600/20 rounded-r-2xl"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
+            <div className="absolute bottom-4 right-4">
+              <img 
+                src={foodieAvatar} 
+                alt="Foodie Avatar" 
+                className="w-12 h-12 rounded-full bg-white/90 p-1 shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </div>
 
       {/* Active Challenges Section */}
       <div className="mb-8">
-        <h3 className="text-3xl font-bold text-hungryhub-dark mb-6 text-center animate-pulse">
-          🎯 Active Challenges - Join the Fun!
-        </h3>
+        <div className="text-center mb-8">
+          <h3 className="text-2xl md:text-3xl font-bold text-hungryhub-dark mb-4 animate-pulse">
+            🎯 Active Challenges - Join the Fun!
+          </h3>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Click on any challenge below to see detailed requirements and start earning points for your team!
+          </p>
+        </div>
         <div className="grid md:grid-cols-3 gap-6">
           {templateChallenges.map((challenge) => (
             <Dialog key={challenge.id}>
               <DialogTrigger asChild>
-                <Card className={`cursor-pointer transform hover:scale-105 transition-all duration-300 hover:shadow-2xl border-2 border-transparent hover:border-hungryhub-red`}>
-                  <CardContent className="p-6">
-                    <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${challenge.gradient} flex items-center justify-center text-2xl mb-4 mx-auto`}>
+                <Card className="cursor-pointer transform hover:scale-105 transition-all duration-300 hover:shadow-2xl border-2 border-transparent hover:border-hungryhub-red h-full">
+                  <CardContent className="p-6 h-full flex flex-col">
+                    <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${challenge.gradient} flex items-center justify-center text-2xl mb-4 mx-auto shadow-lg`}>
                       {challenge.emoji}
                     </div>
-                    <h4 className="text-xl font-bold text-center mb-3 text-hungryhub-dark">
+                    <h4 className="text-lg md:text-xl font-bold text-center mb-3 text-hungryhub-dark">
                       {challenge.title}
                     </h4>
-                    <p className="text-gray-600 text-center mb-4">
+                    <p className="text-gray-600 text-center mb-4 flex-1 text-sm md:text-base">
                       {challenge.description}
                     </p>
-                    <div className="text-center space-y-2">
-                      <div className="text-sm text-hungryhub-red font-semibold">
+                    <div className="text-center space-y-2 mt-auto">
+                      <div className="text-sm text-hungryhub-red font-semibold bg-red-50 px-3 py-1 rounded-full">
                         Earn {challenge.points}
                       </div>
                       <div className="text-xs text-gray-500">
@@ -222,8 +258,8 @@ export default function Home() {
           person={{
             name: "Sarah Kim",
             department: "Marketing Team",
-            achievement: "Created 8 posts this week with 45K total views! 🎉",
-            avatar: "https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+            achievement: "Created 8 posts this week with 45K total views!",
+            avatar: chillAvatar
           }}
         />
         <SpotlightCard 
@@ -232,8 +268,8 @@ export default function Home() {
           person={{
             name: "Mike Chen",
             department: "Tech Team",
-            achievement: "\"Hidden Gem\" video series gained 100K views! 🔥",
-            avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+            achievement: "\"Hidden Gem\" video series gained 100K views!",
+            avatar: foodieAvatar
           }}
         />
         <SpotlightCard 
@@ -242,8 +278,8 @@ export default function Home() {
           person={{
             name: "Marketing Team",
             department: "12 posts • 180K views",
-            achievement: "Team collaboration at its finest! 🎯",
-            avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+            achievement: "Team collaboration at its finest!",
+            avatar: chillAvatar
           }}
         />
       </div>
