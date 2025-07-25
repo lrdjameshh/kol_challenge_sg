@@ -6,7 +6,6 @@ import { Link } from "wouter";
 import ChallengeCard from "@/components/challenge-card";
 import SpotlightCard from "@/components/spotlight-card";
 import { Challenge, User, Department } from "@shared/schema";
-import heroImage from "@assets/image_1753420853426.png";
 import chillAvatar from "@assets/Chill HH Avatar_1753421388869.png";
 import foodieAvatar from "@assets/avatar standing with knife and fork _1753421388869.png";
 
@@ -99,64 +98,51 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Hero Section with Image */}
-      <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl mb-8 text-white shadow-2xl overflow-hidden relative">
-        <div className="grid lg:grid-cols-2 gap-8 items-center p-8 min-h-[500px]">
-          <div className="relative z-10 space-y-6">
-            <div className="flex items-center gap-4 mb-4">
-              <img 
-                src={chillAvatar} 
-                alt="HungryHub Avatar" 
-                className="w-16 h-16 rounded-full bg-white/20 p-2"
-              />
-              <div className="text-sm">
-                <div className="font-bold">Transform Your Dining Experience</div>
-                <div className="opacity-90">Into Rewards!</div>
-              </div>
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl mb-8 text-white shadow-2xl p-8">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <img 
+              src={chillAvatar} 
+              alt="HungryHub Avatar" 
+              className="w-16 h-16 rounded-full bg-white/20 p-2"
+            />
+            <div className="text-lg">
+              <div className="font-bold">Transform Your Dining Experience</div>
+              <div className="opacity-90">Into Rewards!</div>
             </div>
-            
-            <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
-              Transform Your Dining Experiences Into Rewards!
-            </h2>
-            
-            <div className="space-y-4 text-lg text-red-100">
-              <p className="leading-relaxed">
-                Our staff advocacy program turns every HungryHub restaurant visit into an opportunity. 
-                Share authentic moments, create engaging content, and help build our community while earning amazing rewards.
-              </p>
-              <p className="text-red-200">
-                From spa days to team celebrations, your creativity drives both personal rewards and team success in our "Beyond the Buffet" competition.
-              </p>
-            </div>
-            
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Link href="/submit">
-                <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
-                  🚀 Start Creating
-                </Button>
-              </Link>
-              <Link href="/rewards">
-                <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-4 text-lg font-bold transition-all duration-300 flex items-center gap-2">
-                  🎁 View Rewards
-                </Button>
-              </Link>
-            </div>
+            <img 
+              src={foodieAvatar} 
+              alt="Foodie Avatar" 
+              className="w-16 h-16 rounded-full bg-white/20 p-2"
+            />
           </div>
           
-          <div className="relative">
-            <img 
-              src={heroImage} 
-              alt="HungryHub Dining Experience" 
-              className="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-2xl"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
-            <div className="absolute bottom-4 right-4">
-              <img 
-                src={foodieAvatar} 
-                alt="Foodie Avatar" 
-                className="w-12 h-12 rounded-full bg-white/90 p-1 shadow-lg"
-              />
-            </div>
+          <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
+            Transform Your Dining Experiences Into Rewards!
+          </h2>
+          
+          <div className="space-y-4 text-lg text-red-100 max-w-3xl mx-auto">
+            <p className="leading-relaxed">
+              Our staff advocacy program turns every HungryHub restaurant visit into an opportunity. 
+              Share authentic moments, create engaging content, and help build our community while earning amazing rewards.
+            </p>
+            <p className="text-red-200">
+              From spa days to team celebrations, your creativity drives both personal rewards and team success in our "Beyond the Buffet" competition.
+            </p>
+          </div>
+          
+          <div className="flex flex-wrap gap-4 justify-center pt-6">
+            <Link href="/submit">
+              <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                🚀 Start Creating
+              </Button>
+            </Link>
+            <Link href="/rewards">
+              <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-4 text-lg font-bold transition-all duration-300 flex items-center gap-2">
+                🎁 View Rewards
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

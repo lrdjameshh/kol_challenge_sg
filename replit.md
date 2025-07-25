@@ -14,10 +14,14 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 - Fixed post submission crash by adding points and rewards columns to database
 - Removed hashtag and authenticity requirements from submission form per user request
 - Added more engaging visual elements: pulse animations, gradient backgrounds, hover scales
-- Redesigned home page with presentation text and hero image
+- Redesigned home page with presentation text and hero image (later removed per user request)
 - Added active challenges section with 3 template challenges and popup details
 - Removed individual contributors section to focus on team competition
 - Implemented interactive challenge cards with detailed requirements and tips
+- Removed hero image from home page and improved layout design
+- Created comprehensive Resources/Content Creation Tools page with 12 professional tools
+- Added detailed tool descriptions, features, links, and getting started guides
+- Organized tools by category: Video Editing, Photo Editing, Design, Planning, etc.
 
 **July 24, 2025 - Database Integration**
 - Migrated from in-memory storage to PostgreSQL database using Neon
