@@ -1,79 +1,80 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette } from "lucide-react";
 
-const contentTools = [
+const creationTools = [
   {
     name: "CapCut",
     category: "Video Editing",
-    description: "Free mobile video editor with professional templates, effects, and easy-to-use tools perfect for creating engaging social media content.",
+    description: "Professional video editing app with templates, effects, and easy-to-use features perfect for TikTok and Instagram content.",
     icon: Video,
-    type: "mobile",
-    features: ["Templates", "Transitions", "Music Library", "Text Effects"],
+    platform: "Mobile/Desktop",
+    bestFor: ["Video content", "transitions", "effects"],
     link: "https://www.capcut.com/"
   },
   {
     name: "InShot", 
     category: "Video Editing",
-    description: "Popular mobile video and photo editor with powerful editing features, filters, and music integration for social media posts.",
+    description: "Simple yet powerful video editor for quick social media content creation with music, text, and filters.",
     icon: Video,
-    type: "mobile", 
-    features: ["Video Trimming", "Filters", "Music", "Text Overlays"],
+    platform: "Mobile", 
+    bestFor: ["Quick video edits", "Instagram Stories"],
     link: "https://inshot.com/"
   },
   {
     name: "Canva",
-    category: "Design",
-    description: "Web-based design platform with thousands of templates for social media posts, stories, and graphics. Perfect for creating eye-catching visuals.",
-    icon: Image,
-    type: "web",
-    features: ["Templates", "Stock Photos", "Brand Kit", "Collaboration"],
+    category: "Graphic Design",
+    description: "User-friendly design tool with templates for social media posts, stories, and promotional graphics.",
+    icon: Palette,
+    platform: "Web/Mobile",
+    bestFor: ["Graphics", "templates", "social media posts"],
     link: "https://www.canva.com/"
   },
   {
     name: "Picsart",
     category: "Photo Editing",
-    description: "Comprehensive photo editing app with AI-powered tools, filters, and creative effects to enhance your restaurant photos.",
-    icon: Image,
-    type: "mobile",
-    features: ["AI Tools", "Filters", "Background Removal", "Collages"],
+    description: "Comprehensive photo editing app with filters, effects, and creative tools for stunning food photography.",
+    icon: Camera,
+    platform: "Mobile/Desktop",
+    bestFor: ["AI Tools", "Filters", "Background Removal", "Collages"],
     link: "https://picsart.com/"
   },
   {
     name: "Snapseed",
     category: "Photo Editing", 
-    description: "Google's professional photo editing app with advanced tools for fine-tuning your food photography and restaurant shots.",
-    icon: Image,
-    type: "mobile",
-    features: ["Professional Tools", "Selective Editing", "HDR", "Healing"],
+    description: "Google's professional photo editing app with precise controls for color, exposure, and details.",
+    icon: Camera,
+    platform: "Mobile",
+    bestFor: ["Professional Tools", "Selective Editing", "HDR", "Healing"],
     link: "https://snapseed.online/"
   },
   {
     name: "Adobe Lightroom Mobile",
     category: "Photo Editing",
-    description: "Professional photo editing with presets and advanced color grading tools to make your food photos look magazine-quality.",
-    icon: Image,
-    type: "mobile",
-    features: ["Presets", "Color Grading", "RAW Editing", "Cloud Sync"],
+    description: "Professional-grade photo editing with presets and advanced color grading tools.",
+    icon: Camera,
+    platform: "Mobile/Desktop",
+    bestFor: ["Presets", "Color Grading", "RAW Editing", "Cloud Sync"],
     link: "https://lightroom.adobe.com/"
   },
   {
     name: "VSCO",
     category: "Photo Editing",
     description: "Photo editing app known for its film-inspired filters and aesthetic presets, perfect for creating cohesive Instagram feeds.",
-    icon: Image,
-    type: "mobile",
-    features: ["Film Presets", "Advanced Editing", "Community", "Inspiration"],
+    icon: Camera,
+    platform: "Mobile",
+    bestFor: ["Film Presets", "Advanced Editing", "Community", "Inspiration"],
     link: "https://vsco.co/"
   },
   {
     name: "Mematic",
-    category: "Meme Creation",
+    category: "Content Creation",
     description: "Simple meme generator for creating funny, relatable content that can boost engagement on your restaurant posts.",
     icon: MessageSquare,
-    type: "mobile",
-    features: ["Meme Templates", "Text Tools", "Quick Creation", "Trending Formats"],
+    platform: "Mobile",
+    bestFor: ["Meme Templates", "Text Tools", "Quick Creation", "Trending Formats"],
     link: "https://www.mematic.net/"
   },
   {
@@ -81,8 +82,8 @@ const contentTools = [
     category: "Content Ideas",
     description: "Use ChatGPT, Claude, or other AI assistants to brainstorm content ideas, write captions, and plan your social media strategy.",
     icon: Sparkles,
-    type: "web",
-    features: ["Idea Generation", "Caption Writing", "Strategy Planning", "Trend Analysis"],
+    platform: "Web",
+    bestFor: ["Idea Generation", "Caption Writing", "Strategy Planning", "Trend Analysis"],
     link: "https://chatgpt.com/"
   },
   {
@@ -90,8 +91,8 @@ const contentTools = [
     category: "Planning",
     description: "Plan your content calendar, write captions in advance, and collaborate with team members on content strategies.",
     icon: FileText,
-    type: "web",
-    features: ["Content Planning", "Collaboration", "Templates", "Version History"],
+    platform: "Web",
+    bestFor: ["Content Planning", "Collaboration", "Templates", "Version History"],
     link: "https://docs.google.com/"
   },
   {
@@ -99,8 +100,8 @@ const contentTools = [
     category: "Planning",
     description: "Alternative to Google Docs for content planning and caption writing with offline capabilities and professional formatting.",
     icon: FileText,
-    type: "web",
-    features: ["Offline Editing", "Professional Templates", "Real-time Collaboration", "Advanced Formatting"],
+    platform: "Web",
+    bestFor: ["Offline Editing", "Professional Templates", "Real-time Collaboration", "Advanced Formatting"],
     link: "https://office.microsoft.com/word"
   },
   {
@@ -108,163 +109,223 @@ const contentTools = [
     category: "Quick Ideas",
     description: "Your phone's built-in notes app for jotting down quick content ideas, hashtags, and inspiration when you're on the go.",
     icon: Edit,
-    type: "mobile",
-    features: ["Quick Access", "Voice Notes", "Photo Attachments", "Cross-device Sync"],
+    platform: "Mobile",
+    bestFor: ["Quick Access", "Voice Notes", "Photo Attachments", "Cross-device Sync"],
     link: null
   }
 ];
 
-const categoryColors = {
-  "Video Editing": "bg-red-100 text-red-800 border-red-200",
-  "Photo Editing": "bg-blue-100 text-blue-800 border-blue-200", 
-  "Design": "bg-purple-100 text-purple-800 border-purple-200",
-  "Meme Creation": "bg-yellow-100 text-yellow-800 border-yellow-200",
-  "Content Ideas": "bg-green-100 text-green-800 border-green-200",
-  "Planning": "bg-indigo-100 text-indigo-800 border-indigo-200",
-  "Quick Ideas": "bg-gray-100 text-gray-800 border-gray-200"
-};
+const bestPractices = [
+  {
+    title: "Photography Tips",
+    icon: Camera,
+    tips: [
+      "Use natural lighting whenever possible - avoid harsh fluorescent or dim lighting",
+      "Capture multiple angles and perspectives of dishes and dining experiences",
+      "Show the restaurant atmosphere, not just the food",
+      "Include people enjoying their meals for authentic social moments",
+      "Take photos during golden hour (just after sunrise or before sunset) for warm, appealing light"
+    ]
+  },
+  {
+    title: "Video Content",
+    icon: Video,
+    tips: [
+      "Keep videos between 15-60 seconds for optimal engagement",
+      "Add trending music or sounds to increase discoverability",
+      "Include captions for accessibility and silent viewing",
+      "Show behind-the-scenes content like food preparation",
+      "Use smooth transitions and stable camera movements"
+    ]
+  },
+  {
+    title: "Content Strategy",
+    icon: Sparkles,
+    tips: [
+      "Tell a story with your content - what makes this experience special?",
+      "Ask questions in captions to encourage engagement",
+      "Use relevant hashtags but don't overdo it (5-10 hashtags max)",
+      "Post consistently to build audience expectations",
+      "Engage with comments and other creators in your niche"
+    ]
+  }
+];
+
+const campaignGuidelines = [
+  {
+    title: "HungryHub Brand Guidelines",
+    content: [
+      "Always mention HungryHub when showcasing restaurant experiences",
+      "Use our brand colors: Red (#E53E3E) and Beige (#F7FAFC) when creating graphics",
+      "Include the HungryHub logo when appropriate and ensure it's clearly visible",
+      "Maintain a positive, enthusiastic tone that reflects our brand personality"
+    ]
+  },
+  {
+    title: "Content Requirements",
+    content: [
+      "All posts must feature genuine HungryHub restaurant experiences",
+      "Include location tags and restaurant names when posting",
+      "Ensure content is appropriate for all audiences",
+      "Get permission before filming staff or other diners",
+      "Follow platform-specific guidelines for each social media channel"
+    ]
+  },
+  {
+    title: "Team Competition Rules",
+    content: [
+      "Submit content through the HungryHub staff portal for point tracking",
+      "Team points are awarded based on engagement, creativity, and adherence to guidelines",
+      "Individual contributions count toward your team's overall score",
+      "Bonus points available for viral content and innovative approaches",
+      "Campaign runs from August 1 - September 15, 2025"
+    ]
+  }
+];
 
 export default function Resources() {
-  const categories = Array.from(new Set(contentTools.map(tool => tool.category)));
-
   return (
-    <div className="animate-fade-in">
+    <div className="animate-fade-in max-w-6xl mx-auto">
       {/* Header */}
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          📱 Content Creation Resources
+        <div className="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
+          Creator Resources
+        </div>
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          Content Creation Resources
         </h1>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Professional tools and apps to help you create amazing content for your HungryHub posts. 
-          From video editing to photo enhancement, these tools will take your content to the next level.
+          Everything you need to create engaging, professional-quality content for the campaign.
+          From editing tools to best practices, we've got you covered.
         </p>
       </div>
 
-      {/* Quick Tips Banner */}
-      <div className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white p-6 rounded-xl shadow-lg mb-8">
-        <h2 className="text-2xl font-bold mb-3">💡 Pro Tips for Better Content</h2>
-        <div className="grid md:grid-cols-3 gap-4 text-sm">
-          <div>
-            <div className="font-semibold mb-1">📸 Photography</div>
-            <div>Use natural lighting, capture multiple angles, and show the dining atmosphere</div>
-          </div>
-          <div>
-            <div className="font-semibold mb-1">🎬 Video</div>
-            <div>Keep videos short (15-60s), add trending music, and include captions</div>
-          </div>
-          <div>
-            <div className="font-semibold mb-1">✍️ Captions</div>
-            <div>Tell a story, ask questions, and include relevant hashtags</div>
-          </div>
-        </div>
-      </div>
+      {/* Tabbed Interface */}
+      <Tabs defaultValue="tools" className="w-full">
+        <TabsList className="grid w-full grid-cols-3 mb-8">
+          <TabsTrigger value="tools" className="text-base font-medium">Creation Tools</TabsTrigger>
+          <TabsTrigger value="tips" className="text-base font-medium">Tips & Best Practices</TabsTrigger>
+          <TabsTrigger value="guidelines" className="text-base font-medium">Campaign Guidelines</TabsTrigger>
+        </TabsList>
 
-      {/* Tools Grid */}
-      <div className="space-y-8">
-        {categories.map(category => (
-          <div key={category}>
-            <h2 className="text-2xl font-bold text-hungryhub-dark mb-4 flex items-center gap-2">
-              {category === "Video Editing" && "🎬"}
-              {category === "Photo Editing" && "📸"} 
-              {category === "Design" && "🎨"}
-              {category === "Meme Creation" && "😄"}
-              {category === "Content Ideas" && "💡"}
-              {category === "Planning" && "📋"}
-              {category === "Quick Ideas" && "⚡"}
-              {category}
-            </h2>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {contentTools
-                .filter(tool => tool.category === category)
-                .map((tool, index) => {
-                  const IconComponent = tool.icon;
-                  return (
-                    <Card key={index} className="hover:shadow-lg transition-all duration-300 border-2 hover:border-hungryhub-red">
-                      <CardHeader>
-                        <div className="flex items-start justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="p-2 bg-hungryhub-red/10 rounded-lg">
-                              <IconComponent className="w-6 h-6 text-hungryhub-red" />
-                            </div>
-                            <div>
-                              <CardTitle className="text-lg">{tool.name}</CardTitle>
-                              <Badge className={`text-xs ${categoryColors[tool.category as keyof typeof categoryColors]}`}>
-                                {tool.type === "mobile" ? "📱 Mobile" : "💻 Web"}
-                              </Badge>
-                            </div>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      
-                      <CardContent className="space-y-4">
-                        <CardDescription className="text-sm leading-relaxed">
-                          {tool.description}
-                        </CardDescription>
-                        
-                        <div className="space-y-2">
-                          <div className="text-sm font-semibold text-hungryhub-dark">Key Features:</div>
-                          <div className="flex flex-wrap gap-1">
-                            {tool.features.map((feature, idx) => (
-                              <Badge key={idx} variant="outline" className="text-xs">
-                                {feature}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-                        
-                        {tool.link && (
-                          <Button 
-                            asChild 
-                            className="w-full bg-hungryhub-red hover:bg-red-700"
+        {/* Creation Tools Tab */}
+        <TabsContent value="tools" className="space-y-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {creationTools.map((tool, index) => {
+              const IconComponent = tool.icon;
+              return (
+                <Card key={index} className="hover:shadow-lg transition-all duration-300 border border-gray-200">
+                  <CardHeader className="pb-4">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-gray-100 rounded-lg">
+                        <IconComponent className="w-5 h-5 text-gray-700" />
+                      </div>
+                      <div className="flex-1">
+                        <CardTitle className="text-lg font-semibold">{tool.name}</CardTitle>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Badge variant="outline" className="text-xs">
+                            {tool.category}
+                          </Badge>
+                          <Badge 
+                            className={`text-xs ${
+                              tool.platform.includes('Mobile') ? 'bg-green-100 text-green-800' : 
+                              'bg-blue-100 text-blue-800'
+                            }`}
                           >
-                            <a href={tool.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                              <ExternalLink className="w-4 h-4" />
-                              Visit {tool.name}
-                            </a>
-                          </Button>
-                        )}
-                        
-                        {!tool.link && (
-                          <div className="text-center text-sm text-gray-500 py-2">
-                            Available on your device
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-            </div>
+                            {tool.platform.includes('Mobile') ? '📱 Mobile' : '💻 Web'}{tool.platform.includes('/') ? '/Desktop' : ''}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  
+                  <CardContent className="space-y-4">
+                    <CardDescription className="text-sm leading-relaxed text-gray-600">
+                      {tool.description}
+                    </CardDescription>
+                    
+                    <div>
+                      <div className="text-sm font-semibold text-gray-900 mb-2">Best for:</div>
+                      <div className="text-sm text-gray-600">
+                        {tool.bestFor.join(', ')}
+                      </div>
+                    </div>
+                    
+                    {tool.link ? (
+                      <Button 
+                        asChild 
+                        variant="outline"
+                        className="w-full border-gray-300 hover:bg-gray-50"
+                      >
+                        <a href={tool.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                          <ExternalLink className="w-4 h-4" />
+                          Learn More
+                        </a>
+                      </Button>
+                    ) : (
+                      <div className="text-center text-sm text-gray-500 py-2 border border-gray-200 rounded">
+                        Available on your device
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
-        ))}
-      </div>
+        </TabsContent>
 
-      {/* Getting Started Section */}
-      <div className="mt-12 bg-gray-50 p-8 rounded-xl">
-        <h2 className="text-2xl font-bold text-hungryhub-dark mb-4 text-center">
-          🚀 Getting Started
-        </h2>
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div>
-            <h3 className="font-semibold mb-2">For Beginners:</h3>
-            <ul className="text-sm space-y-1 text-gray-700">
-              <li>• Start with your phone's camera and Notes app</li>
-              <li>• Try Canva for simple graphics and templates</li>
-              <li>• Use CapCut for basic video editing</li>
-              <li>• Practice with one tool at a time</li>
-            </ul>
+        {/* Tips & Best Practices Tab */}
+        <TabsContent value="tips" className="space-y-8">
+          <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
+            {bestPractices.map((section, index) => {
+              const IconComponent = section.icon;
+              return (
+                <Card key={index} className="border border-gray-200">
+                  <CardHeader>
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-hungryhub-red/10 rounded-lg">
+                        <IconComponent className="w-5 h-5 text-hungryhub-red" />
+                      </div>
+                      <CardTitle className="text-lg font-semibold">{section.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {section.tips.map((tip, tipIndex) => (
+                        <li key={tipIndex} className="text-sm text-gray-600 flex items-start gap-2">
+                          <span className="text-hungryhub-red font-bold">•</span>
+                          <span>{tip}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
-          <div>
-            <h3 className="font-semibold mb-2">For Advanced Users:</h3>
-            <ul className="text-sm space-y-1 text-gray-700">
-              <li>• Combine multiple tools for professional content</li>
-              <li>• Use Adobe Lightroom for photo consistency</li>
-              <li>• Plan content calendars in Google Docs</li>
-              <li>• Experiment with AI for creative ideas</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+        </TabsContent>
+
+        {/* Campaign Guidelines Tab */}
+        <TabsContent value="guidelines" className="space-y-6">
+          {campaignGuidelines.map((section, index) => (
+            <Card key={index} className="border border-gray-200">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-gray-900">{section.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {section.content.map((item, itemIndex) => (
+                    <li key={itemIndex} className="text-sm text-gray-600 flex items-start gap-2">
+                      <span className="text-hungryhub-red font-bold">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
