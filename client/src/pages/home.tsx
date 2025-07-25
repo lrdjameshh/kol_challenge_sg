@@ -58,18 +58,27 @@ export default function Home() {
       </div>
 
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-hungryhub-red to-red-600 rounded-2xl p-8 mb-8 text-white">
-        <div className="max-w-3xl">
-          <h2 className="text-4xl font-bold mb-4">🎉 Turn Your Foodie Life Into Free Meals!</h2>
-          <p className="text-xl mb-6 text-red-100">
-            Share your HungryHub restaurant experiences on TikTok & Instagram. Post authentic content, 
-            earn rewards, and become our top advocate!
+      <div className="bg-gradient-to-r from-hungryhub-red via-red-600 to-pink-600 rounded-2xl p-8 mb-8 text-white shadow-2xl overflow-hidden relative">
+        <div className="absolute top-0 right-0 text-8xl opacity-10 transform rotate-12">🍽️</div>
+        <div className="absolute bottom-0 left-0 text-6xl opacity-10">🎉</div>
+        <div className="max-w-3xl relative z-10">
+          <h2 className="text-5xl font-bold mb-4 animate-pulse">🎉 Turn Your Foodie Life Into Epic Rewards!</h2>
+          <p className="text-xl mb-6 text-red-100 leading-relaxed">
+            Share your HungryHub restaurant experiences on TikTok & Instagram. Create amazing content, 
+            compete with your team, and win incredible prizes! 🏆
           </p>
-          <Link href="/submit">
-            <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-3 text-lg">
-              🚀 Start Earning Now
-            </Button>
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/submit">
+              <Button className="bg-white text-hungryhub-red hover:bg-gray-100 px-8 py-3 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300">
+                🚀 Submit Content Now
+              </Button>
+            </Link>
+            <Link href="/rewards">
+              <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-3 text-lg font-bold transition-all duration-300">
+                🎁 View Rewards
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 

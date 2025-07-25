@@ -1,266 +1,228 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function Rewards() {
-  const guaranteedRewards = [
+  const finalRewards = [
     {
-      contentType: "🎥 TikTok Post",
-      platform: "TikTok",
-      reward: "฿200",
-      requirements: "Tag @HungryHub, use #HungryHubStaffUGC"
+      emoji: "🍽️",
+      title: "Lunch on HH",
+      description: "Free lunch sponsored by HungryHub",
+      type: "meal"
     },
     {
-      contentType: "📸 Instagram Post",
-      platform: "Instagram",
-      reward: "฿150",
-      requirements: "Tag @HungryHub, use #HungryHubStaffUGC"
+      emoji: "🏠", 
+      title: "Work from home",
+      description: "Flexible work arrangement privilege",
+      type: "lifestyle"
     },
     {
-      contentType: "📱 Instagram Story",
-      platform: "Instagram",
-      reward: "฿75",
-      requirements: "Tag @HungryHub, use #HungryHubStaffUGC"
+      emoji: "☕",
+      title: "Week of Sukhumvit coffee",
+      description: "Premium coffee for one week",
+      type: "beverage"
     },
     {
-      contentType: "🎵 Trending Audio",
-      platform: "Any",
-      reward: "Double Credit",
-      requirements: "Use trending sound + regular requirements",
-      highlight: "bonus"
+      emoji: "🍿",
+      title: "Team Snacks", 
+      description: "Snacks for your entire team",
+      type: "team"
     },
     {
-      contentType: "🎯 3 Posts in Month",
-      platform: "Any",
-      reward: "Free Meal",
-      requirements: "Complete 3 posts within calendar month",
-      highlight: "milestone"
+      emoji: "📱",
+      title: "Free 129 THB subscription for all team",
+      description: "Premium subscription for everyone",
+      type: "team"
+    },
+    {
+      emoji: "🏆",
+      title: "Cup",
+      description: "Trophy cup award",
+      type: "trophy"
+    },
+    {
+      emoji: "🥇",
+      title: "Medal",
+      description: "Achievement medal",
+      type: "trophy"
+    },
+    {
+      emoji: "💆",
+      title: "Spa ½ Day",
+      description: "Half day spa treatment",
+      type: "wellness"
+    },
+    {
+      emoji: "🎬",
+      title: "Cinema ½ Day", 
+      description: "Half day cinema experience",
+      type: "entertainment"
+    },
+    {
+      emoji: "🎉",
+      title: "Rooftop celebration",
+      description: "Special rooftop party event",
+      type: "celebration"
+    },
+    {
+      emoji: "🏖️",
+      title: "1 extra day Holiday",
+      description: "Additional vacation day",
+      type: "lifestyle"
     }
   ];
 
-  const personalRewards = [
-    {
-      emoji: "🧋",
-      title: "Bubble Tea",
-      description: "Individual achievement reward",
-      reward: "Free Bubble Tea",
-      gradient: "from-purple-100 to-pink-100"
-    },
-    {
-      emoji: "🍽️",
-      title: "Free Restaurant 1",
-      description: "Dining credit at partner restaurant",
-      reward: "Free Meal",
-      gradient: "from-blue-100 to-cyan-100"
-    },
-    {
-      emoji: "💰",
-      title: "Cash-Back",
-      description: "Direct monetary reward",
-      reward: "Cash Back",
-      gradient: "from-green-100 to-teal-100"
-    },
-    {
-      emoji: "🏠",
-      title: "Free Rooftop",
-      description: "Special rooftop dining experience",
-      reward: "Rooftop Access",
-      gradient: "from-orange-100 to-red-100"
-    },
-    {
-      emoji: "🎁",
-      title: "Gift Card",
-      description: "Flexible reward options",
-      reward: "Gift Card",
-      gradient: "from-yellow-100 to-orange-100"
-    },
-    {
-      emoji: "🎡",
-      title: "Surprise Meal Box",
-      description: "Mystery dining experience",
-      reward: "Surprise Box",
-      gradient: "from-pink-100 to-purple-100"
-    },
-    {
-      emoji: "🎫",
-      title: "Free Subscription",
-      description: "HungryHub premium access",
-      reward: "Free Subscription",
-      gradient: "from-indigo-100 to-blue-100"
-    },
-    {
-      emoji: "🍽️",
-      title: "Free Restaurant 3",
-      description: "Premium dining experience",
-      reward: "Premium Meal",
-      gradient: "from-teal-100 to-green-100"
-    },
-    {
-      emoji: "🌅",
-      title: "Extra 1 Day Off",
-      description: "Additional personal day",
-      reward: "Day Off",
-      gradient: "from-cyan-100 to-blue-100"
-    },
-    {
-      emoji: "🧘",
-      title: "Field Trip (Spa Day)",
-      description: "Wellness and relaxation reward",
-      reward: "Spa Experience",
-      gradient: "from-green-100 to-teal-100"
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'meal': return 'from-orange-400 to-red-500';
+      case 'lifestyle': return 'from-blue-400 to-indigo-500';
+      case 'beverage': return 'from-amber-400 to-orange-500';
+      case 'team': return 'from-purple-400 to-pink-500';
+      case 'trophy': return 'from-yellow-400 to-amber-500';
+      case 'wellness': return 'from-green-400 to-teal-500';
+      case 'entertainment': return 'from-red-400 to-pink-500';
+      case 'celebration': return 'from-indigo-400 to-purple-500';
+      default: return 'from-gray-400 to-gray-500';
     }
-  ];
+  };
 
-  const teamRewards = [
-    {
-      emoji: "🧖",
-      title: "Spa / Cinema Day (2p)",
-      description: "Relax and recharge",
-      reward: "Relaxation Experience",
-      quantity: "22 total"
-    },
-    {
-      emoji: "🌇",
-      title: "Rooftop Party",
-      description: "Full team night out",
-      reward: "Team Night Out",
-      quantity: "1 party"
-    },
-    {
-      emoji: "🍟",
-      title: "Choose Your Team Snack",
-      description: "You decide, we deliver",
-      reward: "Snack Selection",
-      quantity: "1 team"
-    },
-    {
-      emoji: "🍔",
-      title: "Free Restaurant (Tier 1)",
-      description: "Go anywhere you love on us",
-      reward: "Premium Dining",
-      quantity: "11 total"
-    },
-    {
-      emoji: "🧋",
-      title: "Bubble Tea / Coffee",
-      description: "Weekly drops for active teams",
-      reward: "Weekly Refreshments",
-      quantity: "110 total"
-    },
-    {
-      emoji: "🏅",
-      title: "Medals",
-      description: "Custom engraved for MVPs",
-      reward: "Custom Medals",
-      quantity: "5 total"
+  const getTypeIcon = (type: string) => {
+    switch (type) {
+      case 'meal': return '🍽️';
+      case 'lifestyle': return '🏠';
+      case 'beverage': return '☕';
+      case 'team': return '👥';
+      case 'trophy': return '🏆';
+      case 'wellness': return '💆';
+      case 'entertainment': return '🎬';
+      case 'celebration': return '🎉';
+      default: return '🎁';
     }
-  ];
+  };
 
   return (
     <div className="animate-fade-in">
-      <div className="mb-6">
-        <h2 className="text-3xl font-bold text-hungryhub-dark mb-2">🎁 Rewards Structure</h2>
-        <p className="text-gray-600">Earn rewards for every post and unlock special bonuses</p>
-        <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <p className="text-sm text-blue-800">
-            <strong>New Reward System:</strong> We've expanded our rewards to include both individual achievements and team-based incentives. 
-            From bubble tea to staycations, there's something for everyone!
+      <div className="mb-8">
+        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">
+          🎁 Epic Rewards Await!
+        </h2>
+        <p className="text-lg text-gray-600">
+          Participate in "Beyond the Buffet" and win amazing prizes! 🚀
+        </p>
+        <div className="mt-4 p-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl border-2 border-purple-200 shadow-lg">
+          <div className="flex items-center gap-3 mb-3">
+            <span className="text-3xl animate-pulse">🏆</span>
+            <h3 className="text-xl font-bold text-purple-800">Competition Period</h3>
+          </div>
+          <p className="text-purple-700 font-semibold text-lg">
+            August 1 - September 15, 2025
+          </p>
+          <p className="text-purple-600 mt-2">
+            5 Teams • 11 Participants • Endless Fun!
           </p>
         </div>
       </div>
 
-      {/* Guaranteed Rewards */}
-      <Card className="shadow-lg mb-8">
-        <CardHeader>
-          <CardTitle>💰 Guaranteed Rewards</CardTitle>
+      {/* Final Rewards Grid */}
+      <Card className="shadow-xl mb-8 border-2 border-hungryhub-red overflow-hidden">
+        <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white">
+          <CardTitle className="text-2xl flex items-center gap-3">
+            <span className="text-3xl animate-bounce">🎯</span>
+            Competition Rewards
+          </CardTitle>
         </CardHeader>
-        <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader className="bg-hungryhub-beige">
-                <TableRow>
-                  <TableHead className="px-6 py-3 text-left text-sm font-semibold text-hungryhub-dark">
-                    Content Type
-                  </TableHead>
-                  <TableHead className="px-6 py-3 text-left text-sm font-semibold text-hungryhub-dark">
-                    Platform
-                  </TableHead>
-                  <TableHead className="px-6 py-3 text-left text-sm font-semibold text-hungryhub-dark">
-                    Reward
-                  </TableHead>
-                  <TableHead className="px-6 py-3 text-left text-sm font-semibold text-hungryhub-dark">
-                    Requirements
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody className="divide-y divide-gray-200">
-                {guaranteedRewards.map((reward, index) => (
-                  <TableRow 
-                    key={index} 
-                    className={
-                      reward.highlight === "bonus" ? "bg-yellow-50" : 
-                      reward.highlight === "milestone" ? "bg-green-50" : ""
-                    }
-                  >
-                    <TableCell className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <span className="font-semibold">{reward.contentType}</span>
-                      </div>
-                    </TableCell>
-                    <TableCell className="px-6 py-4 whitespace-nowrap">
-                      {reward.platform}
-                    </TableCell>
-                    <TableCell className="px-6 py-4 whitespace-nowrap">
-                      <span className={`font-semibold ${
-                        reward.highlight === "bonus" ? "text-orange-600" :
-                        reward.highlight === "milestone" ? "text-green-600" :
-                        "text-hungryhub-red"
-                      }`}>
-                        {reward.reward}
-                      </span>
-                    </TableCell>
-                    <TableCell className="px-6 py-4 text-sm text-gray-600">
-                      {reward.requirements}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+        <CardContent className="p-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {finalRewards.map((reward, index) => (
+              <div 
+                key={index} 
+                className={`relative p-6 rounded-xl bg-gradient-to-br ${getTypeColor(reward.type)} text-white shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 cursor-pointer group`}
+              >
+                <div className="absolute top-2 right-2 opacity-20 text-6xl">
+                  {getTypeIcon(reward.type)}
+                </div>
+                <div className="relative z-10">
+                  <div className="text-4xl mb-3 group-hover:animate-bounce">
+                    {reward.emoji}
+                  </div>
+                  <h4 className="font-bold text-lg mb-2 text-white">
+                    {reward.title}
+                  </h4>
+                  <p className="text-sm text-white/90 leading-relaxed">
+                    {reward.description}
+                  </p>
+                  <div className="mt-3 px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wide">
+                    {reward.type}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </CardContent>
       </Card>
 
       {/* Team Competition Notice */}
-      <Card className="shadow-lg mb-8 border-purple-200">
-        <CardHeader>
-          <CardTitle className="text-purple-600">🚨 Team Competition Only - No Individual Participation</CardTitle>
+      <Card className="shadow-xl border-2 border-purple-300 overflow-hidden">
+        <CardHeader className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+          <CardTitle className="flex items-center gap-3">
+            <span className="text-3xl animate-pulse">⚡</span>
+            Team Competition Rules
+          </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="bg-purple-50 p-4 rounded-lg">
-            <p className="text-purple-800 font-medium mb-2">August 1 - September 15, 2025</p>
-            <p className="text-purple-700">This competition is exclusively for teams. All rewards are team-based with 11 team members competing across 5 teams.</p>
-            <p className="text-purple-600 text-sm mt-2">Teams: PPT Team, Sales Team, Accounting and Ops Team, Marketing Team, and Surasit & Mik (Founders)</p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Team Rewards */}
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle>👥 Team Based Rewards</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid md:grid-cols-3 gap-4">
-            {teamRewards.map((reward, index) => (
-              <div key={index} className="bg-hungryhub-beige rounded-lg p-4">
-                <div className="text-center">
-                  <span className="text-3xl mb-2 block">{reward.emoji}</span>
-                  <h4 className="font-semibold text-hungryhub-dark mb-1 text-sm">{reward.title}</h4>
-                  <p className="text-xs text-gray-600 mb-2">{reward.description}</p>
-                  <p className="font-bold text-hungryhub-red text-sm">{reward.reward}</p>
-                  <p className="text-xs text-purple-600 mt-1">{reward.quantity}</p>
+        <CardContent className="p-6">
+          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl border border-purple-200">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 className="font-bold text-purple-800 mb-3 text-lg">
+                  🎯 Competition Format
+                </h4>
+                <ul className="space-y-2 text-purple-700">
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+                    Team-based competition only
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+                    No individual participation
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
+                    Points awarded manually by judges
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-bold text-purple-800 mb-3 text-lg">
+                  👥 Participating Teams
+                </h4>
+                <div className="space-y-2 text-purple-700">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">📊</span>
+                    PPT Team
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">💼</span>
+                    Sales Team
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">📈</span>
+                    Accounting and Ops Team
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">🎨</span>
+                    Marketing Team
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">👑</span>
+                    Surasit & Mik (Founders)
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
+            <div className="mt-6 p-4 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-lg border border-yellow-300">
+              <p className="text-yellow-800 font-medium text-center">
+                <span className="text-xl mr-2">🔥</span>
+                Submit your best content and help your team win these amazing rewards!
+              </p>
+            </div>
           </div>
         </CardContent>
       </Card>

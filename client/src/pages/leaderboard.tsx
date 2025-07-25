@@ -31,7 +31,7 @@ export default function Leaderboard() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-hungryhub-dark mb-2">🏆 Hungry Hub, Beyond the buffet</h2>
+        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-pulse">🏆 Beyond the Buffet Leaderboard</h2>
         <div className="mb-4 p-4 bg-purple-50 rounded-lg border border-purple-200">
           <p className="text-purple-800 font-medium">
             <strong>TEAM COMPETITION ONLY:</strong> August 1 - September 15 | No individual participation. 11 people competing across 5 teams for amazing rewards.

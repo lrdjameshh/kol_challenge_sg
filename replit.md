@@ -6,6 +6,15 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 ## Recent Changes
 
+**July 25, 2025 - Enhanced UX and Fixed Team Leaderboard**
+- Fixed team leaderboard by implementing proper aggregation of user stats by department
+- Added entertaining UX elements: animated bouncing titles, gradient buttons, hover effects
+- Updated rewards page with new final reward list from user requirements
+- Enhanced submit form with team competition messaging and improved styling
+- Fixed post submission crash by adding points and rewards columns to database
+- Removed hashtag and authenticity requirements from submission form per user request
+- Added more engaging visual elements: pulse animations, gradient backgrounds, hover scales
+
 **July 24, 2025 - Database Integration**
 - Migrated from in-memory storage to PostgreSQL database using Neon
 - Updated storage layer from MemStorage to DatabaseStorage implementation

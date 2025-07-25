@@ -277,10 +277,42 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTeamLeaderboard(): Promise<Department[]> {
-    return await db
+    // Get all users with departments and aggregate their stats
+    const allUsers = await db
       .select()
-      .from(departments)
-      .orderBy(desc(departments.totalEarnings));
+      .from(users);
+    
+    // Create team statistics map
+    const teamStats = new Map<string, Department>();
+    
+    for (const user of allUsers) {
+      if (!user.department) continue;
+      
+      if (!teamStats.has(user.department)) {
+        teamStats.set(user.department, {
+          id: 0, // Will be set properly
+          name: user.department,
+          totalPosts: 0,
+          totalViews: 0,
+          totalEarnings: 0,
+          memberCount: 0
+        });
+      }
+      
+      const team = teamStats.get(user.department)!;
+      team.totalPosts += user.totalPosts;
+      team.totalViews += user.totalViews;
+      team.totalEarnings += user.totalEarnings;
+      team.memberCount += 1;
+    }
+    
+    // Convert to array and sort by total posts (since earnings are 0)
+    const teams = Array.from(teamStats.values());
+    teams.forEach((team, index) => {
+      team.id = index + 1; // Assign sequential IDs
+    });
+    
+    return teams.sort((a, b) => b.totalPosts - a.totalPosts || b.memberCount - a.memberCount);
   }
 }
 

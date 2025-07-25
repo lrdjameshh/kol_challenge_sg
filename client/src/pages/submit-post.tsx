@@ -104,14 +104,26 @@ export default function SubmitPost() {
 
   return (
     <div className="animate-fade-in max-w-2xl mx-auto">
-      <div className="mb-6">
-        <h2 className="text-3xl font-bold text-hungryhub-dark mb-2">📝 Submit Your Post</h2>
-        <p className="text-gray-600">Share your HungryHub experience and earn rewards!</p>
+      <div className="mb-8">
+        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">🚀 Submit Your Epic Content!</h2>
+        <p className="text-lg text-gray-600">Share your HungryHub experience and help your team win amazing rewards!</p>
+        <div className="mt-4 p-6 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl border-2 border-yellow-300 shadow-lg">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-3xl animate-pulse">🔥</span>
+            <h3 className="text-xl font-bold text-orange-800">Team Competition Mode</h3>
+          </div>
+          <p className="text-orange-700 font-medium">
+            Every post you submit earns points for your team in the "Beyond the Buffet" competition!
+          </p>
+        </div>
       </div>
 
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle>Post Submission Form</CardTitle>
+      <Card className="shadow-xl border-2 border-hungryhub-red">
+        <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white rounded-t-lg">
+          <CardTitle className="text-xl flex items-center gap-3">
+            <span className="text-2xl">📱</span>
+            Content Submission Portal
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -269,10 +281,19 @@ export default function SubmitPost() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-hungryhub-red text-white hover:bg-red-700"
+                className="w-full bg-gradient-to-r from-hungryhub-red to-red-600 text-white hover:from-red-600 hover:to-red-700 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300"
                 disabled={submitPostMutation.isPending}
               >
-                {submitPostMutation.isPending ? "Submitting..." : "🚀 Submit My Post"}
+                {submitPostMutation.isPending ? (
+                  <span className="flex items-center gap-2">
+                    <span className="animate-spin">⏳</span>
+                    Submitting your awesome content...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    🚀 Submit My Epic Content!
+                  </span>
+                )}
               </Button>
             </form>
           </Form>
