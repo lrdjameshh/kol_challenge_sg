@@ -10,7 +10,7 @@ const navigation = [
   { name: "🏆 Leaderboard", href: "/leaderboard" },
   { name: "📝 Submit Post", href: "/submit" },
   { name: "📚 Resources", href: "/resources" },
-  { name: "🎁 Rewards", href: "/rewards" },
+  { name: "🎯 Challenges", href: "/challenges" },
 ];
 
 export default function Header() {

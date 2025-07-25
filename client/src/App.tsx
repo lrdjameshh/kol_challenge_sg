@@ -100,7 +100,7 @@ function Router() {
         )}
       </Route>
       
-      <Route path="/rewards">
+      <Route path="/challenges">
         {() => (
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige">

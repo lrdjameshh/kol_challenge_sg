@@ -138,9 +138,9 @@ export default function Home() {
                 🚀 Start Creating
               </Button>
             </Link>
-            <Link href="/rewards">
+            <Link href="/challenges">
               <Button className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-hungryhub-red px-8 py-4 text-lg font-bold transition-all duration-300 flex items-center gap-2">
-                🎁 View Rewards
+                🎯 View Challenges
               </Button>
             </Link>
           </div>

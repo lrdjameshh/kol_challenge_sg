@@ -1,6 +1,101 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { CalendarIcon, TrophyIcon, TargetIcon } from "lucide-react";
 
 export default function Rewards() {
+  const weeklyTabs = [
+    { week: 1, active: true, label: "Week 1" },
+    { week: 2, active: false, label: "Week 2" },
+    { week: 3, active: false, label: "Week 3" }
+  ];
+
+  const primaryChallenge = {
+    type: "Primary Challenge",
+    title: "My Favorite Bite",
+    description: "Share a photo or short video of your favorite restaurant meal, highlighting what makes it special to you. Show off the dish that never fails to satisfy your cravings!",
+    platforms: ["TikTok", "Lemon8", "Instagram (Reels/Posts)"],
+    hashtags: ["#HungryHubs", "#MyFavoriteBite", "#BeyondTheBuffet"],
+    judgingCriteria: "Visual appeal, originality of caption, engagement (likes/comments)",
+    buttonText: "Submit Your Entry",
+    buttonColor: "bg-orange-500 hover:bg-orange-600"
+  };
+
+  const bonusChallenge = {
+    type: "Bonus Challenge", 
+    title: "Guess the Dish",
+    description: "Post a close-up photo or short video of a dish without revealing what it is. Let your followers guess what delicious creation you're enjoying!",
+    platforms: ["Instagram Stories", "TikTok"],
+    hashtags: ["#GuessTheDish", "#HungryHubs", "#HungryHubsChallenge"],
+    judgingCriteria: "Creativity of the visual, number of correct guesses (screenshot proof)",
+    buttonText: "Submit Bonus Entry",
+    buttonColor: "bg-red-600 hover:bg-red-700"
+  };
+  const ChallengeCard = ({ challenge, isPrimary }: { challenge: any, isPrimary: boolean }) => (
+    <Card className={`h-full ${isPrimary ? 'border-orange-300 bg-orange-50' : 'border-red-300 bg-red-50'}`}>
+      <CardHeader>
+        <div className="flex items-center gap-2 mb-2">
+          {isPrimary ? (
+            <TrophyIcon className="w-5 h-5 text-orange-600" />
+          ) : (
+            <TargetIcon className="w-5 h-5 text-red-600" />
+          )}
+          <Badge variant="outline" className={`text-xs ${isPrimary ? 'border-orange-400 text-orange-700' : 'border-red-400 text-red-700'}`}>
+            {challenge.type}
+          </Badge>
+        </div>
+        <CardTitle className={`text-xl font-bold ${isPrimary ? 'text-orange-900' : 'text-red-900'}`}>
+          {challenge.title}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-gray-700 text-sm leading-relaxed">
+          {challenge.description}
+        </p>
+        
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs font-semibold text-gray-700">📱 Suggested Platforms</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {challenge.platforms.map((platform: string, idx: number) => (
+              <Badge key={idx} variant="secondary" className={`text-xs ${
+                platform.includes('TikTok') ? 'bg-black text-white' :
+                platform.includes('Lemon8') ? 'bg-yellow-100 text-yellow-800' :
+                platform.includes('Instagram') ? 'bg-pink-100 text-pink-800' :
+                'bg-gray-100 text-gray-800'
+              }`}>
+                {platform}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs font-semibold text-gray-700"># Required Hashtags</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {challenge.hashtags.map((hashtag: string, idx: number) => (
+              <Badge key={idx} variant="outline" className="text-xs font-mono">
+                {hashtag}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="text-xs font-semibold text-gray-700 mb-1">Judging Criteria</div>
+          <p className="text-xs text-gray-600">{challenge.judgingCriteria}</p>
+        </div>
+
+        <Button className={`w-full ${challenge.buttonColor} text-white font-semibold`}>
+          {challenge.buttonText}
+        </Button>
+      </CardContent>
+    </Card>
+  );
+
   const finalRewards = [
     {
       emoji: "🍽️",
@@ -99,133 +194,116 @@ export default function Rewards() {
   };
 
   return (
-    <div className="animate-fade-in">
-      <div className="mb-8">
-        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">
-          🎁 Epic Rewards Await!
-        </h2>
-        <p className="text-lg text-gray-600">
-          Participate in "Beyond the Buffet" and win amazing prizes! 🚀
-        </p>
-        <div className="mt-4 p-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl border-2 border-purple-200 shadow-lg">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-3xl animate-pulse">🏆</span>
-            <h3 className="text-xl font-bold text-purple-800">Competition Period</h3>
-          </div>
-          <p className="text-purple-700 font-semibold text-lg">
-            August 1 - September 15, 2025
-          </p>
-          <p className="text-purple-600 mt-2">
-            5 Teams • 11 Participants • Endless Fun!
-          </p>
+    <div className="animate-fade-in max-w-6xl mx-auto">
+      {/* Weekly Tabs */}
+      <div className="flex justify-center mb-6">
+        <div className="bg-gray-100 p-1 rounded-lg flex gap-1">
+          {weeklyTabs.map((tab) => (
+            <button
+              key={tab.week}
+              className={`px-6 py-2 rounded-md font-medium transition-all ${
+                tab.active 
+                  ? 'bg-white text-gray-900 shadow-sm' 
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Final Rewards Grid */}
-      <Card className="shadow-xl mb-8 border-2 border-hungryhub-red overflow-hidden">
-        <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white">
-          <CardTitle className="text-2xl flex items-center gap-3">
-            <span className="text-3xl animate-bounce">🎯</span>
-            Competition Rewards
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {finalRewards.map((reward, index) => (
-              <div 
-                key={index} 
-                className={`relative p-6 rounded-xl bg-gradient-to-br ${getTypeColor(reward.type)} text-white shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 cursor-pointer group`}
-              >
-                <div className="absolute top-2 right-2 opacity-20 text-6xl">
-                  {getTypeIcon(reward.type)}
-                </div>
-                <div className="relative z-10">
-                  <div className="text-4xl mb-3 group-hover:animate-bounce">
-                    {reward.emoji}
-                  </div>
-                  <h4 className="font-bold text-lg mb-2 text-white">
-                    {reward.title}
-                  </h4>
-                  <p className="text-sm text-white/90 leading-relaxed">
-                    {reward.description}
-                  </p>
-                  <div className="mt-3 px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wide">
-                    {reward.type}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {/* Week Header */}
+      <div className="text-center mb-8 bg-gray-50 rounded-lg p-6">
+        <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
+          <CalendarIcon className="w-4 h-4" />
+          2024-01-08 - 2024-01-14
+        </div>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+          Week 1 Challenges
+        </h1>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          Complete both challenges to maximize your team's weekly points
+        </p>
+      </div>
 
-      {/* Team Competition Notice */}
-      <Card className="shadow-xl border-2 border-purple-300 overflow-hidden">
-        <CardHeader className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
-          <CardTitle className="flex items-center gap-3">
-            <span className="text-3xl animate-pulse">⚡</span>
-            Team Competition Rules
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-6">
-          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 p-6 rounded-xl border border-purple-200">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-bold text-purple-800 mb-3 text-lg">
-                  🎯 Competition Format
-                </h4>
-                <ul className="space-y-2 text-purple-700">
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                    Team-based competition only
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                    No individual participation
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <span className="w-2 h-2 bg-purple-500 rounded-full"></span>
-                    Points awarded manually by judges
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-purple-800 mb-3 text-lg">
-                  👥 Participating Teams
-                </h4>
-                <div className="space-y-2 text-purple-700">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">📊</span>
-                    PPT Team
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">💼</span>
-                    Sales Team
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">📈</span>
-                    Accounting and Ops Team
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">🎨</span>
-                    Marketing Team
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">👑</span>
-                    Surasit & Mik (Founders)
-                  </div>
+      {/* Challenge Cards */}
+      <div className="grid md:grid-cols-2 gap-6 mb-12">
+        <ChallengeCard challenge={primaryChallenge} isPrimary={true} />
+        <ChallengeCard challenge={bonusChallenge} isPrimary={false} />
+      </div>
+
+      {/* Rewards Section */}
+      <div className="border-t border-gray-200 pt-12">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-hungryhub-dark mb-4">
+            🎁 Competition Rewards
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            These are the amazing rewards you can earn through our "Hungry Hub, Beyond the buffet" team competition! 
+            All rewards will be distributed based on team performance from August 1 - September 15, 2025.
+          </p>
+        </div>
+
+        {/* Team Competition Banner */}
+        <div className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white p-6 rounded-xl shadow-lg mb-8">
+          <div className="text-center">
+            <h3 className="text-xl font-bold mb-2">🏆 TEAM COMPETITION ONLY</h3>
+            <p className="text-red-100 mb-2">NO individual participation - teams compete for shared rewards</p>
+            <p className="text-red-200 text-sm">11 people competing across 5 teams • August 1 - September 15, 2025</p>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {finalRewards.map((reward, index) => (
+            <Card key={index} className="overflow-hidden transform hover:scale-105 transition-all duration-300 hover:shadow-lg border border-gray-200">
+              <div className={`h-2 bg-gradient-to-r ${getTypeColor(reward.type)}`}></div>
+              <CardContent className="p-6 text-center">
+                <div className={`w-16 h-16 rounded-full bg-gradient-to-r ${getTypeColor(reward.type)} flex items-center justify-center text-2xl mb-4 mx-auto shadow-lg`}>
+                  {reward.emoji}
                 </div>
-              </div>
+                <h4 className="text-lg font-bold text-hungryhub-dark mb-2">
+                  {reward.title}
+                </h4>
+                <p className="text-gray-600 text-sm mb-4">
+                  {reward.description}
+                </p>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${getTypeColor(reward.type)} text-white shadow-sm`}>
+                  {reward.type.charAt(0).toUpperCase() + reward.type.slice(1)} Reward
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Additional Info */}
+        <div className="mt-12 bg-gray-50 p-8 rounded-xl">
+          <h3 className="text-2xl font-bold text-hungryhub-dark mb-4 text-center">
+            📋 How Rewards Work
+          </h3>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div>
+              <h4 className="font-semibold mb-2 text-hungryhub-red">Team-Based Distribution:</h4>
+              <ul className="text-sm space-y-1 text-gray-700">
+                <li>• All rewards are shared among team members</li>
+                <li>• Teams earn points collectively through individual contributions</li>
+                <li>• Higher team scores unlock better reward tiers</li>
+                <li>• Winning teams choose rewards first</li>
+              </ul>
             </div>
-            <div className="mt-6 p-4 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-lg border border-yellow-300">
-              <p className="text-yellow-800 font-medium text-center">
-                <span className="text-xl mr-2">🔥</span>
-                Submit your best content and help your team win these amazing rewards!
-              </p>
+            <div>
+              <h4 className="font-semibold mb-2 text-hungryhub-red">Reward Categories:</h4>
+              <ul className="text-sm space-y-1 text-gray-700">
+                <li>• <span className="font-medium">Lifestyle:</span> Flexible work, extra holidays</li>
+                <li>• <span className="font-medium">Team:</span> Shared experiences and subscriptions</li>
+                <li>• <span className="font-medium">Wellness:</span> Spa and entertainment experiences</li>
+                <li>• <span className="font-medium">Recognition:</span> Trophies and achievement medals</li>
+              </ul>
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
+
     </div>
   );
 }
