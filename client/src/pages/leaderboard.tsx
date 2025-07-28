@@ -1,13 +1,53 @@
 
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Trophy, Users, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft } from "lucide-react";
 import { Department, Post } from "@shared/schema";
 
+interface TeamDetails {
+  teamName: string;
+  posts: Array<{
+    id: number;
+    challengeName: string;
+    platform: string;
+    postUrl: string;
+    contentType: string;
+    points: number;
+    views: number;
+    status: string;
+    createdAt: string;
+    userName: string;
+    challengeId: number;
+  }>;
+  totals: {
+    totalPosts: number;
+    totalPoints: number;
+    totalViews: number;
+  };
+}
+
+interface TeamLeaderboard {
+  teamName: string;
+  totalPosts: number;
+  totalPoints: number;
+  totalViews: number;
+  memberCount: number;
+}
+
 export default function Leaderboard() {
-  const { data: teamLeaderboard, isLoading: teamLoading } = useQuery<Department[]>({
+  const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
+
+  const { data: teamLeaderboard, isLoading: teamLoading } = useQuery<TeamLeaderboard[]>({
     queryKey: ["/api/leaderboard/team"],
+  });
+
+  const { data: teamDetails, isLoading: detailsLoading } = useQuery<TeamDetails>({
+    queryKey: ["/api/teams", selectedTeam, "details"],
+    enabled: !!selectedTeam,
   });
 
   const { data: recentPosts, isLoading: postsLoading } = useQuery<Post[]>({
@@ -52,7 +92,7 @@ export default function Leaderboard() {
             <div className="space-y-4">
               {teamLeaderboard?.map((team, index) => (
                 <div 
-                  key={team.id} 
+                  key={team.teamName} 
                   className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all ${
                     index === 0 ? 'bg-yellow-50 border-yellow-300' :
                     index === 1 ? 'bg-gray-50 border-gray-300' :
@@ -70,18 +110,127 @@ export default function Leaderboard() {
                       {index + 1}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">{team.name}</h3>
+                      <h3 className="font-semibold text-lg">{team.teamName}</h3>
                       <div className="flex items-center gap-2 text-sm text-gray-600">
                         <Users className="h-4 w-4" />
                         {team.memberCount} members
                       </div>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-bold text-hungryhub-dark">
-                      {team.totalPosts}
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-hungryhub-red">
+                        {team.totalPoints?.toLocaleString() || 0} pts
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        {team.totalPosts} posts • {team.totalViews?.toLocaleString() || 0} views
+                      </div>
                     </div>
-                    <div className="text-sm text-gray-600">posts</div>
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setSelectedTeam(team.teamName)}
+                        >
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Details
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                        <DialogHeader>
+                          <DialogTitle className="flex items-center gap-2">
+                            <Trophy className="h-5 w-5 text-hungryhub-red" />
+                            {team.teamName} - Team Details
+                          </DialogTitle>
+                        </DialogHeader>
+                        
+                        {detailsLoading ? (
+                          <div className="text-center p-8">Loading team details...</div>
+                        ) : teamDetails ? (
+                          <div className="space-y-6">
+                            {/* Team Summary */}
+                            <div className="grid grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-hungryhub-red">
+                                  {teamDetails.totals.totalPoints || 0}
+                                </div>
+                                <div className="text-sm text-gray-600">Total Points</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-blue-600">
+                                  {teamDetails.totals.totalPosts || 0}
+                                </div>
+                                <div className="text-sm text-gray-600">Total Posts</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-green-600">
+                                  {teamDetails.totals.totalViews?.toLocaleString() || 0}
+                                </div>
+                                <div className="text-sm text-gray-600">Total Views</div>
+                              </div>
+                            </div>
+
+                            {/* Posts List */}
+                            <div>
+                              <h3 className="text-lg font-semibold mb-4">Team Posts</h3>
+                              <div className="space-y-3 max-h-96 overflow-y-auto">
+                                {teamDetails.posts.map((post) => (
+                                  <div key={post.id} className="border rounded-lg p-4 hover:bg-gray-50">
+                                    <div className="flex justify-between items-start">
+                                      <div className="flex-1">
+                                        <div className="flex items-center gap-2 mb-2">
+                                          <Badge variant="outline" className="capitalize">
+                                            {post.platform}
+                                          </Badge>
+                                          <Badge variant="secondary">
+                                            {post.contentType}
+                                          </Badge>
+                                          <Badge 
+                                            variant={post.status === 'approved' ? 'default' : 
+                                                   post.status === 'rejected' ? 'destructive' : 'secondary'}
+                                          >
+                                            {post.status}
+                                          </Badge>
+                                        </div>
+                                        <h4 className="font-medium text-hungryhub-dark">
+                                          {post.challengeName}
+                                        </h4>
+                                        <p className="text-sm text-gray-600">
+                                          By {post.userName} • {new Date(post.createdAt).toLocaleDateString()}
+                                        </p>
+                                      </div>
+                                      <div className="text-right">
+                                        <div className="text-lg font-bold text-hungryhub-red">
+                                          {post.points} pts
+                                        </div>
+                                        <div className="text-sm text-gray-600">
+                                          {post.views} views
+                                        </div>
+                                        <a 
+                                          href={post.postUrl} 
+                                          target="_blank" 
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm mt-1"
+                                        >
+                                          <ExternalLink className="h-3 w-3" />
+                                          View Post
+                                        </a>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                                {teamDetails.posts.length === 0 && (
+                                  <p className="text-center text-gray-500 py-8">
+                                    No posts yet for this team
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        ) : null}
+                      </DialogContent>
+                    </Dialog>
                   </div>
                 </div>
               ))}

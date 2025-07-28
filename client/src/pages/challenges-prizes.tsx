@@ -7,9 +7,31 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle, ExternalLink, Eye } from "lucide-react";
-import { Prize, User, Department, Post } from "@shared/schema";
+import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle, ExternalLink, Eye, ArrowLeft } from "lucide-react";
+import { Prize, User, Department, Post, Challenge } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
+
+interface ChallengeLeaderboard {
+  challengeId: number;
+  posts: Array<{
+    id: number;
+    userName: string;
+    department: string;
+    platform: string;
+    postUrl: string;
+    contentType: string;
+    points: number;
+    views: number;
+    status: string;
+    createdAt: string;
+  }>;
+  leaderboard: Array<{
+    department: string;
+    totalPosts: number;
+    totalPoints: number;
+    totalViews: number;
+  }>;
+}
 
 const VALUE_COLORS = {
   "Very High": "bg-purple-100 text-purple-800 border-purple-300",
@@ -67,6 +89,7 @@ export default function ChallengesPrizes() {
   const [distributionDialog, setDistributionDialog] = useState<Prize | null>(null);
   const [selectedWinner, setSelectedWinner] = useState<{ type: 'user' | 'team', id: number } | null>(null);
   const [distributionNotes, setDistributionNotes] = useState("");
+  const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
 
   const queryClient = useQueryClient();
   const { user } = useAuth();
@@ -76,6 +99,11 @@ export default function ChallengesPrizes() {
 
   const { data: allPrizes, isLoading: prizesLoading } = useQuery<Prize[]>({
     queryKey: ["/api/prizes"],
+  });
+
+  const { data: challengeLeaderboard, isLoading: challengeLoading } = useQuery<ChallengeLeaderboard>({
+    queryKey: ["/api/challenges", selectedChallenge?.id, "leaderboard"],
+    enabled: !!selectedChallenge?.id,
   });
 
   const { data: users } = useQuery<User[]>({
@@ -403,16 +431,141 @@ export default function ChallengesPrizes() {
                           <span className="text-sm font-medium text-hungryhub-dark">
                             Team Points: {challenge.rewards?.teamPoints || 0}
                           </span>
-                          <Badge className={`${
-                            getWeekStatus(selectedWeek) === 'current' 
-                              ? 'bg-green-100 text-green-800 border-green-300'
-                              : getWeekStatus(selectedWeek) === 'past'
-                              ? 'bg-gray-100 text-gray-800 border-gray-300'
-                              : 'bg-blue-100 text-blue-800 border-blue-300'
-                          }`}>
-                            {getWeekStatus(selectedWeek) === 'current' ? 'Active' : 
-                             getWeekStatus(selectedWeek) === 'past' ? 'Completed' : 'Upcoming'}
-                          </Badge>
+                          <div className="flex items-center gap-2">
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => setSelectedChallenge(challenge)}
+                                >
+                                  <Trophy className="h-3 w-3 mr-1" />
+                                  Leaderboard
+                                </Button>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                                <DialogHeader>
+                                  <DialogTitle className="flex items-center gap-2">
+                                    <Trophy className="h-5 w-5 text-hungryhub-red" />
+                                    {challenge.name} - Challenge Leaderboard
+                                  </DialogTitle>
+                                </DialogHeader>
+                                
+                                {challengeLoading ? (
+                                  <div className="text-center p-8">Loading challenge data...</div>
+                                ) : challengeLeaderboard ? (
+                                  <div className="space-y-6">
+                                    {/* Team Leaderboard */}
+                                    <div>
+                                      <h3 className="text-lg font-semibold mb-4">Team Rankings</h3>
+                                      <div className="space-y-3">
+                                        {challengeLeaderboard.leaderboard.map((team, index) => (
+                                          <div key={team.department} className={`flex items-center justify-between p-4 rounded-lg border-2 ${
+                                            index === 0 ? 'bg-yellow-50 border-yellow-300' :
+                                            index === 1 ? 'bg-gray-50 border-gray-300' :
+                                            index === 2 ? 'bg-orange-50 border-orange-300' :
+                                            'bg-white border-gray-200'
+                                          }`}>
+                                            <div className="flex items-center gap-3">
+                                              <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold ${
+                                                index === 0 ? 'bg-yellow-500 text-white' :
+                                                index === 1 ? 'bg-gray-500 text-white' :
+                                                index === 2 ? 'bg-orange-500 text-white' :
+                                                'bg-gray-200 text-gray-700'
+                                              }`}>
+                                                {index + 1}
+                                              </div>
+                                              <span className="font-medium">{team.department}</span>
+                                            </div>
+                                            <div className="text-right">
+                                              <div className="font-bold text-hungryhub-red">
+                                                {team.totalPoints || 0} pts
+                                              </div>
+                                              <div className="text-sm text-gray-600">
+                                                {team.totalPosts} posts • {team.totalViews || 0} views
+                                              </div>
+                                            </div>
+                                          </div>
+                                        ))}
+                                        {challengeLeaderboard.leaderboard.length === 0 && (
+                                          <p className="text-center text-gray-500 py-8">
+                                            No submissions yet for this challenge
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+
+                                    {/* Challenge Posts */}
+                                    <div>
+                                      <h3 className="text-lg font-semibold mb-4">All Posts</h3>
+                                      <div className="space-y-3 max-h-96 overflow-y-auto">
+                                        {challengeLeaderboard.posts.map((post) => (
+                                          <div key={post.id} className="border rounded-lg p-4 hover:bg-gray-50">
+                                            <div className="flex justify-between items-start">
+                                              <div className="flex-1">
+                                                <div className="flex items-center gap-2 mb-2">
+                                                  <Badge variant="outline" className="capitalize">
+                                                    {post.platform}
+                                                  </Badge>
+                                                  <Badge variant="secondary">
+                                                    {post.contentType}
+                                                  </Badge>
+                                                  <Badge 
+                                                    variant={post.status === 'approved' ? 'default' : 
+                                                           post.status === 'rejected' ? 'destructive' : 'secondary'}
+                                                  >
+                                                    {post.status}
+                                                  </Badge>
+                                                </div>
+                                                <h4 className="font-medium text-hungryhub-dark">
+                                                  {post.userName} ({post.department})
+                                                </h4>
+                                                <p className="text-sm text-gray-600">
+                                                  {new Date(post.createdAt).toLocaleDateString()}
+                                                </p>
+                                              </div>
+                                              <div className="text-right">
+                                                <div className="text-lg font-bold text-hungryhub-red">
+                                                  {post.points} pts
+                                                </div>
+                                                <div className="text-sm text-gray-600">
+                                                  {post.views} views
+                                                </div>
+                                                <a 
+                                                  href={post.postUrl} 
+                                                  target="_blank" 
+                                                  rel="noopener noreferrer"
+                                                  className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm mt-1"
+                                                >
+                                                  <ExternalLink className="h-3 w-3" />
+                                                  View Post
+                                                </a>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        ))}
+                                        {challengeLeaderboard.posts.length === 0 && (
+                                          <p className="text-center text-gray-500 py-8">
+                                            No posts submitted for this challenge yet
+                                          </p>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+                                ) : null}
+                              </DialogContent>
+                            </Dialog>
+                            <Badge className={`${
+                              getWeekStatus(selectedWeek) === 'current' 
+                                ? 'bg-green-100 text-green-800 border-green-300'
+                                : getWeekStatus(selectedWeek) === 'past'
+                                ? 'bg-gray-100 text-gray-800 border-gray-300'
+                                : 'bg-blue-100 text-blue-800 border-blue-300'
+                            }`}>
+                              {getWeekStatus(selectedWeek) === 'current' ? 'Active' : 
+                               getWeekStatus(selectedWeek) === 'past' ? 'Completed' : 'Upcoming'}
+                            </Badge>
+                          </div>
                         </div>
                       </div>
                     </CardContent>

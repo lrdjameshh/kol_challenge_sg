@@ -1,10 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, count, sum, desc } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -266,6 +266,102 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Team details with posts
+  app.get("/api/teams/:teamName/details", async (req, res) => {
+    try {
+      const teamName = req.params.teamName;
+      
+      // Get team posts with challenge details and points
+      const teamPosts = await db
+        .select({
+          id: posts.id,
+          challengeName: posts.challengeName,
+          platform: posts.platform,
+          postUrl: posts.postUrl,
+          contentType: posts.contentType,
+          points: posts.points,
+          views: posts.views,
+          status: posts.status,
+          createdAt: posts.createdAt,
+          userName: users.fullName,
+          challengeId: posts.challengeId
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(eq(users.department, teamName))
+        .orderBy(posts.createdAt);
+
+      // Calculate team totals
+      const teamTotals = await db
+        .select({
+          totalPosts: count(posts.id),
+          totalPoints: sum(posts.points),
+          totalViews: sum(posts.views)
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(eq(users.department, teamName));
+
+      res.json({
+        teamName,
+        posts: teamPosts,
+        totals: teamTotals[0] || { totalPosts: 0, totalPoints: 0, totalViews: 0 }
+      });
+    } catch (error) {
+      console.error("Error fetching team details:", error);
+      res.status(500).json({ message: "Failed to fetch team details" });
+    }
+  });
+
+  // Challenge leaderboard with posts
+  app.get("/api/challenges/:challengeId/leaderboard", async (req, res) => {
+    try {
+      const challengeId = parseInt(req.params.challengeId);
+      
+      // Get challenge posts with user details
+      const challengePosts = await db
+        .select({
+          id: posts.id,
+          userName: users.fullName,
+          department: users.department,
+          platform: posts.platform,
+          postUrl: posts.postUrl,
+          contentType: posts.contentType,
+          points: posts.points,
+          views: posts.views,
+          status: posts.status,
+          createdAt: posts.createdAt
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(eq(posts.challengeId, challengeId))
+        .orderBy(posts.points.desc());
+
+      // Calculate leaderboard by department for this challenge
+      const departmentStats = await db
+        .select({
+          department: users.department,
+          totalPosts: count(posts.id),
+          totalPoints: sum(posts.points),
+          totalViews: sum(posts.views)
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(eq(posts.challengeId, challengeId))
+        .groupBy(users.department)
+        .orderBy(desc(sum(posts.points)));
+
+      res.json({
+        challengeId,
+        posts: challengePosts,
+        leaderboard: departmentStats
+      });
+    } catch (error) {
+      console.error("Error fetching challenge leaderboard:", error);
+      res.status(500).json({ message: "Failed to fetch challenge leaderboard" });
+    }
+  });
+
   // Leaderboard
   app.get("/api/leaderboard/individual", async (req, res) => {
     try {
@@ -278,9 +374,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/leaderboard/team", async (req, res) => {
     try {
-      const leaderboard = await storage.getTeamLeaderboard();
-      res.json(leaderboard);
+      // Get team leaderboard based on points sum
+      const teamLeaderboard = await db
+        .select({
+          teamName: users.department,
+          totalPosts: count(posts.id),
+          totalPoints: sum(posts.points),
+          totalViews: sum(posts.views),
+          memberCount: count("DISTINCT", users.id)
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .groupBy(users.department)
+        .orderBy(desc(sum(posts.points)));
+
+      res.json(teamLeaderboard);
     } catch (error) {
+      console.error("Error fetching team leaderboard:", error);
       res.status(500).json({ message: "Failed to fetch team leaderboard" });
     }
   });
