@@ -7,8 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle } from "lucide-react";
-import { Prize, User, Department } from "@shared/schema";
+import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle, ExternalLink, Eye } from "lucide-react";
+import { Prize, User, Department, Post } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 
 const VALUE_COLORS = {
@@ -26,6 +26,41 @@ const VALUE_ICONS = {
   "Low": "🥉",
   "Very Low": "🎖️"
 };
+
+// Helper function to check if a week's challenges should be visible
+function isWeekVisible(week: number): boolean {
+  const now = new Date();
+  const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
+  
+  // Campaign starts August 1, 2025
+  const campaignStart = new Date('2025-08-01T00:00:00+07:00'); // Bangkok timezone
+  
+  // Calculate which week we're currently in
+  const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
+  const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  const currentWeek = Math.floor(daysDiff / 7) + 1;
+  
+  // Check if it's Sunday 3pm or later for the week reveal
+  const sundayRevealTime = new Date(campaignStart);
+  sundayRevealTime.setDate(sundayRevealTime.getDate() + (week - 1) * 7 - 1); // Sunday before the week
+  sundayRevealTime.setHours(15, 0, 0, 0); // 3pm Bangkok time
+  
+  return bangkokTime >= sundayRevealTime;
+}
+
+function getWeekStatus(week: number): 'past' | 'current' | 'future' {
+  const now = new Date();
+  const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
+  
+  const campaignStart = new Date('2025-08-01T00:00:00+07:00');
+  const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
+  const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  const currentWeek = Math.floor(daysDiff / 7) + 1;
+  
+  if (week < currentWeek) return 'past';
+  if (week === currentWeek) return 'current';
+  return 'future';
+}
 
 export default function ChallengesPrizes() {
   const [selectedWeek, setSelectedWeek] = useState(1);
@@ -57,6 +92,10 @@ export default function ChallengesPrizes() {
 
   const { data: weekChallenges } = useQuery({
     queryKey: ["/api/challenges/week", selectedWeek],
+  });
+
+  const { data: posts } = useQuery<Post[]>({
+    queryKey: ["/api/posts"],
   });
 
   const distributePrizeMutation = useMutation({
@@ -267,107 +306,190 @@ export default function ChallengesPrizes() {
                 </div>
               ))}
             </div>
+          ) : !isWeekVisible(selectedWeek) ? (
+            <div className="col-span-full text-center py-12">
+              <Clock className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                Week {selectedWeek} Challenges Coming Soon
+              </h3>
+              <p className="text-gray-500 mb-4">
+                New challenges will be revealed on Sunday at 3:00 PM Bangkok time.
+              </p>
+              <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">
+                Reveals Sunday 3:00 PM (Bangkok Time)
+              </Badge>
+            </div>
           ) : (
-            <div className="grid md:grid-cols-2 gap-6">
-              {weekChallenges?.map((challenge: any) => (
-                <Card key={challenge.id} className={`hover:shadow-lg transition-shadow border-2 ${
-                  challenge.challengeType === 'primary' 
-                    ? 'border-hungryhub-red/20' 
-                    : 'border-orange-200'
-                }`}>
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="flex items-center gap-2 text-hungryhub-dark">
-                        {challenge.challengeType === 'primary' ? (
-                          <TrophyIcon className="h-5 w-5 text-hungryhub-red" />
-                        ) : (
-                          <TargetIcon className="h-5 w-5 text-orange-600" />
-                        )}
-                        {challenge.name}
-                        <Badge className={
-                          challenge.challengeType === 'primary'
-                            ? "bg-hungryhub-red text-white text-xs"
-                            : "bg-orange-500 text-white text-xs"
-                        }>
-                          {challenge.challengeType.toUpperCase()}
-                        </Badge>
-                      </CardTitle>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-gray-700">{challenge.description}</p>
-                    
-                    <div className="space-y-3">
-                      <div>
-                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">📱 Platforms</h4>
-                        <div className="flex gap-2">
-                          {challenge.platform === 'both' ? (
-                            <>
-                              <Badge variant="secondary">TikTok</Badge>
-                              <Badge variant="secondary">Instagram</Badge>
-                            </>
+            <div className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                {weekChallenges?.map((challenge: any) => (
+                  <Card key={challenge.id} className={`hover:shadow-lg transition-shadow border-2 ${
+                    challenge.challengeType === 'primary' 
+                      ? 'border-hungryhub-red/20' 
+                      : 'border-orange-200'
+                  }`}>
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <CardTitle className="flex items-center gap-2 text-hungryhub-dark">
+                          {challenge.challengeType === 'primary' ? (
+                            <TrophyIcon className="h-5 w-5 text-hungryhub-red" />
                           ) : (
-                            <Badge variant="secondary" className="capitalize">{challenge.platform}</Badge>
+                            <TargetIcon className="h-5 w-5 text-orange-600" />
                           )}
+                          {challenge.name}
+                          <Badge className={
+                            challenge.challengeType === 'primary'
+                              ? "bg-hungryhub-red text-white text-xs"
+                              : "bg-orange-500 text-white text-xs"
+                          }>
+                            {challenge.challengeType.toUpperCase()}
+                          </Badge>
+                        </CardTitle>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-700">{challenge.description}</p>
+                      
+                      <div className="space-y-3">
+                        <div>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">📱 Platforms</h4>
+                          <div className="flex gap-2">
+                            {challenge.platform === 'both' ? (
+                              <>
+                                <Badge variant="secondary">TikTok</Badge>
+                                <Badge variant="secondary">Instagram</Badge>
+                              </>
+                            ) : (
+                              <Badge variant="secondary" className="capitalize">{challenge.platform}</Badge>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🏷️ Hashtags</h4>
+                          <p className="text-sm text-gray-600">
+                            {challenge.hashtags?.join(' ') || 'No hashtags specified'}
+                          </p>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">✅ Requirements</h4>
+                          <ul className="text-sm text-gray-600 space-y-1">
+                            {challenge.requirements?.map((req: string, index: number) => (
+                              <li key={index}>• {req}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">💡 Tips</h4>
+                          <ul className="text-sm text-gray-600 space-y-1">
+                            {challenge.tips?.map((tip: string, index: number) => (
+                              <li key={index}>• {tip}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">⚖️ Judging Criteria</h4>
+                          <ul className="text-sm text-gray-600 space-y-1">
+                            {challenge.judgingCriteria?.map((criteria: string, index: number) => (
+                              <li key={index}>• {criteria}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        
+                        <div className="flex items-center justify-between pt-2 border-t">
+                          <span className="text-sm font-medium text-hungryhub-dark">
+                            Team Points: {challenge.rewards?.teamPoints || 0}
+                          </span>
+                          <Badge className={`${
+                            getWeekStatus(selectedWeek) === 'current' 
+                              ? 'bg-green-100 text-green-800 border-green-300'
+                              : getWeekStatus(selectedWeek) === 'past'
+                              ? 'bg-gray-100 text-gray-800 border-gray-300'
+                              : 'bg-blue-100 text-blue-800 border-blue-300'
+                          }`}>
+                            {getWeekStatus(selectedWeek) === 'current' ? 'Active' : 
+                             getWeekStatus(selectedWeek) === 'past' ? 'Completed' : 'Upcoming'}
+                          </Badge>
                         </div>
                       </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🏷️ Hashtags</h4>
-                        <p className="text-sm text-gray-600">
-                          {challenge.hashtags?.join(' ') || 'No hashtags specified'}
-                        </p>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">✅ Requirements</h4>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          {challenge.requirements?.map((req: string, index: number) => (
-                            <li key={index}>• {req}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">💡 Tips</h4>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          {challenge.tips?.map((tip: string, index: number) => (
-                            <li key={index}>• {tip}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      
-                      <div>
-                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">⚖️ Judging Criteria</h4>
-                        <ul className="text-sm text-gray-600 space-y-1">
-                          {challenge.judgingCriteria?.map((criteria: string, index: number) => (
-                            <li key={index}>• {criteria}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      
-                      <div className="flex items-center justify-between pt-2 border-t">
-                        <span className="text-sm font-medium text-hungryhub-dark">
-                          Team Points: {challenge.rewards?.teamPoints || 0}
-                        </span>
-                        <Badge className="bg-green-100 text-green-800 border-green-300">
-                          {challenge.isActive ? 'Active' : 'Inactive'}
-                        </Badge>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-              
-              {(!weekChallenges || weekChallenges.length === 0) && (
-                <div className="col-span-full text-center py-12">
-                  <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-600 mb-2">
-                    Week {selectedWeek} Challenges Coming Soon
+                    </CardContent>
+                  </Card>
+                ))}
+                
+                {(!weekChallenges || weekChallenges.length === 0) && (
+                  <div className="col-span-full text-center py-12">
+                    <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                      No Challenges Available
+                    </h3>
+                    <p className="text-gray-500">
+                      Challenges for this week are not yet available.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Show posts for past challenges */}
+              {getWeekStatus(selectedWeek) === 'past' && posts && (
+                <div className="mt-8">
+                  <h3 className="text-xl font-bold text-hungryhub-dark mb-4 flex items-center gap-2">
+                    <Eye className="h-5 w-5" />
+                    This Week's Challenge Posts
                   </h3>
-                  <p className="text-gray-500">
-                    New exciting challenges will be revealed as the campaign progresses.
-                  </p>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {posts
+                      .filter((post: Post) => 
+                        weekChallenges?.some((challenge: any) => challenge.id === post.challengeId)
+                      )
+                      .slice(0, 6)
+                      .map((post: Post) => (
+                        <Card key={post.id} className="hover:shadow-md transition-shadow">
+                          <CardContent className="pt-4">
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex-1">
+                                <p className="text-sm font-medium text-hungryhub-dark mb-1">
+                                  {users?.find(u => u.id === post.userId)?.email?.split('@')[0] || 'Anonymous'}
+                                </p>
+                                <Badge className={`text-xs ${
+                                  post.status === 'approved' 
+                                    ? 'bg-green-100 text-green-800' 
+                                    : post.status === 'rejected'
+                                    ? 'bg-red-100 text-red-800'
+                                    : 'bg-yellow-100 text-yellow-800'
+                                }`}>
+                                  {post.status}
+                                </Badge>
+                              </div>
+                              {post.socialMediaUrl && (
+                                <Button variant="ghost" size="sm" asChild>
+                                  <a href={post.socialMediaUrl} target="_blank" rel="noopener noreferrer">
+                                    <ExternalLink className="h-4 w-4" />
+                                  </a>
+                                </Button>
+                              )}
+                            </div>
+                            {post.description && (
+                              <p className="text-xs text-gray-600 line-clamp-2">
+                                {post.description}
+                              </p>
+                            )}
+                            <div className="mt-2 text-xs text-gray-500">
+                              {new Date(post.createdAt).toLocaleDateString()}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                  </div>
+                  {posts.filter((post: Post) => 
+                    weekChallenges?.some((challenge: any) => challenge.id === post.challengeId)
+                  ).length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      No posts submitted for this week's challenges yet.
+                    </div>
+                  )}
                 </div>
               )}
             </div>

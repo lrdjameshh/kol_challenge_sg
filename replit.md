@@ -16,6 +16,8 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 - **Challenge Database Integration:** Added 14 comprehensive template challenges to database with Primary/Bonus structure for all 7 weeks
 - **Enhanced Challenge Schema:** Updated challenges table with detailed fields for platform, hashtags, requirements, tips, judging criteria, and rewards
 - **Complete Challenge Management:** Built database-driven challenge system with week-based filtering and comprehensive display of all criteria
+- **Time-Based Challenge Visibility:** Implemented Bangkok timezone-based challenge reveals (Sunday 3pm) with "Coming Soon" states for future weeks
+- **Past Challenge Post Display:** Added post viewing for completed weeks showing all user submissions with social media links and approval status
 - **API Enhancement:** Extended API with DELETE endpoints, challenge management, and enhanced error handling for complete system lifecycle
 - **Database Schema:** Full prizes, prizeDistributions, and challenges tables with relational structure supporting complex management workflows
 
