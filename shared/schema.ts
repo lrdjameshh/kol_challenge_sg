@@ -213,7 +213,7 @@ export const prizes = pgTable("prizes", {
   isDistributed: boolean("is_distributed").default(false).notNull(),
   distributedAt: timestamp("distributed_at"),
   winnerId: integer("winner_id").references(() => users.id),
-  winnerTeamId: integer("winner_team_id").references(() => departments.id),
+  winnerTeamName: text("winner_team_name"),
   notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull()

@@ -520,10 +520,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const prize = await storage.distributePrize(prizeId, winnerId, winnerTeamId, notes);
       res.json(prize);
     } catch (error) {
+      console.error("Prize distribution error:", error);
       if (error instanceof Error && error.message.includes("not found")) {
         res.status(404).json({ message: error.message });
       } else {
-        res.status(500).json({ message: "Failed to distribute prize" });
+        res.status(500).json({ message: "Failed to distribute prize", error: error instanceof Error ? error.message : String(error) });
       }
     }
   });

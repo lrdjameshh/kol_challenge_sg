@@ -48,7 +48,7 @@ export interface IStorage {
   getPrizesByWeek(week: number): Promise<Prize[]>;
   createPrize(prize: InsertPrize): Promise<Prize>;
   updatePrize(id: number, updates: Partial<Prize>): Promise<Prize>;
-  distributePrize(prizeId: number, winnerId?: number, winnerTeamId?: number, notes?: string): Promise<Prize>;
+  distributePrize(prizeId: number, winnerId?: number, winnerTeamName?: string, notes?: string): Promise<Prize>;
 
   // Prize Distributions
   getPrizeDistribution(id: number): Promise<PrizeDistribution | undefined>;
@@ -387,14 +387,14 @@ export class DatabaseStorage implements IStorage {
     return prize;
   }
 
-  async distributePrize(prizeId: number, winnerId?: number, winnerTeamId?: number, notes?: string): Promise<Prize> {
+  async distributePrize(prizeId: number, winnerId?: number, winnerTeamName?: string, notes?: string): Promise<Prize> {
     const [prize] = await db
       .update(prizes)
       .set({
         isDistributed: true,
         distributedAt: new Date(),
         winnerId,
-        winnerTeamId,
+        winnerTeamName,
         notes,
         updatedAt: new Date()
       })
