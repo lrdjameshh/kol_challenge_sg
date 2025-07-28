@@ -56,7 +56,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-3 gap-6">
             <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-orange-300">
               <CardHeader className="text-center pb-4">
                 <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition-all duration-300">
@@ -96,18 +96,7 @@ export default function Home() {
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-green-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-all duration-300">
-                  <Trophy className="h-6 w-6 text-green-600" />
-                </div>
-                <CardTitle className="text-2xl">Points</CardTitle>
-                <CardDescription>Reward System</CardDescription>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-600">Earn points for participation and engagement</p>
-              </CardContent>
-            </Card>
+
           </div>
         </div>
       </section>
@@ -149,36 +138,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Quick Stats */}
-      <section className="py-16 px-6 bg-gray-100">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="space-y-2">
-              <div className="flex items-center justify-center">
-                <TrendingUp className="h-8 w-8 text-orange-500 mr-2" />
-                <span className="text-3xl font-bold text-hungryhub-dark">245</span>
-              </div>
-              <p className="text-gray-600">Total Submissions This Week</p>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex items-center justify-center">
-                <Users className="h-8 w-8 text-red-500 mr-2" />
-                <span className="text-3xl font-bold text-hungryhub-dark">50</span>
-              </div>
-              <p className="text-gray-600">Active Participants</p>
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex items-center justify-center">
-                <Trophy className="h-8 w-8 text-yellow-500 mr-2" />
-                <span className="text-3xl font-bold text-hungryhub-dark">1,850</span>
-              </div>
-              <p className="text-gray-600">Highest Team Score</p>
-            </div>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }
