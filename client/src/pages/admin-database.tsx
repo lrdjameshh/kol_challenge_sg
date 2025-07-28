@@ -24,10 +24,27 @@ const prizeFormSchema = z.object({
 
 type PrizeFormData = z.infer<typeof prizeFormSchema>;
 
+interface TeamLeaderboard {
+  teamName: string;
+  totalPosts: number;
+  totalPoints: number;
+  totalViews: number;
+  memberCount: number;
+}
+
+interface DistributionFormData {
+  prizeId: number;
+  winnerTeamId: string;
+  notes: string;
+}
+
 export default function AdminDatabase() {
   const [createPrizeDialog, setCreatePrizeDialog] = useState(false);
   const [editPrizeDialog, setEditPrizeDialog] = useState<Prize | null>(null);
   const [deletePrizeDialog, setDeletePrizeDialog] = useState<Prize | null>(null);
+  const [distributionDialog, setDistributionDialog] = useState<Prize | null>(null);
+  const [selectedWinnerTeam, setSelectedWinnerTeam] = useState<string>("");
+  const [distributionNotes, setDistributionNotes] = useState<string>("");
 
   const queryClient = useQueryClient();
 
@@ -39,7 +56,7 @@ export default function AdminDatabase() {
     queryKey: ["/api/users"],
   });
 
-  const { data: teams } = useQuery<Department[]>({
+  const { data: teams } = useQuery<TeamLeaderboard[]>({
     queryKey: ["/api/leaderboard/team"],
   });
 
@@ -111,6 +128,35 @@ export default function AdminDatabase() {
     },
   });
 
+  const distributePrizeMutation = useMutation({
+    mutationFn: async ({ prizeId, winnerTeamId, notes }: {
+      prizeId: number;
+      winnerTeamId: string;
+      notes?: string;
+    }) => {
+      const response = await fetch(`/api/prizes/${prizeId}/distribute`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ winnerTeamId, notes })
+      });
+      if (!response.ok) {
+        const error = await response.text();
+        throw new Error(`Failed to distribute prize: ${error}`);
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/prizes"] });
+      setDistributionDialog(null);
+      setSelectedWinnerTeam("");
+      setDistributionNotes("");
+      alert("Prize distributed successfully!");
+    },
+    onError: (error) => {
+      alert(`Failed to distribute prize: ${error.message}`);
+    }
+  });
+
   const createForm = useForm<PrizeFormData>({
     resolver: zodResolver(prizeFormSchema),
     defaultValues: {
@@ -149,6 +195,22 @@ export default function AdminDatabase() {
       value: prize.value as any,
       distributionWeek: prize.distributionWeek,
       howToWin: prize.howToWin,
+    });
+  };
+
+  const handleDistributeClick = (prize: Prize) => {
+    setDistributionDialog(prize);
+    setSelectedWinnerTeam("");
+    setDistributionNotes("");
+  };
+
+  const handleDistribute = () => {
+    if (!distributionDialog || !selectedWinnerTeam) return;
+    
+    distributePrizeMutation.mutate({
+      prizeId: distributionDialog.id,
+      winnerTeamId: selectedWinnerTeam,
+      notes: distributionNotes || undefined
     });
   };
 
@@ -195,8 +257,9 @@ export default function AdminDatabase() {
       </div>
 
       <Tabs defaultValue="prizes" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="prizes">Prize Management</TabsTrigger>
+          <TabsTrigger value="distribute">Distribute Rewards</TabsTrigger>
           <TabsTrigger value="stats">Database Stats</TabsTrigger>
           <TabsTrigger value="import">Import/Export</TabsTrigger>
         </TabsList>
@@ -359,6 +422,169 @@ export default function AdminDatabase() {
               </Card>
             ))}
           </div>
+        </TabsContent>
+
+        {/* Distribute Rewards Tab */}
+        <TabsContent value="distribute" className="space-y-6">
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <h3 className="font-semibold text-orange-800 mb-2">Prize Distribution Center</h3>
+            <p className="text-sm text-orange-700">
+              View team standings and distribute prizes to winners. Teams are ranked by total points accumulated.
+            </p>
+          </div>
+
+          {/* Team Leaderboard for Prize Distribution */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Trophy className="h-5 w-5 text-hungryhub-red" />
+                Current Team Standings
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {teams?.map((team, index) => (
+                  <div key={team.teamName} className={`flex items-center justify-between p-4 rounded-lg border-2 ${
+                    index === 0 ? 'bg-yellow-50 border-yellow-300' :
+                    index === 1 ? 'bg-gray-50 border-gray-300' :
+                    index === 2 ? 'bg-orange-50 border-orange-300' :
+                    'bg-white border-gray-200'
+                  }`}>
+                    <div className="flex items-center gap-4">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-white ${
+                        index === 0 ? 'bg-yellow-500' :
+                        index === 1 ? 'bg-gray-400' :
+                        index === 2 ? 'bg-orange-500' :
+                        'bg-blue-500'
+                      }`}>
+                        {index + 1}
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-lg capitalize">{team.teamName}</h4>
+                        <p className="text-sm text-gray-600">
+                          {team.memberCount} members • {team.totalPosts} posts
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-hungryhub-red">
+                        {team.totalPoints.toLocaleString()} pts
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        {team.totalViews.toLocaleString()} views
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {(!teams || teams.length === 0) && (
+                  <p className="text-center text-gray-500 py-8">
+                    No team data available. Posts need to be submitted first.
+                  </p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Available Prizes for Distribution */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Gift className="h-5 w-5 text-hungryhub-red" />
+                Available Prizes for Distribution
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid gap-4">
+                {allPrizes?.filter(p => !p.isDistributed).map((prize) => (
+                  <div key={prize.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h4 className="font-semibold text-lg">{prize.name}</h4>
+                        <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]}`}>
+                          {prize.value}
+                        </Badge>
+                        {prize.distributionWeek ? (
+                          <Badge variant="outline">Week {prize.distributionWeek}</Badge>
+                        ) : (
+                          <Badge className="bg-purple-100 text-purple-800 border-purple-300">Special</Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-600">{prize.howToWin}</p>
+                    </div>
+                    <Button
+                      onClick={() => handleDistributeClick(prize)}
+                      className="bg-hungryhub-red hover:bg-red-700"
+                    >
+                      <Gift className="h-4 w-4 mr-2" />
+                      Distribute
+                    </Button>
+                  </div>
+                ))}
+                {allPrizes?.filter(p => !p.isDistributed).length === 0 && (
+                  <p className="text-center text-gray-500 py-8">
+                    No prizes available for distribution. All prizes have been awarded.
+                  </p>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Distribution Dialog */}
+          <Dialog open={!!distributionDialog} onOpenChange={() => setDistributionDialog(null)}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Distribute Prize</DialogTitle>
+              </DialogHeader>
+              {distributionDialog && (
+                <div className="space-y-4">
+                  <div className="p-3 bg-gray-50 rounded-lg">
+                    <h4 className="font-semibold">{distributionDialog.name}</h4>
+                    <p className="text-sm text-gray-600">{distributionDialog.howToWin}</p>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="winner-team">Select Winning Team</Label>
+                    <Select value={selectedWinnerTeam} onValueChange={setSelectedWinnerTeam}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose the winning team" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {teams?.map((team) => (
+                          <SelectItem key={team.teamName} value={team.teamName}>
+                            {team.teamName} ({team.totalPoints.toLocaleString()} pts)
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="notes">Notes (optional)</Label>
+                    <Textarea
+                      id="notes"
+                      value={distributionNotes}
+                      onChange={(e) => setDistributionNotes(e.target.value)}
+                      placeholder="Add any notes about this prize distribution..."
+                      rows={3}
+                    />
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button 
+                      onClick={handleDistribute}
+                      disabled={!selectedWinnerTeam || distributePrizeMutation.isPending}
+                      className="flex-1"
+                    >
+                      {distributePrizeMutation.isPending ? "Distributing..." : "Confirm Distribution"}
+                    </Button>
+                    <Button variant="outline" onClick={() => setDistributionDialog(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </TabsContent>
 
         {/* Database Stats Tab */}
