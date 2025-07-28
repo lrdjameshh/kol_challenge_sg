@@ -52,9 +52,19 @@ export default function SubmitPost() {
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
 
-  const { data: challenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
+  const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
   });
+
+  const { data: distributedPrizes } = useQuery({
+    queryKey: ["/api/prizes"],
+    select: (data: any[]) => data.filter(prize => prize.isDistributed).map(prize => prize.distributionWeek)
+  });
+
+  // Filter out challenges from weeks that have prizes already distributed
+  const challenges = allChallenges?.filter(challenge => 
+    !distributedPrizes?.includes(challenge.week)
+  ) || [];
 
   const { data: recentPosts, isLoading: postsLoading } = useQuery<Post[]>({
     queryKey: ["/api/posts"],
@@ -170,6 +180,25 @@ export default function SubmitPost() {
         <div className="animate-pulse space-y-6">
           <div className="bg-gray-300 rounded-xl h-96"></div>
           <div className="bg-gray-300 rounded-xl h-48"></div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show message if no challenges available due to distributed prizes
+  if (challenges.length === 0 && allChallenges && allChallenges.length > 0) {
+    return (
+      <div className="animate-fade-in max-w-2xl mx-auto">
+        <div className="text-center py-12">
+          <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🏆 All Current Challenges Complete!</h2>
+          <div className="bg-green-50 border border-green-200 rounded-xl p-6">
+            <p className="text-lg text-green-800 mb-4">
+              Congratulations! All challenges for the current weeks have been completed and prizes have been distributed.
+            </p>
+            <p className="text-green-700">
+              Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.
+            </p>
+          </div>
         </div>
       </div>
     );

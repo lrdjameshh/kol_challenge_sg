@@ -52,14 +52,19 @@ export default function Leaderboard() {
     queryKey: ["/api/teams", selectedTeam, "details"],
     enabled: !!selectedTeam,
     staleTime: 0, // Force fresh data
-    cacheTime: 0, // Don't cache
+    gcTime: 0, // Don't cache (previously cacheTime)
   });
 
   const { data: recentPosts, isLoading: postsLoading } = useQuery<Post[]>({
     queryKey: ["/api/posts"],
   });
 
-  if (teamLoading || postsLoading) {
+  const { data: distributedPrizes, isLoading: prizesLoading } = useQuery({
+    queryKey: ["/api/prizes"],
+    select: (data: any[]) => data.filter(prize => prize.isDistributed)
+  });
+
+  if (teamLoading || postsLoading || prizesLoading) {
     return (
       <div className="animate-fade-in">
         <div className="animate-pulse space-y-6">
@@ -90,7 +95,7 @@ export default function Leaderboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-yellow-500" />
-              Team Rankings
+              Team Rankings & Prize Winners
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -228,7 +233,7 @@ export default function Leaderboard() {
                                     </div>
                                   </div>
                                 ))}
-                                {teamDetails.posts.length === 0 && (
+                                {(!teamDetails.posts || teamDetails.posts.length === 0) && (
                                   <p className="text-center text-gray-500 py-8">
                                     No posts yet for this team
                                   </p>
@@ -243,6 +248,38 @@ export default function Leaderboard() {
                 </div>
               ))}
             </div>
+
+            {/* Distributed Prizes Section */}
+            {distributedPrizes && distributedPrizes.length > 0 && (
+              <div className="mt-8 pt-6 border-t">
+                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                  🏆 Distributed Prizes & Winners
+                </h3>
+                <div className="grid gap-3">
+                  {distributedPrizes.map((prize: any) => (
+                    <div key={prize.id} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                          {prize.distributionWeek || 'S'}
+                        </div>
+                        <div>
+                          <h4 className="font-medium text-green-900">{prize.name}</h4>
+                          <p className="text-sm text-green-700">{prize.howToWin}</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-semibold text-green-900 capitalize">
+                          🏆 {prize.winnerTeamName}
+                        </div>
+                        <div className="text-sm text-green-600">
+                          {prize.distributedAt ? new Date(prize.distributedAt).toLocaleDateString() : 'Recently'}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
