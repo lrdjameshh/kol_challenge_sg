@@ -37,7 +37,7 @@ const formSchema = z.object({
 });
 
 const socialAccountSchema = z.object({
-  platform: z.enum(["tiktok", "instagram", "linkedin", "facebook", "x"]),
+  platform: z.enum(["tiktok", "instagram", "linkedin", "facebook", "x", "lemon8", "pantip", "other"]),
   username: z.string().min(1, "Username is required"),
   displayName: z.string().min(1, "Display name is required"),
   profileUrl: z.string().url("Please enter a valid profile URL"),
@@ -322,6 +322,9 @@ export default function SubmitPost() {
                                           <SelectItem value="linkedin">LinkedIn</SelectItem>
                                           <SelectItem value="facebook">Facebook</SelectItem>
                                           <SelectItem value="x">X (Twitter)</SelectItem>
+                                          <SelectItem value="lemon8">Lemon8</SelectItem>
+                                          <SelectItem value="pantip">Pantip</SelectItem>
+                                          <SelectItem value="other">Other</SelectItem>
                                         </SelectContent>
                                       </Select>
                                     </FormControl>

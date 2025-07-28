@@ -6,6 +6,14 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 ## Recent Changes
 
+**July 28, 2025 - Social Media Accounts System with Extended Platform Support**
+- **Extended Platform Support:** Added Lemon8, Pantip, and Other to social media platform options for broader content submission coverage
+- **Social Media Accounts System:** Implemented complete team-based social accounts management with platform selection, campaign creation tracking, and 1.5x bonus multiplier
+- **Database-Driven Account Management:** Created social_accounts table with team ownership filtering and campaign-specific bonus status tracking
+- **Enhanced Submit Form:** Integrated social account selection dropdown with "Add Account" dialog for seamless account registration during post submission
+- **Automated Points Integration:** Updated points calculation system to use actual social account campaign status for accurate 1.5x multiplier application
+- **Team-Filtered Accounts:** Users only see social accounts belonging to their department, ensuring proper team-based competition tracking
+
 **July 28, 2025 - Complete Database-Driven System with Role-Based Access**
 - **Database-Driven Architecture:** Implemented fully database-managed prize and distribution system with PostgreSQL persistence
 - **Admin Database Management:** Created comprehensive admin interface for adding, editing, and deleting prizes directly through the web interface

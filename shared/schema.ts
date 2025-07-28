@@ -140,7 +140,7 @@ export const insertDepartmentSchema = createInsertSchema(departments).omit({
 
 export const socialAccounts = pgTable("social_accounts", {
   id: serial("id").primaryKey(),
-  platform: text("platform").notNull(), // 'tiktok', 'instagram', 'linkedin', 'facebook', 'x'
+  platform: text("platform").notNull(), // 'tiktok', 'instagram', 'linkedin', 'facebook', 'x', 'lemon8', 'pantip', 'other'
   username: text("username").notNull(),
   displayName: text("display_name").notNull(),
   profileUrl: text("profile_url").notNull(),
