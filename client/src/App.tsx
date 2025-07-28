@@ -91,6 +91,19 @@ function Router() {
         )}
       </Route>
       
+      <Route path="/submit-post">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <SubmitPost />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+      
       <Route path="/resources">
         {() => (
           <ProtectedRoute>

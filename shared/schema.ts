@@ -50,7 +50,7 @@ export const posts = pgTable("posts", {
   challengeId: integer("challenge_id"),
   challengeName: text("challenge_name").notNull(),
   platform: text("platform").notNull(), // 'tiktok' or 'instagram'
-  contentType: text("content_type").notNull(), // 'video', 'photo', 'blog', 'post'
+  contentType: text("content_type").notNull().default("video"), // 'video', 'photo', 'blog', 'post'
   postUrl: text("post_url").notNull(),
   status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
   views: integer("views").notNull().default(0),
