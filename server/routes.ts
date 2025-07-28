@@ -430,6 +430,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Points System API
+  app.get("/api/points-system", async (req, res) => {
+    try {
+      const { pointsSystem } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      const points = await db.select().from(pointsSystem).where(eq(pointsSystem.isActive, true));
+      res.json(points);
+    } catch (error) {
+      console.error("Error fetching points system:", error);
+      res.status(500).json({ message: "Failed to fetch points system" });
+    }
+  });
+
+  app.post("/api/points-system", async (req, res) => {
+    try {
+      const { pointsSystem, insertPointsSystemSchema } = await import("@shared/schema");
+      const pointsData = insertPointsSystemSchema.parse(req.body);
+      const [newPoints] = await db.insert(pointsSystem).values(pointsData).returning();
+      res.status(201).json(newPoints);
+    } catch (error) {
+      console.error("Error creating points system:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid points system data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create points system" });
+      }
+    }
+  });
+
+  app.put("/api/points-system/:id", async (req, res) => {
+    try {
+      const { pointsSystem, insertPointsSystemSchema } = await import("@shared/schema");
+      const { eq } = await import("drizzle-orm");
+      const id = parseInt(req.params.id);
+      const pointsData = insertPointsSystemSchema.parse(req.body);
+      
+      const [updatedPoints] = await db
+        .update(pointsSystem)
+        .set({ ...pointsData, updatedAt: new Date() })
+        .where(eq(pointsSystem.id, id))
+        .returning();
+      
+      if (!updatedPoints) {
+        res.status(404).json({ message: "Points system not found" });
+        return;
+      }
+      
+      res.json(updatedPoints);
+    } catch (error) {
+      console.error("Error updating points system:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid points system data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update points system" });
+      }
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

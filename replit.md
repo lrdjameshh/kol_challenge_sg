@@ -19,7 +19,9 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 - **Time-Based Challenge Visibility:** Implemented Bangkok timezone-based challenge reveals (Sunday 3pm) with "Coming Soon" states for future weeks
 - **Past Challenge Post Display:** Added post viewing for completed weeks showing all user submissions with social media links and approval status
 - **API Enhancement:** Extended API with DELETE endpoints, challenge management, and enhanced error handling for complete system lifecycle
-- **Database Schema:** Full prizes, prizeDistributions, and challenges tables with relational structure supporting complex management workflows
+- **HungryHub Points System:** Implemented comprehensive database-driven points system with content type multipliers, engagement calculations, and new account bonuses
+- **Points System Database:** Added pointsSystem table with configurable base points, view/engagement multipliers, minimum requirements, and penalty calculations
+- **Database Schema:** Full prizes, prizeDistributions, challenges, and pointsSystem tables with relational structure supporting complex management workflows
 
 **July 28, 2025 - Updated Hero Image and Completed Missions**
 - **Mission 1 Complete:** Removed all template data from the application and documented counting mechanism

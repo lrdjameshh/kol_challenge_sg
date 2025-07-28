@@ -171,6 +171,17 @@ const bestPractices = [
 
 const campaignGuidelines = [
   {
+    title: "📊 HungryHub Points System",
+    content: [
+      "🎥 Video Content: +100 base points | Per view: ×1 point | Per engagement: ×1.5 points",
+      "✍️ Blog Articles: +1000 base points (min 300 words, 50% penalty if under) | Per view: ×4 | Per engagement: ×6",
+      "📸 Photo Posts: +50 base points | Per engagement: ×3 points",
+      "⚡️ Short-Form Content: Review/Tweet/LinkedIn: +50 points | LinkedIn engagement: ×2 | Add photo: +100 bonus",
+      "🚀 New Account Bonus: 1.5× multiplier on all points for new social media accounts created for campaign",
+      "💰 Affiliate Booking: +1500 points per booking | Per ฿1 spent (GMV): ×3 points"
+    ]
+  },
+  {
     title: "HungryHub Brand Guidelines",
     content: [
       "Always mention HungryHub when showcasing restaurant experiences",
@@ -195,7 +206,7 @@ const campaignGuidelines = [
       "Submit content through the HungryHub staff portal for point tracking",
       "Team points are awarded based on engagement, creativity, and adherence to guidelines",
       "Individual contributions count toward your team's overall score",
-      "Bonus points available for viral content and innovative approaches",
+      "Points calculated using: Base Points + (Views × Multiplier) + (Engagements × Multiplier)",
       "Campaign runs from August 1 - September 15, 2025"
     ]
   }

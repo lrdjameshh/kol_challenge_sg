@@ -69,6 +69,22 @@ export const departments = pgTable("departments", {
   memberCount: integer("member_count").notNull().default(0),
 });
 
+export const pointsSystem = pgTable("points_system", {
+  id: serial("id").primaryKey(),
+  contentType: text("content_type").notNull(), // 'video', 'blog', 'photo', 'review', 'tweet', 'linkedin', 'affiliate'
+  basePoints: integer("base_points").notNull(),
+  viewMultiplier: integer("view_multiplier").notNull().default(1),
+  engagementMultiplier: integer("engagement_multiplier").notNull().default(1),
+  minimumRequirement: text("minimum_requirement"), // e.g., "300 words for blog"
+  penaltyPercentage: integer("penalty_percentage").default(0), // e.g., 50 for blogs under 300 words
+  newAccountMultiplier: integer("new_account_multiplier").notNull().default(150), // 1.5x = 150
+  bonusCondition: text("bonus_condition"), // e.g., "Add a photo: +100 bonus points"
+  bonusPoints: integer("bonus_points").default(0),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   totalPosts: true,
@@ -199,3 +215,12 @@ export const insertPrizeDistributionSchema = createInsertSchema(prizeDistributio
 
 export type PrizeDistribution = typeof prizeDistributions.$inferSelect;
 export type InsertPrizeDistribution = z.infer<typeof insertPrizeDistributionSchema>;
+
+export const insertPointsSystemSchema = createInsertSchema(pointsSystem).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type PointsSystem = typeof pointsSystem.$inferSelect;
+export type InsertPointsSystem = z.infer<typeof insertPointsSystemSchema>;
