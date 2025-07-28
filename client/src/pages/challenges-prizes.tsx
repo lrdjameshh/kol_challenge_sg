@@ -1,0 +1,572 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle } from "lucide-react";
+import { Prize, User, Department } from "@shared/schema";
+
+const VALUE_COLORS = {
+  "Very High": "bg-purple-100 text-purple-800 border-purple-300",
+  "High": "bg-red-100 text-red-800 border-red-300",
+  "Medium": "bg-orange-100 text-orange-800 border-orange-300",
+  "Low": "bg-green-100 text-green-800 border-green-300",
+  "Very Low": "bg-gray-100 text-gray-800 border-gray-300"
+};
+
+const VALUE_ICONS = {
+  "Very High": "🏆",
+  "High": "🥇",
+  "Medium": "🥈",
+  "Low": "🥉",
+  "Very Low": "🎖️"
+};
+
+export default function ChallengesPrizes() {
+  const [selectedWeek, setSelectedWeek] = useState(1);
+  const [distributionDialog, setDistributionDialog] = useState<Prize | null>(null);
+  const [selectedWinner, setSelectedWinner] = useState<{ type: 'user' | 'team', id: number } | null>(null);
+  const [distributionNotes, setDistributionNotes] = useState("");
+
+  const queryClient = useQueryClient();
+
+  const { data: allPrizes, isLoading: prizesLoading } = useQuery<Prize[]>({
+    queryKey: ["/api/prizes"],
+  });
+
+  const { data: users } = useQuery<User[]>({
+    queryKey: ["/api/users"],
+  });
+
+  const { data: teams } = useQuery<Department[]>({
+    queryKey: ["/api/leaderboard/team"],
+  });
+
+  const distributePrizeMutation = useMutation({
+    mutationFn: async ({ prizeId, winnerId, winnerTeamId, notes }: {
+      prizeId: number;
+      winnerId?: number;
+      winnerTeamId?: number;
+      notes?: string;
+    }) => {
+      const response = await fetch(`/api/prizes/${prizeId}/distribute`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ winnerId, winnerTeamId, notes })
+      });
+      if (!response.ok) throw new Error('Failed to distribute prize');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/prizes"] });
+      setDistributionDialog(null);
+      setSelectedWinner(null);
+      setDistributionNotes("");
+    }
+  });
+
+  // Weekly challenge data
+  const weeklyTabs = [
+    { week: 1, active: true, label: "Week 1" },
+    { week: 2, active: false, label: "Week 2" },
+    { week: 3, active: false, label: "Week 3" }
+  ];
+
+  const primaryChallenge = {
+    type: "Primary Challenge",
+    title: "My Favorite Bite",
+    description: "Share a photo or short video of your favorite restaurant meal, highlighting what makes it special to you. Show off the dish that never fails to satisfy your cravings!",
+    platforms: ["TikTok", "Lemon8", "Instagram (Reels/Posts)"],
+    hashtags: ["#HungryHubs", "#MyFavoriteBite", "#BeyondTheBuffet"],
+    judgingCriteria: "Visual appeal, originality of caption, engagement (likes/comments)",
+    buttonText: "Submit Your Entry",
+    buttonColor: "bg-orange-500 hover:bg-orange-600"
+  };
+
+  const bonusChallenge = {
+    type: "Bonus Challenge", 
+    title: "Guess the Dish",
+    description: "Post a close-up photo or short video of a dish without revealing what it is. Let your followers guess what delicious creation you're enjoying!",
+    platforms: ["Instagram Stories", "TikTok"],
+    hashtags: ["#GuessTheDish", "#HungryHubs", "#HungryHubsChallenge"],
+    judgingCriteria: "Creativity of the visual, number of correct guesses (screenshot proof)",
+    buttonText: "Submit Bonus Entry",
+    buttonColor: "bg-red-600 hover:bg-red-700"
+  };
+
+  const weeklyPrizes = allPrizes?.filter(p => p.distributionWeek === selectedWeek) || [];
+  const specialPrizes = allPrizes?.filter(p => p.distributionWeek === null) || [];
+
+  const handleDistribute = () => {
+    if (!distributionDialog || !selectedWinner) return;
+
+    distributePrizeMutation.mutate({
+      prizeId: distributionDialog.id,
+      winnerId: selectedWinner.type === 'user' ? selectedWinner.id : undefined,
+      winnerTeamId: selectedWinner.type === 'team' ? selectedWinner.id : undefined,
+      notes: distributionNotes || undefined
+    });
+  };
+
+  const ChallengeCard = ({ challenge, isPrimary }: { challenge: any, isPrimary: boolean }) => (
+    <Card className={`h-full ${isPrimary ? 'border-orange-300 bg-orange-50' : 'border-red-300 bg-red-50'}`}>
+      <CardHeader>
+        <div className="flex items-center gap-2 mb-2">
+          {isPrimary ? (
+            <TrophyIcon className="w-5 h-5 text-orange-600" />
+          ) : (
+            <TargetIcon className="w-5 h-5 text-red-600" />
+          )}
+          <Badge variant="outline" className={`text-xs ${isPrimary ? 'border-orange-400 text-orange-700' : 'border-red-400 text-red-700'}`}>
+            {challenge.type}
+          </Badge>
+        </div>
+        <CardTitle className={`text-xl font-bold ${isPrimary ? 'text-orange-900' : 'text-red-900'}`}>
+          {challenge.title}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <p className="text-gray-700 text-sm leading-relaxed">
+          {challenge.description}
+        </p>
+        
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs font-semibold text-gray-700">📱 Suggested Platforms</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {challenge.platforms.map((platform: string, idx: number) => (
+              <Badge key={idx} variant="secondary" className={`text-xs ${
+                platform.includes('TikTok') ? 'bg-black text-white' :
+                platform.includes('Lemon8') ? 'bg-yellow-100 text-yellow-800' :
+                platform.includes('Instagram') ? 'bg-pink-100 text-pink-800' :
+                'bg-gray-100 text-gray-800'
+              }`}>
+                {platform}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xs font-semibold text-gray-700">#️⃣ Required Hashtags</span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {challenge.hashtags.map((hashtag: string, idx: number) => (
+              <Badge key={idx} variant="outline" className="text-xs text-blue-700 border-blue-300 bg-blue-50">
+                {hashtag}
+              </Badge>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-gray-50 p-3 rounded-lg">
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-xs font-semibold text-gray-700">⚖️ Judging Criteria</span>
+          </div>
+          <p className="text-xs text-gray-600">{challenge.judgingCriteria}</p>
+        </div>
+
+        <Button className={`w-full ${challenge.buttonColor} text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200`}>
+          {challenge.buttonText} 🚀
+        </Button>
+      </CardContent>
+    </Card>
+  );
+
+  if (prizesLoading) {
+    return (
+      <div className="animate-fade-in">
+        <div className="animate-pulse space-y-6">
+          <div className="bg-gray-300 rounded-lg h-12"></div>
+          <div className="bg-gray-300 rounded-xl h-96"></div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-8">
+      {/* Header */}
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
+          🎯 Challenges & Prizes
+        </h1>
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          Participate in weekly challenges and track prize distributions for the "Beyond the Buffet" campaign.
+        </p>
+      </div>
+
+      <Tabs defaultValue="challenges" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="challenges">Weekly Challenges</TabsTrigger>
+          <TabsTrigger value="calendar">Prize Calendar</TabsTrigger>
+          <TabsTrigger value="admin">Admin Manager</TabsTrigger>
+        </TabsList>
+
+        {/* Weekly Challenges Tab */}
+        <TabsContent value="challenges" className="space-y-6">
+          {/* Team Competition Banner */}
+          <div className="bg-gradient-to-r from-orange-100 via-red-50 to-orange-100 border border-orange-200 rounded-xl p-6 text-center">
+            <h2 className="text-2xl font-bold text-orange-900 mb-2">🏆 Team Competition: "Beyond the Buffet"</h2>
+            <p className="text-orange-700 mb-4">August 1 - September 15, 2025 • Teams compete for shared rewards</p>
+            <div className="flex justify-center items-center gap-4 text-sm">
+              <div className="flex items-center gap-2">
+                <CalendarIcon className="w-4 h-4 text-orange-600" />
+                <span className="text-orange-800 font-medium">6 weeks remaining</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <TrophyIcon className="w-4 h-4 text-orange-600" />
+                <span className="text-orange-800 font-medium">5 teams competing</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Week Selector */}
+          <div className="flex items-center justify-center gap-4">
+            <span className="text-sm font-medium">Select Week:</span>
+            <div className="flex gap-2">
+              {weeklyTabs.map((tab) => (
+                <Button
+                  key={tab.week}
+                  variant={tab.active ? "default" : "outline"}
+                  size="sm"
+                  className={tab.active ? "bg-orange-500 hover:bg-orange-600" : ""}
+                >
+                  {tab.label}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {/* Challenge Cards */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <ChallengeCard challenge={primaryChallenge} isPrimary={true} />
+            <ChallengeCard challenge={bonusChallenge} isPrimary={false} />
+          </div>
+
+          {/* Weekly Prizes Preview */}
+          <div className="bg-white border border-gray-200 rounded-xl p-6">
+            <h3 className="text-xl font-bold text-hungryhub-dark mb-4">🏅 This Week's Prizes</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {weeklyPrizes.slice(0, 3).map((prize) => (
+                <Card key={prize.id} className="border-gray-200">
+                  <CardContent className="pt-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
+                        {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
+                      </Badge>
+                      {prize.isDistributed ? (
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                      ) : (
+                        <Clock className="h-4 w-4 text-gray-400" />
+                      )}
+                    </div>
+                    <h4 className="font-medium text-sm mb-1">{prize.name}</h4>
+                    <p className="text-xs text-gray-600">{prize.howToWin}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <Button variant="outline" className="w-full mt-4" onClick={() => {
+              const tabsList = document.querySelector('[value="calendar"]') as HTMLElement;
+              if (tabsList) tabsList.click();
+            }}>
+              View All Prizes →
+            </Button>
+          </div>
+        </TabsContent>
+
+        {/* Prize Calendar Tab */}
+        <TabsContent value="calendar" className="space-y-6">
+          {/* Week Selector */}
+          <div className="flex items-center justify-center gap-4">
+            <span className="text-sm font-medium">Select Week:</span>
+            <div className="flex gap-2">
+              {[1, 2, 3, 4, 5, 6, 7].map((week) => (
+                <Button
+                  key={week}
+                  variant={selectedWeek === week ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedWeek(week)}
+                  className={selectedWeek === week ? "bg-hungryhub-red" : ""}
+                >
+                  Week {week}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          {/* Weekly Prizes Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {weeklyPrizes.map((prize) => (
+              <Card key={prize.id} className="hover:shadow-lg transition-shadow">
+                <CardHeader className="pb-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <CardTitle className="text-lg leading-tight mb-2">{prize.name}</CardTitle>
+                      <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
+                        {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {prize.isDistributed ? (
+                        <CheckCircle className="h-5 w-5 text-green-500" />
+                      ) : (
+                        <Clock className="h-5 w-5 text-gray-400" />
+                      )}
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-sm font-medium text-gray-700 mb-1">How to Win:</p>
+                      <p className="text-sm text-gray-600">{prize.howToWin}</p>
+                    </div>
+                    
+                    {prize.isDistributed && (
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <p className="text-xs text-green-800 font-medium">
+                          ✅ Distributed on {new Date(prize.distributedAt!).toLocaleDateString()}
+                        </p>
+                        {prize.notes && (
+                          <p className="text-xs text-green-700 mt-1">{prize.notes}</p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Special Prizes */}
+          {specialPrizes.length > 0 && (
+            <div className="mt-8">
+              <h2 className="text-2xl font-bold text-hungryhub-dark mb-4">Special Achievements</h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {specialPrizes.map((prize) => (
+                  <Card key={prize.id} className="hover:shadow-lg transition-shadow border-purple-200">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <CardTitle className="text-lg leading-tight mb-2">{prize.name}</CardTitle>
+                          <Badge className="bg-purple-100 text-purple-800 border-purple-300 text-xs">
+                            ⭐ Special
+                          </Badge>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {prize.isDistributed ? (
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                          ) : (
+                            <Clock className="h-5 w-5 text-gray-400" />
+                          )}
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div>
+                          <p className="text-sm font-medium text-gray-700 mb-1">How to Win:</p>
+                          <p className="text-sm text-gray-600">{prize.howToWin}</p>
+                        </div>
+                        
+                        {prize.isDistributed && (
+                          <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                            <p className="text-xs text-green-800 font-medium">
+                              ✅ Distributed on {new Date(prize.distributedAt!).toLocaleDateString()}
+                            </p>
+                            {prize.notes && (
+                              <p className="text-xs text-green-700 mt-1">{prize.notes}</p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </TabsContent>
+
+        {/* Admin Manager Tab */}
+        <TabsContent value="admin" className="space-y-6">
+          <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+            <h3 className="font-semibold text-orange-800 mb-2">Admin Prize Distribution</h3>
+            <p className="text-sm text-orange-700">
+              Use this section to manually distribute prizes to winners. Select a prize and assign it to a user or team.
+            </p>
+          </div>
+
+          {/* Undistributed Prizes */}
+          <div>
+            <h2 className="text-xl font-bold text-hungryhub-dark mb-4">Pending Distributions</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {allPrizes?.filter(p => !p.isDistributed).map((prize) => (
+                <Card key={prize.id} className="hover:shadow-md transition-shadow">
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <CardTitle className="text-base leading-tight mb-2">{prize.name}</CardTitle>
+                        <div className="flex items-center gap-2">
+                          <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
+                            {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
+                          </Badge>
+                          {prize.distributionWeek && (
+                            <Badge variant="outline" className="text-xs">
+                              Week {prize.distributionWeek}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-gray-600 mb-3">{prize.howToWin}</p>
+                    <Dialog open={distributionDialog?.id === prize.id} onOpenChange={(open) => !open && setDistributionDialog(null)}>
+                      <DialogTrigger asChild>
+                        <Button 
+                          size="sm" 
+                          className="w-full"
+                          onClick={() => setDistributionDialog(prize)}
+                        >
+                          <Gift className="h-4 w-4 mr-2" />
+                          Distribute Prize
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Distribute: {prize.name}</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                          <div>
+                            <label className="text-sm font-medium mb-2 block">Select Winner Type</label>
+                            <Select 
+                              value={selectedWinner?.type} 
+                              onValueChange={(type) => setSelectedWinner(type === 'user' || type === 'team' ? { type, id: 0 } : null)}
+                            >
+                              <SelectTrigger>
+                                <SelectValue placeholder="Choose user or team" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="user">Individual User</SelectItem>
+                                <SelectItem value="team">Team</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          {selectedWinner?.type === 'user' && (
+                            <div>
+                              <label className="text-sm font-medium mb-2 block">Select User</label>
+                              <Select 
+                                value={selectedWinner.id.toString()} 
+                                onValueChange={(id) => setSelectedWinner({ type: 'user', id: parseInt(id) })}
+                              >
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Choose user" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {users?.map((user) => (
+                                    <SelectItem key={user.id} value={user.id.toString()}>
+                                      {user.fullName} ({user.department})
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          )}
+
+                          {selectedWinner?.type === 'team' && (
+                            <div>
+                              <label className="text-sm font-medium mb-2 block">Select Team</label>
+                              <Select 
+                                value={selectedWinner.id.toString()} 
+                                onValueChange={(id) => setSelectedWinner({ type: 'team', id: parseInt(id) })}
+                              >
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Choose team" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {teams?.map((team) => (
+                                    <SelectItem key={team.id} value={team.id.toString()}>
+                                      {team.name} ({team.memberCount} members)
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          )}
+
+                          <div>
+                            <label className="text-sm font-medium mb-2 block">Notes (optional)</label>
+                            <Textarea
+                              value={distributionNotes}
+                              onChange={(e) => setDistributionNotes(e.target.value)}
+                              placeholder="Add any notes about this prize distribution..."
+                              rows={3}
+                            />
+                          </div>
+
+                          <div className="flex gap-2">
+                            <Button 
+                              onClick={handleDistribute}
+                              disabled={!selectedWinner || selectedWinner.id === 0 || distributePrizeMutation.isPending}
+                              className="flex-1"
+                            >
+                              {distributePrizeMutation.isPending ? "Distributing..." : "Confirm Distribution"}
+                            </Button>
+                            <Button variant="outline" onClick={() => setDistributionDialog(null)}>
+                              Cancel
+                            </Button>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Distributed Prizes Summary */}
+          <div className="mt-8">
+            <h2 className="text-xl font-bold text-hungryhub-dark mb-4">Distributed Prizes</h2>
+            <div className="grid gap-4">
+              {allPrizes?.filter(p => p.isDistributed).map((prize) => (
+                <Card key={prize.id} className="bg-green-50 border-green-200">
+                  <CardContent className="pt-4">
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <h4 className="font-medium">{prize.name}</h4>
+                        <p className="text-sm text-gray-600">{prize.howToWin}</p>
+                        {prize.notes && (
+                          <p className="text-sm text-green-700 mt-1">{prize.notes}</p>
+                        )}
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-green-100 text-green-800 border-green-300">
+                          <CheckCircle className="h-3 w-3 mr-1" />
+                          Distributed
+                        </Badge>
+                        <p className="text-xs text-gray-500 mt-1">
+                          {new Date(prize.distributedAt!).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
