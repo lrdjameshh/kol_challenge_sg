@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft } from "lucide-react";
 import { Department, Post } from "@shared/schema";
+import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 
 interface TeamDetails {
   teamName: string;
@@ -217,50 +218,7 @@ export default function Leaderboard() {
                                             <ExternalLink className="h-3 w-3" />
                                             View Post
                                           </a>
-                                          <Dialog>
-                                            <DialogTrigger asChild>
-                                              <Button variant="ghost" size="sm" className="text-xs h-6 px-2">
-                                                📊 See Point Details
-                                              </Button>
-                                            </DialogTrigger>
-                                            <DialogContent className="max-w-md">
-                                              <DialogHeader>
-                                                <DialogTitle>Point Breakdown</DialogTitle>
-                                              </DialogHeader>
-                                              <div className="space-y-3">
-                                                <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
-                                                  <span className="font-semibold text-blue-800">Content Type:</span>
-                                                  <span className="capitalize bg-blue-100 px-2 py-1 rounded text-blue-800">
-                                                    {post.contentType} Post
-                                                  </span>
-                                                </div>
-                                                
-                                                <div className="space-y-2">
-                                                  <div className="flex justify-between">
-                                                    <span>Base Points:</span>
-                                                    <span className="font-medium">50 points</span>
-                                                  </div>
-                                                  <div className="flex justify-between">
-                                                    <span>Views ({post.views.toLocaleString()}):</span>
-                                                    <span className="font-medium">{Math.floor(post.views * 0.1)} points</span>
-                                                  </div>
-                                                  <div className="flex justify-between">
-                                                    <span>Engagement Bonus:</span>
-                                                    <span className="font-medium">{Math.max(0, post.points - 50 - Math.floor(post.views * 0.1))} points</span>
-                                                  </div>
-                                                  <hr className="my-2" />
-                                                  <div className="flex justify-between text-lg font-bold text-hungryhub-red">
-                                                    <span>Total Points:</span>
-                                                    <span>{post.points} points</span>
-                                                  </div>
-                                                </div>
-                                                
-                                                <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
-                                                  <strong>Calculation:</strong> Base Points + (Views × 0.1) + Engagement Bonus
-                                                </div>
-                                              </div>
-                                            </DialogContent>
-                                          </Dialog>
+                                          <PointDetailsDialog post={post} />
                                         </div>
                                       </div>
                                     </div>
