@@ -2,9 +2,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette } from "lucide-react";
+import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen } from "lucide-react";
 
 const creationTools = [
+  {
+    name: "Hungry Hub Restaurant Images & Videos",
+    category: "Brand Assets",
+    description: "Official HungryHub restaurant photos and videos collection. High-quality assets of restaurant partners, food photography, and dining experiences.",
+    icon: FolderOpen,
+    platform: "Google Drive",
+    bestFor: ["Restaurant Photos", "Food Photography", "Marketing Assets", "Brand Content"],
+    link: "https://drive.google.com/drive/u/0/folders/1RL7-Pa-_fTLRVFuAKSnvvu6mwnbmwcpm"
+  },
+  {
+    name: "Hungry Hub Branding",
+    category: "Brand Assets", 
+    description: "Complete HungryHub brand guidelines, logos, color palettes, fonts, and visual identity elements for consistent brand representation.",
+    icon: Palette,
+    platform: "Google Drive",
+    bestFor: ["Brand Guidelines", "Logos", "Color Schemes", "Brand Consistency"],
+    link: "https://drive.google.com/drive/u/0/folders/1-bA3IFFSy1YFmyYi2dguVziKM9jNCvEQ"
+  },
   {
     name: "CapCut",
     category: "Video Editing",
@@ -27,7 +45,7 @@ const creationTools = [
     name: "Canva",
     category: "Graphic Design",
     description: "User-friendly design tool with templates for social media posts, stories, and promotional graphics.",
-    icon: Palette,
+    icon: Image,
     platform: "Web/Mobile",
     bestFor: ["Graphics", "templates", "social media posts"],
     link: "https://www.canva.com/"
