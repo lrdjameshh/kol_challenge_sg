@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { schedulePointsCalculation } from "./points-calculator";
 
 const app = express();
 app.use(express.json());
@@ -59,6 +60,9 @@ app.use((req, res, next) => {
   // ALWAYS serve the app on port 5000
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
+  // Initialize daily points calculation scheduler
+  schedulePointsCalculation();
+
   const port = 5000;
   server.listen({
     port,
@@ -66,5 +70,6 @@ app.use((req, res, next) => {
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
+    log(`Points calculation scheduled for daily execution at 6:00 PM`);
   });
 })();

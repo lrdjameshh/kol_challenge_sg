@@ -5,6 +5,7 @@ import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUser
 import { z } from "zod";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
+import { calculatePostPoints } from "./points-calculator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -485,6 +486,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to update points system" });
       }
+    }
+  });
+
+  // Points calculation endpoints
+  app.post("/api/calculate-points", async (req, res) => {
+    try {
+      console.log("Manual points calculation triggered");
+      const results = await calculatePostPoints();
+      res.json({ 
+        message: "Points calculation completed successfully",
+        processedPosts: results.length,
+        results: results.slice(0, 10) // Return first 10 results for feedback
+      });
+    } catch (error) {
+      console.error("Error during manual points calculation:", error);
+      res.status(500).json({ message: "Points calculation failed" });
     }
   });
 
