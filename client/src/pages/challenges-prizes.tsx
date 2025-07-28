@@ -51,6 +51,14 @@ export default function ChallengesPrizes() {
     queryKey: ["/api/leaderboard/team"],
   });
 
+  const { data: allChallenges, isLoading: challengesLoading } = useQuery({
+    queryKey: ["/api/challenges"],
+  });
+
+  const { data: weekChallenges } = useQuery({
+    queryKey: ["/api/challenges/week", selectedWeek],
+  });
+
   const distributePrizeMutation = useMutation({
     mutationFn: async ({ prizeId, winnerId, winnerTeamId, notes }: {
       prizeId: number;
@@ -236,24 +244,134 @@ export default function ChallengesPrizes() {
           <div className="flex items-center justify-center gap-4">
             <span className="text-sm font-medium">Select Week:</span>
             <div className="flex gap-2">
-              {weeklyTabs.map((tab) => (
+              {[1, 2, 3, 4, 5, 6, 7].map((week) => (
                 <Button
-                  key={tab.week}
-                  variant={tab.active ? "default" : "outline"}
+                  key={week}
+                  variant={selectedWeek === week ? "default" : "outline"}
                   size="sm"
-                  className={tab.active ? "bg-orange-500 hover:bg-orange-600" : ""}
+                  onClick={() => setSelectedWeek(week)}
+                  className={selectedWeek === week ? "bg-orange-500 hover:bg-orange-600" : ""}
                 >
-                  {tab.label}
+                  Week {week}
                 </Button>
               ))}
             </div>
           </div>
 
           {/* Challenge Cards */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <ChallengeCard challenge={primaryChallenge} isPrimary={true} />
-            <ChallengeCard challenge={bonusChallenge} isPrimary={false} />
-          </div>
+          {challengesLoading ? (
+            <div className="grid md:grid-cols-2 gap-6">
+              {[1, 2].map((i) => (
+                <div key={i} className="animate-pulse">
+                  <div className="bg-gray-300 rounded-xl h-96"></div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 gap-6">
+              {weekChallenges?.map((challenge: any) => (
+                <Card key={challenge.id} className={`hover:shadow-lg transition-shadow border-2 ${
+                  challenge.challengeType === 'primary' 
+                    ? 'border-hungryhub-red/20' 
+                    : 'border-orange-200'
+                }`}>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="flex items-center gap-2 text-hungryhub-dark">
+                        {challenge.challengeType === 'primary' ? (
+                          <TrophyIcon className="h-5 w-5 text-hungryhub-red" />
+                        ) : (
+                          <TargetIcon className="h-5 w-5 text-orange-600" />
+                        )}
+                        {challenge.name}
+                        <Badge className={
+                          challenge.challengeType === 'primary'
+                            ? "bg-hungryhub-red text-white text-xs"
+                            : "bg-orange-500 text-white text-xs"
+                        }>
+                          {challenge.challengeType.toUpperCase()}
+                        </Badge>
+                      </CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-700">{challenge.description}</p>
+                    
+                    <div className="space-y-3">
+                      <div>
+                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">📱 Platforms</h4>
+                        <div className="flex gap-2">
+                          {challenge.platform === 'both' ? (
+                            <>
+                              <Badge variant="secondary">TikTok</Badge>
+                              <Badge variant="secondary">Instagram</Badge>
+                            </>
+                          ) : (
+                            <Badge variant="secondary" className="capitalize">{challenge.platform}</Badge>
+                          )}
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🏷️ Hashtags</h4>
+                        <p className="text-sm text-gray-600">
+                          {challenge.hashtags?.join(' ') || 'No hashtags specified'}
+                        </p>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">✅ Requirements</h4>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          {challenge.requirements?.map((req: string, index: number) => (
+                            <li key={index}>• {req}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">💡 Tips</h4>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          {challenge.tips?.map((tip: string, index: number) => (
+                            <li key={index}>• {tip}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">⚖️ Judging Criteria</h4>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          {challenge.judgingCriteria?.map((criteria: string, index: number) => (
+                            <li key={index}>• {criteria}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      <div className="flex items-center justify-between pt-2 border-t">
+                        <span className="text-sm font-medium text-hungryhub-dark">
+                          Team Points: {challenge.rewards?.teamPoints || 0}
+                        </span>
+                        <Badge className="bg-green-100 text-green-800 border-green-300">
+                          {challenge.isActive ? 'Active' : 'Inactive'}
+                        </Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {(!weekChallenges || weekChallenges.length === 0) && (
+                <div className="col-span-full text-center py-12">
+                  <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-gray-600 mb-2">
+                    Week {selectedWeek} Challenges Coming Soon
+                  </h3>
+                  <p className="text-gray-500">
+                    New exciting challenges will be revealed as the campaign progresses.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Weekly Prizes Preview */}
           <div className="bg-white border border-gray-200 rounded-xl p-6">

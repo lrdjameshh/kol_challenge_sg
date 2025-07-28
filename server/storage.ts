@@ -23,7 +23,9 @@ export interface IStorage {
   getChallenge(id: number): Promise<Challenge | undefined>;
   getAllChallenges(): Promise<Challenge[]>;
   getActiveChallenges(): Promise<Challenge[]>;
+  getChallengesByWeek(week: number): Promise<Challenge[]>;
   createChallenge(challenge: InsertChallenge): Promise<Challenge>;
+  updateChallenge(id: number, updates: Partial<Challenge>): Promise<Challenge>;
 
   // Posts
   getPost(id: number): Promise<Post | undefined>;
@@ -192,11 +194,31 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(challenges.isActive, 1)));
   }
 
+  async getChallengesByWeek(week: number): Promise<Challenge[]> {
+    return await db
+      .select()
+      .from(challenges)
+      .where(eq(challenges.week, week));
+  }
+
   async createChallenge(insertChallenge: InsertChallenge): Promise<Challenge> {
     const [challenge] = await db
       .insert(challenges)
       .values(insertChallenge as any)
       .returning();
+    return challenge;
+  }
+
+  async updateChallenge(id: number, updates: Partial<Challenge>): Promise<Challenge> {
+    const [challenge] = await db
+      .update(challenges)
+      .set(updates)
+      .where(eq(challenges.id, id))
+      .returning();
+    
+    if (!challenge) {
+      throw new Error(`Challenge with id ${id} not found`);
+    }
     return challenge;
   }
 

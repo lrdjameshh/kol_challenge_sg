@@ -140,6 +140,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/challenges/week/:week", async (req, res) => {
+    try {
+      const week = parseInt(req.params.week);
+      const challenges = await storage.getChallengesByWeek(week);
+      res.json(challenges);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch challenges for week" });
+    }
+  });
+
   app.get("/api/challenges/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);

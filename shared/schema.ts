@@ -31,9 +31,16 @@ export const challenges = pgTable("challenges", {
   name: text("name").notNull(),
   description: text("description").notNull(),
   type: text("type").notNull(), // 'preset' or 'custom'
+  challengeType: text("challenge_type").notNull(), // 'primary' or 'bonus'
+  week: integer("week").notNull(), // 1-7
+  platform: text("platform").notNull(), // 'tiktok', 'instagram', or 'both'
+  hashtags: json("hashtags").$type<string[]>().notNull(),
   requirements: json("requirements").$type<string[]>().notNull(),
+  tips: json("tips").$type<string[]>().notNull(),
+  judgingCriteria: json("judging_criteria").$type<string[]>().notNull(),
   rewards: json("rewards").$type<Record<string, string | number>>().notNull(),
   isActive: integer("is_active").notNull().default(1),
+  startDate: timestamp("start_date").notNull(),
   endDate: timestamp("end_date").notNull(),
 });
 
