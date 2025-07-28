@@ -91,6 +91,26 @@ export default function AdminDatabase() {
     },
   });
 
+  const calculatePointsMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/calculate-points", {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error("Failed to calculate points");
+      return response.json();
+    },
+    onSuccess: (data) => {
+      alert(`Points calculation completed! Processed ${data.processedPosts} posts.`);
+      // Refresh data after points calculation
+      queryClient.invalidateQueries({ queryKey: ["/api/leaderboard/team"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/users"] });
+    },
+    onError: (error) => {
+      alert(`Points calculation failed: ${error.message}`);
+    },
+  });
+
   const createForm = useForm<PrizeFormData>({
     resolver: zodResolver(prizeFormSchema),
     defaultValues: {
@@ -159,9 +179,19 @@ export default function AdminDatabase() {
           <Database className="inline h-10 w-10 mr-3" />
           Database Management
         </h1>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-4">
           Manage prizes, distributions, and campaign data directly from the database.
         </p>
+        <div className="flex justify-center gap-4">
+          <Button 
+            onClick={() => calculatePointsMutation.mutate()}
+            disabled={calculatePointsMutation.isPending}
+            className="bg-blue-600 hover:bg-blue-700"
+          >
+            <Database className="h-4 w-4 mr-2" />
+            {calculatePointsMutation.isPending ? "Calculating..." : "Calculate Points Manually"}
+          </Button>
+        </div>
       </div>
 
       <Tabs defaultValue="prizes" className="space-y-6">

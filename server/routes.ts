@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
-import { eq, count, sum, desc } from "drizzle-orm";
+import { eq, count, sum, desc, sql } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -347,7 +347,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(eq(posts.challengeId, challengeId))
+        .where(sql`${posts.challengeId} = ${challengeId} AND ${users.department} IS NOT NULL`)
         .groupBy(users.department)
         .orderBy(desc(sum(posts.points)));
 
@@ -381,10 +381,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           totalPosts: count(posts.id),
           totalPoints: sum(posts.points),
           totalViews: sum(posts.views),
-          memberCount: count("DISTINCT", users.id)
+          memberCount: sql<number>`count(distinct ${users.id})`
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
+        .where(sql`${users.department} IS NOT NULL`)
         .groupBy(users.department)
         .orderBy(desc(sum(posts.points)));
 
