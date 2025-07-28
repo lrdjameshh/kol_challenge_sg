@@ -55,6 +55,7 @@ export const posts = pgTable("posts", {
   postUrl: text("post_url").notNull(),
   status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
   views: integer("views").notNull().default(0),
+  engagements: integer("engagements").notNull().default(0),
   earnings: integer("earnings").notNull().default(0),
   points: integer("points").notNull().default(0),
   rewards: text("rewards").default(""),

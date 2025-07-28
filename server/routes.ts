@@ -230,6 +230,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch("/api/posts/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
+      const { views, engagements } = req.body;
+      
+      if (views !== undefined || engagements !== undefined) {
+        const updateData: any = {};
+        if (views !== undefined) updateData.views = views;
+        if (engagements !== undefined) updateData.engagements = engagements;
+        
+        const [updatedPost] = await db
+          .update(posts)
+          .set(updateData)
+          .where(eq(posts.id, id))
+          .returning();
+        
+        if (!updatedPost) {
+          res.status(404).json({ message: "Post not found" });
+          return;
+        }
+        
+        res.json(updatedPost);
+      } else {
+        res.status(400).json({ message: "No valid fields to update" });
+      }
+    } catch (error) {
+      console.error("Error updating post:", error);
+      res.status(500).json({ message: "Failed to update post" });
+    }
+  });
+
+  app.patch("/api/posts/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
       const updates = req.body;
       const post = await storage.updatePost(id, updates);
       res.json(post);

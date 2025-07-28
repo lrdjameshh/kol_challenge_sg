@@ -107,9 +107,13 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
 }
 
 function calculateEngagements(post: any): number {
-  // In a real implementation, this would fetch engagement data from social media APIs
-  // For now, we'll use a simple estimation based on views
-  // Typical engagement rates: 3-6% for TikTok, 1-3% for Instagram
+  // Use the actual engagements from the database if available
+  // Otherwise fallback to estimated calculation based on platform
+  if (post.engagements && post.engagements > 0) {
+    return post.engagements;
+  }
+  
+  // Fallback estimation for posts without engagement data
   const baseEngagementRate = post.platform === 'tiktok' ? 0.04 : 0.02;
   return Math.floor(post.views * baseEngagementRate);
 }

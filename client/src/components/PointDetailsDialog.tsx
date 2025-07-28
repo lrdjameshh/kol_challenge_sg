@@ -7,6 +7,7 @@ interface Post {
   id: number;
   contentType: string;
   views: number;
+  engagements?: number;
   points: number;
   socialAccountId?: number;
 }
@@ -56,13 +57,10 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   // Calculate points based on the actual system
   const basePoints = pointConfig.basePoints;
   const viewPoints = Math.floor(post.views * pointConfig.viewMultiplier);
+  const engagements = post.engagements || 0;
+  const engagementPoints = Math.floor(engagements * pointConfig.engagementMultiplier);
   const hasNewAccountBonus = post.socialAccountId !== null && post.socialAccountId !== undefined;
   const newAccountMultiplier = hasNewAccountBonus ? pointConfig.newAccountMultiplier / 100 : 1;
-  
-  // Calculate engagement bonus as remaining points
-  const baseAndViewPoints = basePoints + viewPoints;
-  const pointsBeforeMultiplier = post.points / newAccountMultiplier;
-  const engagementBonus = Math.max(0, pointsBeforeMultiplier - baseAndViewPoints);
   
   return (
     <Dialog>
@@ -93,8 +91,8 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
               <span className="font-medium">{viewPoints} points</span>
             </div>
             <div className="flex justify-between">
-              <span>Engagement Bonus (× {pointConfig.engagementMultiplier}):</span>
-              <span className="font-medium">{Math.floor(engagementBonus)} points</span>
+              <span>Engagements ({engagements.toLocaleString()}) × {pointConfig.engagementMultiplier}:</span>
+              <span className="font-medium">{engagementPoints} points</span>
             </div>
             
             {hasNewAccountBonus && (
@@ -103,7 +101,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
                 <div className="flex justify-between text-green-600">
                   <span>Campaign Account Bonus (×{pointConfig.newAccountMultiplier/100}):</span>
                   <span className="font-medium">
-                    {post.points - Math.floor(pointsBeforeMultiplier)} points
+                    {post.points - Math.floor(basePoints + viewPoints + engagementPoints)} points
                   </span>
                 </div>
               </>
@@ -117,7 +115,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
           </div>
           
           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
-            <strong>Calculation:</strong> (Base + Views × {pointConfig.viewMultiplier} + Engagement × {pointConfig.engagementMultiplier}){hasNewAccountBonus ? ` × ${pointConfig.newAccountMultiplier/100}` : ''}
+            <strong>Calculation:</strong> (Base {basePoints} + Views {post.views} × {pointConfig.viewMultiplier} + Engagements {engagements} × {pointConfig.engagementMultiplier}){hasNewAccountBonus ? ` × ${pointConfig.newAccountMultiplier/100}` : ''}
           </div>
           
           {pointConfig.bonusCondition && (
