@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { posts, pointsSystem, users } from "@shared/schema";
+import { posts, pointsSystem, users, socialAccounts } from "@shared/schema";
 import { eq, sum, count } from "drizzle-orm";
 
 export interface PostCalculationResult {
@@ -66,7 +66,7 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
       
       // Apply new account multiplier (stored as percentage, e.g., 150 = 1.5x)
       const newAccountMultiplier = config.newAccountMultiplier / 100;
-      if (isNewAccount(post.userId)) {
+      if (await isNewAccount(post.socialAccountId)) {
         totalPoints = Math.floor(totalPoints * newAccountMultiplier);
       }
       
@@ -132,10 +132,20 @@ function shouldApplyBonus(post: any, bonusCondition: string | null): boolean {
   return false;
 }
 
-function isNewAccount(userId: number): boolean {
-  // This would check if the user created their social media accounts for the campaign
-  // For now, we'll mark 30% of users as having new accounts
-  return userId % 3 === 0;
+async function isNewAccount(socialAccountId: number | null): Promise<boolean> {
+  if (!socialAccountId) return false;
+  
+  try {
+    const [account] = await db
+      .select()
+      .from(socialAccounts)
+      .where(eq(socialAccounts.id, socialAccountId));
+    
+    return account?.createdForCampaign || false;
+  } catch (error) {
+    console.error("Error checking social account:", error);
+    return false;
+  }
 }
 
 async function updateUserTotals(): Promise<void> {

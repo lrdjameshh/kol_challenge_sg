@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,16 +12,22 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
-import { Challenge, Post } from "@shared/schema";
+import { Challenge, Post, SocialAccount } from "@shared/schema";
+import { useAuth } from "@/contexts/AuthContext";
+import { Plus } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
   department: z.string().min(1, "Department is required"),
   contentType: z.enum(["video", "photo", "blog", "post"], {
     required_error: "Please select a content type",
+  }),
+  socialAccountId: z.number({
+    required_error: "Please select a social media account",
   }),
   postUrl: z.string().url("Please enter a valid URL"),
   challengeType: z.enum(["preset", "custom"]),
@@ -30,9 +36,21 @@ const formSchema = z.object({
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
 });
 
+const socialAccountSchema = z.object({
+  platform: z.enum(["tiktok", "instagram", "linkedin", "facebook", "x"]),
+  username: z.string().min(1, "Username is required"),
+  displayName: z.string().min(1, "Display name is required"),
+  profileUrl: z.string().url("Please enter a valid profile URL"),
+  teamId: z.number(),
+  teamName: z.string(),
+  createdForCampaign: z.boolean(),
+});
+
 export default function SubmitPost() {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
+  const [showAddAccount, setShowAddAccount] = useState(false);
 
   const { data: challenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
@@ -42,12 +60,18 @@ export default function SubmitPost() {
     queryKey: ["/api/posts"],
   });
 
+  const { data: socialAccounts, isLoading: accountsLoading } = useQuery<SocialAccount[]>({
+    queryKey: ["/api/social-accounts/team", user?.department],
+    enabled: !!user?.department,
+  });
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: "",
-      department: "",
+      name: user?.fullName || "",
+      department: user?.department || "",
       contentType: undefined,
+      socialAccountId: undefined,
       postUrl: "",
       challengeType: "preset",
       challengeId: undefined,
@@ -56,18 +80,62 @@ export default function SubmitPost() {
     },
   });
 
+  const addAccountForm = useForm<z.infer<typeof socialAccountSchema>>({
+    resolver: zodResolver(socialAccountSchema),
+    defaultValues: {
+      platform: undefined,
+      username: "",
+      displayName: "",
+      profileUrl: "",
+      teamId: 1, // Default team ID, will be updated
+      teamName: user?.department || "",
+      createdForCampaign: false,
+    },
+  });
+
+  const addAccountMutation = useMutation({
+    mutationFn: async (data: z.infer<typeof socialAccountSchema>) => {
+      const response = await fetch("/api/social-accounts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Failed to add account");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/social-accounts/team", user?.department] });
+      setShowAddAccount(false);
+      addAccountForm.reset();
+      toast({
+        title: "Success!",
+        description: "Social media account added successfully",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to add social media account",
+        variant: "destructive",
+      });
+    },
+  });
+
   const submitPostMutation = useMutation({
     mutationFn: async (data: z.infer<typeof formSchema>) => {
-      const platform = data.postUrl.includes("tiktok") ? "tiktok" : "instagram";
+      const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
       const challengeName = data.challengeType === "preset" 
         ? challenges?.find(c => c.id === data.challengeId)?.name || "Unknown"
         : "Custom Challenge";
 
       const postData = {
-        userId: 1, // TODO: Replace with actual authenticated user ID
+        userId: user?.id || 1,
         challengeId: data.challengeId || null,
         challengeName,
-        platform,
+        platform: selectedAccount?.platform || "instagram",
+        socialAccountId: data.socialAccountId,
         postUrl: data.postUrl,
         contentType: data.contentType,
         customDescription: data.customDescription || null,
@@ -197,6 +265,159 @@ export default function SubmitPost() {
                   )}
                 />
               </div>
+
+              <FormField
+                control={form.control}
+                name="socialAccountId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>📱 Social Media Account</FormLabel>
+                    <div className="flex gap-2">
+                      <FormControl className="flex-1">
+                        <Select onValueChange={(value) => field.onChange(parseInt(value))} disabled={accountsLoading}>
+                          <SelectTrigger>
+                            <SelectValue placeholder={accountsLoading ? "Loading accounts..." : "Select an account"} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {socialAccounts?.map((account) => (
+                              <SelectItem key={account.id} value={account.id.toString()}>
+                                <div className="flex items-center gap-2">
+                                  <span className="capitalize">{account.platform}</span>
+                                  <span>@{account.username}</span>
+                                  {account.createdForCampaign && (
+                                    <span className="text-xs bg-hungryhub-red text-white px-1 rounded">1.5x</span>
+                                  )}
+                                </div>
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </FormControl>
+                      <Dialog open={showAddAccount} onOpenChange={setShowAddAccount}>
+                        <DialogTrigger asChild>
+                          <Button type="button" variant="outline" size="icon">
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="sm:max-w-[500px]">
+                          <DialogHeader>
+                            <DialogTitle>Add Social Media Account</DialogTitle>
+                          </DialogHeader>
+                          <Form {...addAccountForm}>
+                            <form onSubmit={addAccountForm.handleSubmit((data) => addAccountMutation.mutate(data))} className="space-y-4">
+                              <FormField
+                                control={addAccountForm.control}
+                                name="platform"
+                                render={({ field }) => (
+                                  <FormItem>
+                                    <FormLabel>Platform</FormLabel>
+                                    <FormControl>
+                                      <Select onValueChange={field.onChange}>
+                                        <SelectTrigger>
+                                          <SelectValue placeholder="Select platform" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                          <SelectItem value="tiktok">TikTok</SelectItem>
+                                          <SelectItem value="instagram">Instagram</SelectItem>
+                                          <SelectItem value="linkedin">LinkedIn</SelectItem>
+                                          <SelectItem value="facebook">Facebook</SelectItem>
+                                          <SelectItem value="x">X (Twitter)</SelectItem>
+                                        </SelectContent>
+                                      </Select>
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
+                              />
+                              
+                              <div className="grid grid-cols-2 gap-4">
+                                <FormField
+                                  control={addAccountForm.control}
+                                  name="username"
+                                  render={({ field }) => (
+                                    <FormItem>
+                                      <FormLabel>Username</FormLabel>
+                                      <FormControl>
+                                        <Input placeholder="@username" {...field} />
+                                      </FormControl>
+                                      <FormMessage />
+                                    </FormItem>
+                                  )}
+                                />
+                                
+                                <FormField
+                                  control={addAccountForm.control}
+                                  name="displayName"
+                                  render={({ field }) => (
+                                    <FormItem>
+                                      <FormLabel>Display Name</FormLabel>
+                                      <FormControl>
+                                        <Input placeholder="Your Name" {...field} />
+                                      </FormControl>
+                                      <FormMessage />
+                                    </FormItem>
+                                  )}
+                                />
+                              </div>
+                              
+                              <FormField
+                                control={addAccountForm.control}
+                                name="profileUrl"
+                                render={({ field }) => (
+                                  <FormItem>
+                                    <FormLabel>Profile URL</FormLabel>
+                                    <FormControl>
+                                      <Input placeholder="https://..." {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
+                              />
+                              
+                              <FormField
+                                control={addAccountForm.control}
+                                name="createdForCampaign"
+                                render={({ field }) => (
+                                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                                    <FormControl>
+                                      <Checkbox
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                      />
+                                    </FormControl>
+                                    <div className="space-y-1 leading-none">
+                                      <FormLabel>
+                                        Account created for this campaign
+                                      </FormLabel>
+                                      <p className="text-sm text-muted-foreground">
+                                        Check this if you created this social media account specifically for HungryHub campaign. 
+                                        <strong className="text-hungryhub-red"> This gives you 1.5x bonus points!</strong>
+                                      </p>
+                                    </div>
+                                  </FormItem>
+                                )}
+                              />
+                              
+                              <div className="flex justify-end gap-2">
+                                <Button type="button" variant="outline" onClick={() => setShowAddAccount(false)}>
+                                  Cancel
+                                </Button>
+                                <Button type="submit" disabled={addAccountMutation.isPending}>
+                                  {addAccountMutation.isPending ? "Adding..." : "Add Account"}
+                                </Button>
+                              </div>
+                            </form>
+                          </Form>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                    <p className="text-sm text-gray-500">
+                      Select the social media account you'll use for this post. Campaign accounts get 1.5x bonus points!
+                    </p>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}

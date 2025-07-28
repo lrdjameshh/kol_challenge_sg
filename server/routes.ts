@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, prizes } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
@@ -502,6 +502,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error during manual points calculation:", error);
       res.status(500).json({ message: "Points calculation failed" });
+    }
+  });
+
+  // Social accounts endpoints
+  app.get("/api/social-accounts", async (req, res) => {
+    try {
+      const accounts = await db.select().from(socialAccounts).where(eq(socialAccounts.isActive, true));
+      res.json(accounts);
+    } catch (error) {
+      console.error("Error fetching social accounts:", error);
+      res.status(500).json({ message: "Failed to fetch social accounts" });
+    }
+  });
+
+  app.get("/api/social-accounts/team/:teamName", async (req, res) => {
+    try {
+      const { and } = await import("drizzle-orm");
+      const teamName = req.params.teamName;
+      const accounts = await db
+        .select()
+        .from(socialAccounts)
+        .where(and(
+          eq(socialAccounts.teamName, teamName),
+          eq(socialAccounts.isActive, true)
+        ));
+      res.json(accounts);
+    } catch (error) {
+      console.error("Error fetching team social accounts:", error);
+      res.status(500).json({ message: "Failed to fetch team social accounts" });
+    }
+  });
+
+  app.post("/api/social-accounts", async (req, res) => {
+    try {
+      const accountData = insertSocialAccountSchema.parse(req.body);
+      const [newAccount] = await db
+        .insert(socialAccounts)
+        .values(accountData)
+        .returning();
+      res.status(201).json(newAccount);
+    } catch (error) {
+      console.error("Error creating social account:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid social account data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create social account" });
+      }
     }
   });
 

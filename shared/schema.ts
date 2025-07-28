@@ -51,6 +51,7 @@ export const posts = pgTable("posts", {
   challengeName: text("challenge_name").notNull(),
   platform: text("platform").notNull(), // 'tiktok' or 'instagram'
   contentType: text("content_type").notNull().default("video"), // 'video', 'photo', 'blog', 'post'
+  socialAccountId: integer("social_account_id").references(() => socialAccounts.id),
   postUrl: text("post_url").notNull(),
   status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
   views: integer("views").notNull().default(0),
@@ -137,11 +138,33 @@ export const insertDepartmentSchema = createInsertSchema(departments).omit({
   memberCount: true,
 });
 
+export const socialAccounts = pgTable("social_accounts", {
+  id: serial("id").primaryKey(),
+  platform: text("platform").notNull(), // 'tiktok', 'instagram', 'linkedin', 'facebook', 'x'
+  username: text("username").notNull(),
+  displayName: text("display_name").notNull(),
+  profileUrl: text("profile_url").notNull(),
+  teamId: integer("team_id").notNull(),
+  teamName: text("team_name").notNull(),
+  createdForCampaign: boolean("created_for_campaign").notNull().default(false),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertSocialAccountSchema = createInsertSchema(socialAccounts).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type User = typeof users.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
 export type Challenge = typeof challenges.$inferSelect;
 export type Post = typeof posts.$inferSelect;
 export type Department = typeof departments.$inferSelect;
+export type SocialAccount = typeof socialAccounts.$inferSelect;
+export type InsertSocialAccount = z.infer<typeof insertSocialAccountSchema>;
 
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
