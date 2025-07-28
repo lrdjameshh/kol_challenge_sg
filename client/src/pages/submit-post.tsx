@@ -20,6 +20,9 @@ import { Challenge, Post } from "@shared/schema";
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
   department: z.string().min(1, "Department is required"),
+  contentType: z.enum(["video", "photo", "blog", "post"], {
+    required_error: "Please select a content type",
+  }),
   postUrl: z.string().url("Please enter a valid URL"),
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
@@ -44,6 +47,7 @@ export default function SubmitPost() {
     defaultValues: {
       name: "",
       department: "",
+      contentType: undefined,
       postUrl: "",
       challengeType: "preset",
       challengeId: undefined,
@@ -65,6 +69,7 @@ export default function SubmitPost() {
         challengeName,
         platform,
         postUrl: data.postUrl,
+        contentType: data.contentType,
         customDescription: data.customDescription || null,
       };
 
@@ -138,6 +143,30 @@ export default function SubmitPost() {
                       <FormControl>
                         <Input placeholder="Enter your full name" {...field} />
                       </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="contentType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>📝 Type of Content</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select content type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="video">🎥 Video</SelectItem>
+                          <SelectItem value="photo">📸 Photo</SelectItem>
+                          <SelectItem value="blog">✍️ Blog</SelectItem>
+                          <SelectItem value="post">📱 Post (X, LinkedIn, Facebook...)</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
