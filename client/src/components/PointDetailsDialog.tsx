@@ -62,6 +62,10 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   const hasNewAccountBonus = post.socialAccountId !== null && post.socialAccountId !== undefined;
   const newAccountMultiplier = hasNewAccountBonus ? pointConfig.newAccountMultiplier / 100 : 1;
   
+  // Calculate what the subtotal would be before campaign bonus
+  const subtotalBeforeBonus = basePoints + viewPoints + engagementPoints;
+  const campaignBonusPoints = hasNewAccountBonus ? Math.floor(subtotalBeforeBonus * newAccountMultiplier) - subtotalBeforeBonus : 0;
+  
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -95,16 +99,17 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
               <span className="font-medium">{engagementPoints} points</span>
             </div>
             
+            <hr className="my-2" />
+            <div className="flex justify-between">
+              <span>Subtotal:</span>
+              <span className="font-medium">{subtotalBeforeBonus} points</span>
+            </div>
+            
             {hasNewAccountBonus && (
-              <>
-                <hr className="my-2" />
-                <div className="flex justify-between text-green-600">
-                  <span>Campaign Account Bonus (×{pointConfig.newAccountMultiplier/100}):</span>
-                  <span className="font-medium">
-                    {post.points - Math.floor(basePoints + viewPoints + engagementPoints)} points
-                  </span>
-                </div>
-              </>
+              <div className="flex justify-between text-green-600">
+                <span>Campaign Account Bonus (×{pointConfig.newAccountMultiplier/100}):</span>
+                <span className="font-medium">+{campaignBonusPoints} points</span>
+              </div>
             )}
             
             <hr className="my-2" />
