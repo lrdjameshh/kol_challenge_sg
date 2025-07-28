@@ -207,15 +207,61 @@ export default function Leaderboard() {
                                         <div className="text-sm text-gray-600">
                                           {post.views} views
                                         </div>
-                                        <a 
-                                          href={post.postUrl} 
-                                          target="_blank" 
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm mt-1"
-                                        >
-                                          <ExternalLink className="h-3 w-3" />
-                                          View Post
-                                        </a>
+                                        <div className="flex flex-col gap-1">
+                                          <a 
+                                            href={post.postUrl} 
+                                            target="_blank" 
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                                          >
+                                            <ExternalLink className="h-3 w-3" />
+                                            View Post
+                                          </a>
+                                          <Dialog>
+                                            <DialogTrigger asChild>
+                                              <Button variant="ghost" size="sm" className="text-xs h-6 px-2">
+                                                📊 See Point Details
+                                              </Button>
+                                            </DialogTrigger>
+                                            <DialogContent className="max-w-md">
+                                              <DialogHeader>
+                                                <DialogTitle>Point Breakdown</DialogTitle>
+                                              </DialogHeader>
+                                              <div className="space-y-3">
+                                                <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                                                  <span className="font-semibold text-blue-800">Content Type:</span>
+                                                  <span className="capitalize bg-blue-100 px-2 py-1 rounded text-blue-800">
+                                                    {post.contentType} Post
+                                                  </span>
+                                                </div>
+                                                
+                                                <div className="space-y-2">
+                                                  <div className="flex justify-between">
+                                                    <span>Base Points:</span>
+                                                    <span className="font-medium">50 points</span>
+                                                  </div>
+                                                  <div className="flex justify-between">
+                                                    <span>Views ({post.views.toLocaleString()}):</span>
+                                                    <span className="font-medium">{Math.floor(post.views * 0.1)} points</span>
+                                                  </div>
+                                                  <div className="flex justify-between">
+                                                    <span>Engagement Bonus:</span>
+                                                    <span className="font-medium">{Math.max(0, post.points - 50 - Math.floor(post.views * 0.1))} points</span>
+                                                  </div>
+                                                  <hr className="my-2" />
+                                                  <div className="flex justify-between text-lg font-bold text-hungryhub-red">
+                                                    <span>Total Points:</span>
+                                                    <span>{post.points} points</span>
+                                                  </div>
+                                                </div>
+                                                
+                                                <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
+                                                  <strong>Calculation:</strong> Base Points + (Views × 0.1) + Engagement Bonus
+                                                </div>
+                                              </div>
+                                            </DialogContent>
+                                          </Dialog>
+                                        </div>
                                       </div>
                                     </div>
                                   </div>
