@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle } from "lucide-react";
 import { Prize, User, Department } from "@shared/schema";
+import { useAuth } from "@/contexts/AuthContext";
 
 const VALUE_COLORS = {
   "Very High": "bg-purple-100 text-purple-800 border-purple-300",
@@ -33,6 +34,10 @@ export default function ChallengesPrizes() {
   const [distributionNotes, setDistributionNotes] = useState("");
 
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+
+  // Check if user is admin
+  const isAdmin = user?.email === "guillaume@hungryhub.com";
 
   const { data: allPrizes, isLoading: prizesLoading } = useQuery<Prize[]>({
     queryKey: ["/api/prizes"],
@@ -203,10 +208,10 @@ export default function ChallengesPrizes() {
       </div>
 
       <Tabs defaultValue="challenges" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-3' : 'grid-cols-2'}`}>
           <TabsTrigger value="challenges">Weekly Challenges</TabsTrigger>
           <TabsTrigger value="calendar">Prize Calendar</TabsTrigger>
-          <TabsTrigger value="admin">Admin Manager</TabsTrigger>
+          {isAdmin && <TabsTrigger value="admin">Admin Manager</TabsTrigger>}
         </TabsList>
 
         {/* Weekly Challenges Tab */}
@@ -396,8 +401,8 @@ export default function ChallengesPrizes() {
           )}
         </TabsContent>
 
-        {/* Admin Manager Tab */}
-        <TabsContent value="admin" className="space-y-6">
+        {/* Admin Manager Tab - Only for Admin */}
+        {isAdmin && <TabsContent value="admin" className="space-y-6">
           <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
             <h3 className="font-semibold text-orange-800 mb-2">Admin Prize Distribution</h3>
             <p className="text-sm text-orange-700">
@@ -565,7 +570,7 @@ export default function ChallengesPrizes() {
               ))}
             </div>
           </div>
-        </TabsContent>
+        </TabsContent>}
       </Tabs>
     </div>
   );

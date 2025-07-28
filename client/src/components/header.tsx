@@ -4,19 +4,28 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProfilePopup from "@/components/profile-popup";
+import { useAuth } from "@/contexts/AuthContext";
 
-const navigation = [
+const baseNavigation = [
   { name: "🏠 Home", href: "/" },
   { name: "🏆 Leaderboard", href: "/leaderboard" },
   { name: "📝 Submit Post", href: "/submit" },
   { name: "📚 Resources", href: "/resources" },
   { name: "🎯 Challenges & Prizes", href: "/challenges" },
+];
+
+const adminNavigation = [
   { name: "⚙️ Admin", href: "/admin" },
 ];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
+  const { user } = useAuth();
+
+  // Check if user is admin
+  const isAdmin = user?.email === "guillaume@hungryhub.com";
+  const navigation = isAdmin ? [...baseNavigation, ...adminNavigation] : baseNavigation;
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">

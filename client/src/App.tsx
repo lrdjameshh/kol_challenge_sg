@@ -14,6 +14,7 @@ import Rewards from "@/pages/rewards";
 import Prizes from "@/pages/prizes";
 import ChallengesPrizes from "@/pages/challenges-prizes";
 import AdminDatabase from "@/pages/admin-database";
+import AdminGuard from "@/components/admin-guard";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Header from "@/components/header";
@@ -122,7 +123,9 @@ function Router() {
             <div className="min-h-screen bg-hungryhub-beige">
               <Header />
               <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <AdminDatabase />
+                <AdminGuard>
+                  <AdminDatabase />
+                </AdminGuard>
               </main>
             </div>
           </ProtectedRoute>
