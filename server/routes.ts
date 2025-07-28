@@ -312,6 +312,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           contentType: posts.contentType,
           points: posts.points,
           views: posts.views,
+          engagements: posts.engagements,
+          socialAccountId: posts.socialAccountId,
           status: posts.status,
           createdAt: posts.createdAt,
           userName: users.fullName,
@@ -360,6 +362,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           contentType: posts.contentType,
           points: posts.points,
           views: posts.views,
+          engagements: posts.engagements,
+          socialAccountId: posts.socialAccountId,
           status: posts.status,
           createdAt: posts.createdAt
         })

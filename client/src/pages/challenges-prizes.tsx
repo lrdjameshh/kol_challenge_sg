@@ -23,6 +23,8 @@ interface ChallengeLeaderboard {
     contentType: string;
     points: number;
     views: number;
+    engagements: number;
+    socialAccountId?: number;
     status: string;
     createdAt: string;
   }>;
