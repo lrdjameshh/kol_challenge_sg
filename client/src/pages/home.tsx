@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Trophy, Target, Users, TrendingUp } from "lucide-react";
-import heroImage from "@/assets/hero-food-spread.svg";
+import heroImage from "@assets/HungryHub image Hero_1753672549976.jpg";
 
 export default function Home() {
   return (
