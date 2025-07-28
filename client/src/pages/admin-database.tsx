@@ -1,0 +1,571 @@
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Trash2, Edit, Plus, Database, Gift, Users, Trophy } from "lucide-react";
+import { Prize, User, Department } from "@shared/schema";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+const prizeFormSchema = z.object({
+  name: z.string().min(1, "Prize name is required"),
+  value: z.enum(["Very High", "High", "Medium", "Low", "Very Low"]),
+  distributionWeek: z.number().min(1).max(7).nullable(),
+  howToWin: z.string().min(1, "How to win description is required"),
+});
+
+type PrizeFormData = z.infer<typeof prizeFormSchema>;
+
+export default function AdminDatabase() {
+  const [createPrizeDialog, setCreatePrizeDialog] = useState(false);
+  const [editPrizeDialog, setEditPrizeDialog] = useState<Prize | null>(null);
+  const [deletePrizeDialog, setDeletePrizeDialog] = useState<Prize | null>(null);
+
+  const queryClient = useQueryClient();
+
+  const { data: allPrizes, isLoading: prizesLoading } = useQuery<Prize[]>({
+    queryKey: ["/api/prizes"],
+  });
+
+  const { data: users } = useQuery<User[]>({
+    queryKey: ["/api/users"],
+  });
+
+  const { data: teams } = useQuery<Department[]>({
+    queryKey: ["/api/leaderboard/team"],
+  });
+
+  const createPrizeMutation = useMutation({
+    mutationFn: async (prizeData: PrizeFormData) => {
+      const response = await fetch("/api/prizes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(prizeData),
+      });
+      if (!response.ok) throw new Error("Failed to create prize");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/prizes"] });
+      setCreatePrizeDialog(false);
+      createForm.reset();
+    },
+  });
+
+  const updatePrizeMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Partial<PrizeFormData> }) => {
+      const response = await fetch(`/api/prizes/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Failed to update prize");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/prizes"] });
+      setEditPrizeDialog(null);
+      editForm.reset();
+    },
+  });
+
+  const deletePrizeMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await fetch(`/api/prizes/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Failed to delete prize");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/prizes"] });
+      setDeletePrizeDialog(null);
+    },
+  });
+
+  const createForm = useForm<PrizeFormData>({
+    resolver: zodResolver(prizeFormSchema),
+    defaultValues: {
+      name: "",
+      value: "Medium",
+      distributionWeek: null,
+      howToWin: "",
+    },
+  });
+
+  const editForm = useForm<PrizeFormData>({
+    resolver: zodResolver(prizeFormSchema),
+  });
+
+  const handleCreatePrize = (data: PrizeFormData) => {
+    createPrizeMutation.mutate(data);
+  };
+
+  const handleEditPrize = (data: PrizeFormData) => {
+    if (!editPrizeDialog) return;
+    updatePrizeMutation.mutate({
+      id: editPrizeDialog.id,
+      data,
+    });
+  };
+
+  const handleDeletePrize = () => {
+    if (!deletePrizeDialog) return;
+    deletePrizeMutation.mutate(deletePrizeDialog.id);
+  };
+
+  const handleEditClick = (prize: Prize) => {
+    setEditPrizeDialog(prize);
+    editForm.reset({
+      name: prize.name,
+      value: prize.value as any,
+      distributionWeek: prize.distributionWeek,
+      howToWin: prize.howToWin,
+    });
+  };
+
+  const VALUE_COLORS = {
+    "Very High": "bg-purple-100 text-purple-800 border-purple-300",
+    "High": "bg-red-100 text-red-800 border-red-300",
+    "Medium": "bg-orange-100 text-orange-800 border-orange-300",
+    "Low": "bg-green-100 text-green-800 border-green-300",
+    "Very Low": "bg-gray-100 text-gray-800 border-gray-300"
+  };
+
+  if (prizesLoading) {
+    return (
+      <div className="animate-fade-in">
+        <div className="animate-pulse space-y-6">
+          <div className="bg-gray-300 rounded-lg h-12"></div>
+          <div className="bg-gray-300 rounded-xl h-96"></div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-8">
+      {/* Header */}
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
+          <Database className="inline h-10 w-10 mr-3" />
+          Database Management
+        </h1>
+        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          Manage prizes, distributions, and campaign data directly from the database.
+        </p>
+      </div>
+
+      <Tabs defaultValue="prizes" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="prizes">Prize Management</TabsTrigger>
+          <TabsTrigger value="stats">Database Stats</TabsTrigger>
+          <TabsTrigger value="import">Import/Export</TabsTrigger>
+        </TabsList>
+
+        {/* Prize Management Tab */}
+        <TabsContent value="prizes" className="space-y-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold text-hungryhub-dark">Prize Database</h2>
+            <Dialog open={createPrizeDialog} onOpenChange={setCreatePrizeDialog}>
+              <DialogTrigger asChild>
+                <Button className="bg-hungryhub-red hover:bg-red-700">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add New Prize
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Create New Prize</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={createForm.handleSubmit(handleCreatePrize)} className="space-y-4">
+                  <div>
+                    <Label htmlFor="name">Prize Name</Label>
+                    <Input
+                      id="name"
+                      {...createForm.register("name")}
+                      placeholder="e.g., Week of Sukhumvit coffee"
+                    />
+                    {createForm.formState.errors.name && (
+                      <p className="text-sm text-red-600">{createForm.formState.errors.name.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="value">Prize Value</Label>
+                    <Select 
+                      value={createForm.watch("value")} 
+                      onValueChange={(value) => createForm.setValue("value", value as any)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select value tier" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Very High">Very High</SelectItem>
+                        <SelectItem value="High">High</SelectItem>
+                        <SelectItem value="Medium">Medium</SelectItem>
+                        <SelectItem value="Low">Low</SelectItem>
+                        <SelectItem value="Very Low">Very Low</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="distributionWeek">Distribution Week (optional)</Label>
+                    <Select 
+                      value={createForm.watch("distributionWeek")?.toString() || "special"} 
+                      onValueChange={(value) => createForm.setValue("distributionWeek", value === "special" ? null : parseInt(value))}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select week or special" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="special">Special Achievement</SelectItem>
+                        <SelectItem value="1">Week 1</SelectItem>
+                        <SelectItem value="2">Week 2</SelectItem>
+                        <SelectItem value="3">Week 3</SelectItem>
+                        <SelectItem value="4">Week 4</SelectItem>
+                        <SelectItem value="5">Week 5</SelectItem>
+                        <SelectItem value="6">Week 6</SelectItem>
+                        <SelectItem value="7">Week 7</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="howToWin">How to Win</Label>
+                    <Textarea
+                      id="howToWin"
+                      {...createForm.register("howToWin")}
+                      placeholder="Describe how participants can win this prize..."
+                      rows={3}
+                    />
+                    {createForm.formState.errors.howToWin && (
+                      <p className="text-sm text-red-600">{createForm.formState.errors.howToWin.message}</p>
+                    )}
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button 
+                      type="submit" 
+                      disabled={createPrizeMutation.isPending}
+                      className="flex-1"
+                    >
+                      {createPrizeMutation.isPending ? "Creating..." : "Create Prize"}
+                    </Button>
+                    <Button type="button" variant="outline" onClick={() => setCreatePrizeDialog(false)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          {/* Prizes Table */}
+          <div className="grid gap-4">
+            {allPrizes?.map((prize) => (
+              <Card key={prize.id} className="hover:shadow-md transition-shadow">
+                <CardContent className="pt-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h4 className="font-semibold text-lg truncate">{prize.name}</h4>
+                        <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs flex-shrink-0`}>
+                          {prize.value}
+                        </Badge>
+                        {prize.distributionWeek ? (
+                          <Badge variant="outline" className="text-xs flex-shrink-0">
+                            Week {prize.distributionWeek}
+                          </Badge>
+                        ) : (
+                          <Badge className="bg-purple-100 text-purple-800 border-purple-300 text-xs flex-shrink-0">
+                            Special
+                          </Badge>
+                        )}
+                        {prize.isDistributed && (
+                          <Badge className="bg-green-100 text-green-800 border-green-300 text-xs flex-shrink-0">
+                            Distributed
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-600 mb-2">{prize.howToWin}</p>
+                      {prize.isDistributed && prize.distributedAt && (
+                        <p className="text-xs text-green-700">
+                          Distributed on {new Date(prize.distributedAt).toLocaleDateString()}
+                          {prize.notes && ` - ${prize.notes}`}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex gap-2 ml-4">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleEditClick(prize)}
+                        disabled={prize.isDistributed}
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setDeletePrizeDialog(prize)}
+                        disabled={prize.isDistributed}
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </TabsContent>
+
+        {/* Database Stats Tab */}
+        <TabsContent value="stats" className="space-y-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Total Prizes</CardTitle>
+                <Gift className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{allPrizes?.length || 0}</div>
+                <p className="text-xs text-muted-foreground">
+                  {allPrizes?.filter(p => p.isDistributed).length || 0} distributed
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Active Users</CardTitle>
+                <Users className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">{users?.length || 0}</div>
+                <p className="text-xs text-muted-foreground">
+                  {teams?.length || 0} teams
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">Pending Prizes</CardTitle>
+                <Trophy className="h-4 w-4 text-muted-foreground" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold">
+                  {allPrizes?.filter(p => !p.isDistributed).length || 0}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  awaiting distribution
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Prize Distribution by Week */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Prize Distribution by Week</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {[1, 2, 3, 4, 5, 6, 7].map((week) => {
+                  const weekPrizes = allPrizes?.filter(p => p.distributionWeek === week) || [];
+                  const distributedCount = weekPrizes.filter(p => p.isDistributed).length;
+                  return (
+                    <div key={week} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <span className="font-medium">Week {week}</span>
+                      <div className="flex items-center gap-4">
+                        <span className="text-sm text-gray-600">
+                          {weekPrizes.length} total prizes
+                        </span>
+                        <Badge variant={distributedCount === weekPrizes.length && weekPrizes.length > 0 ? "default" : "secondary"}>
+                          {distributedCount}/{weekPrizes.length} distributed
+                        </Badge>
+                      </div>
+                    </div>
+                  );
+                })}
+                {(() => {
+                  const specialPrizes = allPrizes?.filter(p => p.distributionWeek === null) || [];
+                  const distributedSpecial = specialPrizes.filter(p => p.isDistributed).length;
+                  return (
+                    <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                      <span className="font-medium">Special Achievements</span>
+                      <div className="flex items-center gap-4">
+                        <span className="text-sm text-gray-600">
+                          {specialPrizes.length} total prizes
+                        </span>
+                        <Badge variant={distributedSpecial === specialPrizes.length && specialPrizes.length > 0 ? "default" : "secondary"}>
+                          {distributedSpecial}/{specialPrizes.length} distributed
+                        </Badge>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* Import/Export Tab */}
+        <TabsContent value="import" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Database Tools</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-800 mb-2">Database Management</h4>
+                <p className="text-sm text-blue-700 mb-3">
+                  You can directly manage prizes in your PostgreSQL database using these table structures:
+                </p>
+                <div className="bg-white p-3 rounded border text-sm font-mono">
+                  <p><strong>Table:</strong> prizes</p>
+                  <p>Columns: id, name, value, distributionWeek, howToWin, isDistributed, distributedAt, winnerId, winnerTeamId, notes</p>
+                </div>
+              </div>
+              
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                <h4 className="font-semibold text-green-800 mb-2">Quick SQL Examples</h4>
+                <div className="space-y-2 text-sm">
+                  <div className="bg-white p-2 rounded border font-mono">
+                    INSERT INTO prizes (name, value, distributionWeek, howToWin) VALUES ('New Prize', 'Medium', 1, 'Complete challenge');
+                  </div>
+                  <div className="bg-white p-2 rounded border font-mono">
+                    UPDATE prizes SET isDistributed = true, distributedAt = NOW() WHERE id = 1;
+                  </div>
+                  <div className="bg-white p-2 rounded border font-mono">
+                    SELECT * FROM prizes WHERE distributionWeek = 1 AND isDistributed = false;
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+
+      {/* Edit Prize Dialog */}
+      <Dialog open={!!editPrizeDialog} onOpenChange={(open) => !open && setEditPrizeDialog(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Prize: {editPrizeDialog?.name}</DialogTitle>
+          </DialogHeader>
+          <form onSubmit={editForm.handleSubmit(handleEditPrize)} className="space-y-4">
+            <div>
+              <Label htmlFor="edit-name">Prize Name</Label>
+              <Input
+                id="edit-name"
+                {...editForm.register("name")}
+                placeholder="e.g., Week of Sukhumvit coffee"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="edit-value">Prize Value</Label>
+              <Select 
+                value={editForm.watch("value")} 
+                onValueChange={(value) => editForm.setValue("value", value as any)}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select value tier" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Very High">Very High</SelectItem>
+                  <SelectItem value="High">High</SelectItem>
+                  <SelectItem value="Medium">Medium</SelectItem>
+                  <SelectItem value="Low">Low</SelectItem>
+                  <SelectItem value="Very Low">Very Low</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="edit-distributionWeek">Distribution Week</Label>
+              <Select 
+                value={editForm.watch("distributionWeek")?.toString() || "special"} 
+                onValueChange={(value) => editForm.setValue("distributionWeek", value === "special" ? null : parseInt(value))}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select week or special" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="special">Special Achievement</SelectItem>
+                  <SelectItem value="1">Week 1</SelectItem>
+                  <SelectItem value="2">Week 2</SelectItem>
+                  <SelectItem value="3">Week 3</SelectItem>
+                  <SelectItem value="4">Week 4</SelectItem>
+                  <SelectItem value="5">Week 5</SelectItem>
+                  <SelectItem value="6">Week 6</SelectItem>
+                  <SelectItem value="7">Week 7</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="edit-howToWin">How to Win</Label>
+              <Textarea
+                id="edit-howToWin"
+                {...editForm.register("howToWin")}
+                placeholder="Describe how participants can win this prize..."
+                rows={3}
+              />
+            </div>
+
+            <div className="flex gap-2">
+              <Button 
+                type="submit" 
+                disabled={updatePrizeMutation.isPending}
+                className="flex-1"
+              >
+                {updatePrizeMutation.isPending ? "Updating..." : "Update Prize"}
+              </Button>
+              <Button type="button" variant="outline" onClick={() => setEditPrizeDialog(null)}>
+                Cancel
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Prize Dialog */}
+      <Dialog open={!!deletePrizeDialog} onOpenChange={(open) => !open && setDeletePrizeDialog(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete Prize</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p>Are you sure you want to delete "{deletePrizeDialog?.name}"? This action cannot be undone.</p>
+            <div className="flex gap-2">
+              <Button 
+                onClick={handleDeletePrize}
+                disabled={deletePrizeMutation.isPending}
+                variant="destructive"
+                className="flex-1"
+              >
+                {deletePrizeMutation.isPending ? "Deleting..." : "Delete Prize"}
+              </Button>
+              <Button variant="outline" onClick={() => setDeletePrizeDialog(null)}>
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

@@ -1,8 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, prizes } from "@shared/schema";
 import { z } from "zod";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -332,6 +334,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to update prize" });
       }
+    }
+  });
+
+  app.delete("/api/prizes/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const prize = await storage.getPrize(id);
+      if (!prize) {
+        res.status(404).json({ message: "Prize not found" });
+        return;
+      }
+      if (prize.isDistributed) {
+        res.status(400).json({ message: "Cannot delete distributed prize" });
+        return;
+      }
+      await db.delete(prizes).where(eq(prizes.id, id));
+      res.json({ message: "Prize deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete prize" });
     }
   });
 
