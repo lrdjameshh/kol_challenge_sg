@@ -11,6 +11,7 @@ import Leaderboard from "@/pages/leaderboard";
 import SubmitPost from "@/pages/submit-post";
 import Resources from "@/pages/resources";
 import Rewards from "@/pages/rewards";
+import Prizes from "@/pages/prizes";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import Header from "@/components/header";
@@ -113,6 +114,19 @@ function Router() {
         )}
       </Route>
       
+      <Route path="/prizes">
+        {() => (
+          <ProtectedRoute>
+            <div className="min-h-screen bg-hungryhub-beige">
+              <Header />
+              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <Prizes />
+              </main>
+            </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+
       <Route component={NotFound} />
     </Switch>
   );

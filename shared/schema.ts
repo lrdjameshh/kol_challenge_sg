@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp, json } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, json, boolean } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -154,3 +154,41 @@ export type LoginUser = z.infer<typeof loginUserSchema>;
 export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
 export type InsertPost = z.infer<typeof insertPostSchema>;
 export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
+
+// Prizes table
+export const prizes = pgTable("prizes", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  value: text("value").notNull(), // Low, Medium, High, Very Low, Very High
+  distributionWeek: integer("distribution_week"), // 1-7, null for N/A
+  howToWin: text("how_to_win").notNull(),
+  isDistributed: boolean("is_distributed").default(false).notNull(),
+  distributedAt: timestamp("distributed_at"),
+  winnerId: integer("winner_id").references(() => users.id),
+  winnerTeamId: integer("winner_team_id").references(() => departments.id),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull()
+});
+
+export const insertPrizeSchema = createInsertSchema(prizes);
+
+export type Prize = typeof prizes.$inferSelect;
+export type InsertPrize = z.infer<typeof insertPrizeSchema>;
+
+// Prize distributions tracking
+export const prizeDistributions = pgTable("prize_distributions", {
+  id: serial("id").primaryKey(),
+  prizeId: integer("prize_id").notNull().references(() => prizes.id),
+  week: integer("week").notNull(), // 1-7
+  isActive: boolean("is_active").default(true).notNull(),
+  scheduledDate: timestamp("scheduled_date"),
+  completedAt: timestamp("completed_at"),
+  adminUserId: integer("admin_user_id").references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow().notNull()
+});
+
+export const insertPrizeDistributionSchema = createInsertSchema(prizeDistributions);
+
+export type PrizeDistribution = typeof prizeDistributions.$inferSelect;
+export type InsertPrizeDistribution = z.infer<typeof insertPrizeDistributionSchema>;

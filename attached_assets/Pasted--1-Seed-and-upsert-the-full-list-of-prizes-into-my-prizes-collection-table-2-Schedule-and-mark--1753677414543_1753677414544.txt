@@ -1,0 +1,29 @@
+
+1. Seed and upsert the full list of prizes into my “prizes” collection/table.
+2. Schedule and mark weekly distributions.
+3. Expose endpoints to fetch by week and manually trigger distribution.
+4. Render a React “Prize Calendar” showing weeks 1–7 and an “Admin Prize Manager” to trigger distributions.
+
+Here is the complete prize list and rules:
+
+| Name                                 | Value     | Distribution Week | How to Win                                                  |
+|--------------------------------------|-----------|-------------------|-------------------------------------------------------------|
+| Week of Sukhumvit coffee             | Medium    | 1                 | Winner of Weekly Challenge                                  |
+| Grab Lunch on HH                     | Low       | 1                 | Strongest kick‑off – Most posts made                        |
+| Team Snacks                          | Low       | 2                 | Winner of Weekly Challenge                                  |
+| Cup                                  | Low       | 2                 | Rising Star Award                                           |
+| Spa ½ Day                            | Medium    | 3                 | Winner of Weekly Challenge                                  |
+| Lunch on HH                          | High      | 3                 | Team with most Challenge & Bonus wins                       |
+| Free 129 THB subscription for all    | Low       | 4                 | Winner of Weekly Challenge                                  |
+| Work from home + 150 THB HH coupon   | High      | 4                 | Mid‑competition winner: Most content across socials         |
+| Medal                                | Low       | 5                 | Popular vote – Most loved content                           |
+| Cinema ½ Day                         | Medium    | 6                 | Winner of Weekly Challenge                                  |
+| Wooden Spoon award                   | Very Low  | 6                 | Team with lowest participation                              |
+| Rooftop celebration                  | Very High | 7                 | Team with the most points                                   |
+| Cup (Hot Newcomer Award)             | Low       | 7                 | Hot Newcomer Award                                          |
+| Cup (Top Viral Clip Award)           | Low       | 7                 | Top Viral Clip Award                                        |
+| 1 extra day Holiday                  | Very High | 7                 | Personal account with the most points                       |
+| Medal (First to reach 5,000 Followers)| Low      | N/A               | First new account to reach 5,000 followers                  |
+
+
+

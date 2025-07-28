@@ -1,4 +1,4 @@
-import { users, challenges, posts, departments, sessions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment } from "@shared/schema";
+import { users, challenges, posts, departments, sessions, prizes, prizeDistributions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 import bcrypt from "bcryptjs";
@@ -39,6 +39,21 @@ export interface IStorage {
   getAllDepartments(): Promise<Department[]>;
   createDepartment(department: InsertDepartment): Promise<Department>;
   updateDepartment(id: number, updates: Partial<Department>): Promise<Department>;
+
+  // Prizes
+  getPrize(id: number): Promise<Prize | undefined>;
+  getAllPrizes(): Promise<Prize[]>;
+  getPrizesByWeek(week: number): Promise<Prize[]>;
+  createPrize(prize: InsertPrize): Promise<Prize>;
+  updatePrize(id: number, updates: Partial<Prize>): Promise<Prize>;
+  distributePrize(prizeId: number, winnerId?: number, winnerTeamId?: number, notes?: string): Promise<Prize>;
+
+  // Prize Distributions
+  getPrizeDistribution(id: number): Promise<PrizeDistribution | undefined>;
+  getAllPrizeDistributions(): Promise<PrizeDistribution[]>;
+  getPrizeDistributionsByWeek(week: number): Promise<PrizeDistribution[]>;
+  createPrizeDistribution(distribution: InsertPrizeDistribution): Promise<PrizeDistribution>;
+  completePrizeDistribution(id: number, adminUserId: number): Promise<PrizeDistribution>;
 
   // Leaderboard
   getIndividualLeaderboard(): Promise<User[]>;
@@ -313,6 +328,99 @@ export class DatabaseStorage implements IStorage {
     });
     
     return teams.sort((a, b) => b.totalPosts - a.totalPosts || b.memberCount - a.memberCount);
+  }
+
+  // Prizes
+  async getPrize(id: number): Promise<Prize | undefined> {
+    const [prize] = await db.select().from(prizes).where(eq(prizes.id, id));
+    return prize || undefined;
+  }
+
+  async getAllPrizes(): Promise<Prize[]> {
+    return await db.select().from(prizes).orderBy(prizes.distributionWeek, prizes.name);
+  }
+
+  async getPrizesByWeek(week: number): Promise<Prize[]> {
+    return await db.select().from(prizes).where(eq(prizes.distributionWeek, week)).orderBy(prizes.name);
+  }
+
+  async createPrize(insertPrize: InsertPrize): Promise<Prize> {
+    const [prize] = await db
+      .insert(prizes)
+      .values(insertPrize)
+      .returning();
+    return prize;
+  }
+
+  async updatePrize(id: number, updates: Partial<Prize>): Promise<Prize> {
+    const [prize] = await db
+      .update(prizes)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(prizes.id, id))
+      .returning();
+    
+    if (!prize) {
+      throw new Error(`Prize with id ${id} not found`);
+    }
+    return prize;
+  }
+
+  async distributePrize(prizeId: number, winnerId?: number, winnerTeamId?: number, notes?: string): Promise<Prize> {
+    const [prize] = await db
+      .update(prizes)
+      .set({
+        isDistributed: true,
+        distributedAt: new Date(),
+        winnerId,
+        winnerTeamId,
+        notes,
+        updatedAt: new Date()
+      })
+      .where(eq(prizes.id, prizeId))
+      .returning();
+    
+    if (!prize) {
+      throw new Error(`Prize with id ${prizeId} not found`);
+    }
+    return prize;
+  }
+
+  // Prize Distributions
+  async getPrizeDistribution(id: number): Promise<PrizeDistribution | undefined> {
+    const [distribution] = await db.select().from(prizeDistributions).where(eq(prizeDistributions.id, id));
+    return distribution || undefined;
+  }
+
+  async getAllPrizeDistributions(): Promise<PrizeDistribution[]> {
+    return await db.select().from(prizeDistributions).orderBy(prizeDistributions.week, desc(prizeDistributions.createdAt));
+  }
+
+  async getPrizeDistributionsByWeek(week: number): Promise<PrizeDistribution[]> {
+    return await db.select().from(prizeDistributions).where(eq(prizeDistributions.week, week)).orderBy(desc(prizeDistributions.createdAt));
+  }
+
+  async createPrizeDistribution(insertDistribution: InsertPrizeDistribution): Promise<PrizeDistribution> {
+    const [distribution] = await db
+      .insert(prizeDistributions)
+      .values(insertDistribution)
+      .returning();
+    return distribution;
+  }
+
+  async completePrizeDistribution(id: number, adminUserId: number): Promise<PrizeDistribution> {
+    const [distribution] = await db
+      .update(prizeDistributions)
+      .set({
+        completedAt: new Date(),
+        adminUserId
+      })
+      .where(eq(prizeDistributions.id, id))
+      .returning();
+    
+    if (!distribution) {
+      throw new Error(`Prize distribution with id ${id} not found`);
+    }
+    return distribution;
   }
 }
 

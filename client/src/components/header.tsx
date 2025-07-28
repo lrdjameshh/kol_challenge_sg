@@ -11,6 +11,7 @@ const navigation = [
   { name: "📝 Submit Post", href: "/submit" },
   { name: "📚 Resources", href: "/resources" },
   { name: "🎯 Challenges", href: "/challenges" },
+  { name: "🏅 Prizes", href: "/prizes" },
 ];
 
 export default function Header() {

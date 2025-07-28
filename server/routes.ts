@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -269,6 +269,133 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(leaderboard);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch team leaderboard" });
+    }
+  });
+
+  // Prizes
+  app.get("/api/prizes", async (req, res) => {
+    try {
+      const prizes = await storage.getAllPrizes();
+      res.json(prizes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prizes" });
+    }
+  });
+
+  app.get("/api/prizes/week/:week", async (req, res) => {
+    try {
+      const week = parseInt(req.params.week);
+      const prizes = await storage.getPrizesByWeek(week);
+      res.json(prizes);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prizes for week" });
+    }
+  });
+
+  app.get("/api/prizes/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const prize = await storage.getPrize(id);
+      if (!prize) {
+        res.status(404).json({ message: "Prize not found" });
+        return;
+      }
+      res.json(prize);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prize" });
+    }
+  });
+
+  app.post("/api/prizes", async (req, res) => {
+    try {
+      const prizeData = insertPrizeSchema.parse(req.body);
+      const prize = await storage.createPrize(prizeData);
+      res.status(201).json(prize);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid prize data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create prize" });
+      }
+    }
+  });
+
+  app.patch("/api/prizes/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updates = req.body;
+      const prize = await storage.updatePrize(id, updates);
+      res.json(prize);
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("not found")) {
+        res.status(404).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to update prize" });
+      }
+    }
+  });
+
+  app.post("/api/prizes/:id/distribute", async (req, res) => {
+    try {
+      const prizeId = parseInt(req.params.id);
+      const { winnerId, winnerTeamId, notes } = req.body;
+      const prize = await storage.distributePrize(prizeId, winnerId, winnerTeamId, notes);
+      res.json(prize);
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("not found")) {
+        res.status(404).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to distribute prize" });
+      }
+    }
+  });
+
+  // Prize Distributions
+  app.get("/api/prize-distributions", async (req, res) => {
+    try {
+      const distributions = await storage.getAllPrizeDistributions();
+      res.json(distributions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prize distributions" });
+    }
+  });
+
+  app.get("/api/prize-distributions/week/:week", async (req, res) => {
+    try {
+      const week = parseInt(req.params.week);
+      const distributions = await storage.getPrizeDistributionsByWeek(week);
+      res.json(distributions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch prize distributions for week" });
+    }
+  });
+
+  app.post("/api/prize-distributions", async (req, res) => {
+    try {
+      const distributionData = insertPrizeDistributionSchema.parse(req.body);
+      const distribution = await storage.createPrizeDistribution(distributionData);
+      res.status(201).json(distribution);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid distribution data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create prize distribution" });
+      }
+    }
+  });
+
+  app.patch("/api/prize-distributions/:id/complete", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { adminUserId } = req.body;
+      const distribution = await storage.completePrizeDistribution(id, adminUserId);
+      res.json(distribution);
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("not found")) {
+        res.status(404).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: "Failed to complete prize distribution" });
+      }
     }
   });
 
