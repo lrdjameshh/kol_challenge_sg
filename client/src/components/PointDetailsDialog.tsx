@@ -112,6 +112,13 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
               </div>
             )}
             
+            {!hasNewAccountBonus && campaignBonusPoints === 0 && subtotalBeforeBonus !== post.points && (
+              <div className="flex justify-between text-orange-600">
+                <span>Missing Campaign Bonus:</span>
+                <span className="font-medium">+{post.points - subtotalBeforeBonus} points</span>
+              </div>
+            )}
+            
             <hr className="my-2" />
             <div className="flex justify-between text-lg font-bold text-hungryhub-red">
               <span>Total Points:</span>
@@ -121,6 +128,11 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
           
           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
             <strong>Calculation:</strong> (Base {basePoints} + Views {post.views} × {pointConfig.viewMultiplier} + Engagements {engagements} × {pointConfig.engagementMultiplier}){hasNewAccountBonus ? ` × ${pointConfig.newAccountMultiplier/100}` : ''}
+          </div>
+          
+          {/* Debug info */}
+          <div className="text-xs text-gray-400 mt-2 p-2 bg-gray-50 rounded">
+            Debug: post.engagements={post.engagements}, calculated engagements={engagements}, socialAccountId={post.socialAccountId}, hasBonus={hasNewAccountBonus}
           </div>
           
           {pointConfig.bonusCondition && (

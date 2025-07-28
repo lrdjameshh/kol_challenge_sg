@@ -51,6 +51,8 @@ export default function Leaderboard() {
   const { data: teamDetails, isLoading: detailsLoading } = useQuery<TeamDetails>({
     queryKey: ["/api/teams", selectedTeam, "details"],
     enabled: !!selectedTeam,
+    staleTime: 0, // Force fresh data
+    cacheTime: 0, // Don't cache
   });
 
   const { data: recentPosts, isLoading: postsLoading } = useQuery<Post[]>({
