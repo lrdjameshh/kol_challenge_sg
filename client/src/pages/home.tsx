@@ -38,7 +38,7 @@ export default function Home() {
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Hungry Hubs
+            HungryHub
             <span className="block text-3xl md:text-4xl text-orange-400 mt-2">
               Beyond the Buffet
             </span>
