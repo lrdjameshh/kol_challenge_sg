@@ -11,6 +11,10 @@ import { registerUserSchema, type RegisterUser } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { ObjectUploader } from "@/components/ObjectUploader";
+import { Camera, Upload } from "lucide-react";
+import type { UploadResult } from "@uppy/core";
 
 interface RegisterResponse {
   user: {
@@ -25,7 +29,9 @@ interface RegisterResponse {
 
 export default function Register() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
 
   const form = useForm<RegisterUser>({
     resolver: zodResolver(registerUserSchema),
@@ -38,6 +44,30 @@ export default function Register() {
       department: "",
     },
   });
+
+  const handleImageUpload = async () => {
+    try {
+      const response = await fetch("/api/objects/upload", { method: "POST" });
+      const data = await response.json();
+      return { method: "PUT" as const, url: data.uploadURL };
+    } catch (error) {
+      console.error("Error getting upload URL:", error);
+      throw error;
+    }
+  };
+
+  const handleUploadComplete = (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
+    if (result.successful && result.successful.length > 0) {
+      const uploadedFile = result.successful[0];
+      const imageUrl = uploadedFile.uploadURL;
+      setUploadedImageUrl(imageUrl);
+      form.setValue("photo", imageUrl);
+      toast({
+        title: t("Success!"),
+        description: "Profile image uploaded successfully",
+      });
+    }
+  };
 
   const registerMutation = useMutation({
     mutationFn: async (data: RegisterUser): Promise<RegisterResponse> => {
@@ -72,10 +102,10 @@ export default function Register() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold text-hungryhub-dark">
-            🍽️ Join HungryHub Staff
+            🍽️ {t('joinStaff')}
           </CardTitle>
           <CardDescription>
-            Create your advocacy platform account
+            {t('createAccount')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -86,7 +116,7 @@ export default function Register() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input 
                         type="email" 
@@ -105,7 +135,7 @@ export default function Register() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <FormLabel>{t('password')}</FormLabel>
                     <FormControl>
                       <Input 
                         type="password" 
@@ -124,7 +154,7 @@ export default function Register() {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>{t('fullName')}</FormLabel>
                     <FormControl>
                       <Input 
                         type="text" 
@@ -143,7 +173,7 @@ export default function Register() {
                 name="nickname"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nickname</FormLabel>
+                    <FormLabel>{t('nickname')}</FormLabel>
                     <FormControl>
                       <Input 
                         type="text" 
@@ -162,7 +192,7 @@ export default function Register() {
                 name="department"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Team</FormLabel>
+                    <FormLabel>{t('team')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
                       <FormControl>
                         <SelectTrigger>
@@ -187,15 +217,27 @@ export default function Register() {
                 name="photo"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Profile Photo URL (Optional)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="url" 
-                        placeholder="https://example.com/photo.jpg" 
-                        {...field}
-                        disabled={isLoading}
-                      />
-                    </FormControl>
+                    <FormLabel>{t('profilePhoto')} ({t('optional')})</FormLabel>
+                    <div className="space-y-2">
+                      {uploadedImageUrl && (
+                        <div className="flex items-center space-x-2 p-2 bg-green-50 rounded-md">
+                          <Camera className="h-4 w-4 text-green-600" />
+                          <span className="text-sm text-green-700">{t('imageUploaded')}</span>
+                        </div>
+                      )}
+                      <ObjectUploader
+                        maxNumberOfFiles={1}
+                        maxFileSize={5 * 1024 * 1024} // 5MB
+                        onGetUploadParameters={handleImageUpload}
+                        onComplete={handleUploadComplete}
+                        buttonClassName="w-full"
+                      >
+                        <div className="flex items-center justify-center space-x-2">
+                          <Upload className="h-4 w-4" />
+                          <span>{t('uploadProfileImage')}</span>
+                        </div>
+                      </ObjectUploader>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -206,16 +248,16 @@ export default function Register() {
                 className="w-full bg-hungryhub-red hover:bg-red-600"
                 disabled={isLoading}
               >
-                {isLoading ? "Creating Account..." : "Create Account"}
+{isLoading ? t('creatingAccount') : t('createAccount')}
               </Button>
             </form>
           </Form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
-              Already have an account?{" "}
+{t('alreadyHaveAccount')}{" "}
               <Link href="/login" className="text-hungryhub-red hover:underline font-medium">
-                Sign in here
+                {t('signInHere')}
               </Link>
             </p>
           </div>
