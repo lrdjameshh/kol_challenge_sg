@@ -8,10 +8,11 @@ This is a responsive web application for HungryHub's internal staff advocacy pro
 
 **July 31, 2025 - Complete Bilingual Website (English/Thai) with File Upload System**
 - **Full Bilingual Implementation:** Implemented comprehensive Thai/English translation system covering entire website including navigation, home page, leaderboard, submit forms, and all UI components
+- **Complete Resources Page Translation:** All 12 component descriptions on Resources page now properly translated to Thai with accurate descriptions for every tool (CapCut, Canva, Picsart, HungryHub assets, etc.)
 - **Dynamic Language Toggle:** Added professional language toggle with flag icons positioned in header next to profile for easy access on desktop and mobile
-- **Extensive Translation Database:** Created comprehensive translation system with 80+ translated phrases covering all website content and user interactions
+- **Extensive Translation Database:** Created comprehensive translation system with 120+ translated phrases covering all website content, user interactions, and component descriptions
 - **File Upload Integration:** Enhanced registration form with proper file upload functionality for profile images using object storage with 5MB file limit
-- **Real-time Language Switching:** Users can instantly switch between English and Thai with all content updating dynamically without page refresh
+- **Real-time Language Switching:** Users can instantly switch between English and Thai with all content updating dynamically without page refresh - no English text remains visible when Thai is selected
 - **Mobile-Friendly Multilingual:** Language toggle properly integrated into mobile menu ensuring consistent bilingual experience across all devices
 
 **July 28, 2025 - Complete Prize Distribution System with Admin Interface**
