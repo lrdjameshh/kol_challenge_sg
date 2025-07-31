@@ -4,9 +4,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Trophy, Target, Users, TrendingUp, Clock, FileText } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@assets/HungryHub image Hero_1753672549976.jpg";
 
 export default function Home() {
+  const { t } = useLanguage();
   const { data: users } = useQuery({
     queryKey: ["/api/users"],
   });
@@ -34,26 +36,26 @@ export default function Home() {
         
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <Badge className="mb-6 text-sm px-4 py-2 bg-orange-500/20 text-orange-300 border-orange-500/30">
-            7-Week Internal Marketing Campaign
+            {t('campaignBadge')}
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            HungryHub
+            {t('heroTitle')}
             <span className="block text-3xl md:text-4xl text-orange-400 mt-2">
-              Beyond the Buffet
+              {t('heroSubtitle')}
             </span>
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Join our internal campaign to showcase culinary creativity, build team spirit, and celebrate the vibrant food culture that brings us together.
+            {t('heroDescription')}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button asChild size="lg" className="text-lg px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white">
-              <Link href="/challenges">View Current Challenges</Link>
+              <Link href="/challenges">{t('viewCurrentChallenges')}</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 bg-white/10 border-white/30 text-white hover:bg-white/20">
-              <Link href="/leaderboard">Check Leaderboard</Link>
+              <Link href="/leaderboard">{t('checkLeaderboard')}</Link>
             </Button>
           </div>
         </div>
@@ -63,9 +65,9 @@ export default function Home() {
       <section className="py-20 px-6 bg-gradient-to-br from-orange-50 to-red-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">Campaign Overview</h2>
+            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">{t('campaignOverview')}</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              A 7-week journey celebrating food culture, creativity, and team collaboration through engaging social media challenges.
+              {t('campaignOverviewDesc')}
             </p>
           </div>
 

@@ -6,26 +6,31 @@ import { Button } from "@/components/ui/button";
 import ProfilePopup from "@/components/profile-popup";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const baseNavigation = [
-  { name: "🏠 Home", href: "/" },
-  { name: "🏆 Leaderboard", href: "/leaderboard" },
-  { name: "📝 Submit Post", href: "/submit" },
-  { name: "📚 Resources", href: "/resources" },
-  { name: "🎯 Challenges & Prizes", href: "/challenges" },
-];
-
-const adminNavigation = [
-  { name: "⚙️ Admin", href: "/admin" },
-];
+// Navigation will be generated dynamically with translations
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const { user } = useAuth();
+  const { t } = useLanguage();
 
   // Check if user is admin
   const isAdmin = user?.email === "guillaume@hungryhub.com";
+  
+  const baseNavigation = [
+    { name: `🏠 ${t('home')}`, href: "/" },
+    { name: `🏆 ${t('leaderboard')}`, href: "/leaderboard" },
+    { name: `📝 ${t('submit')}`, href: "/submit" },
+    { name: `📚 ${t('resources')}`, href: "/resources" },
+    { name: `🎯 ${t('challenges')}`, href: "/challenges" },
+  ];
+
+  const adminNavigation = [
+    { name: `⚙️ ${t('admin')}`, href: "/admin" },
+  ];
+  
   const navigation = isAdmin ? [...baseNavigation, ...adminNavigation] : baseNavigation;
 
   return (

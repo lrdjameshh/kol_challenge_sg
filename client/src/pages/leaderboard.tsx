@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft } from "lucide-react";
 import { Department, Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface TeamDetails {
   teamName: string;
@@ -42,6 +43,7 @@ interface TeamLeaderboard {
 }
 
 export default function Leaderboard() {
+  const { t } = useLanguage();
   const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
 
   const { data: teamLeaderboard, isLoading: teamLoading } = useQuery<TeamLeaderboard[]>({
