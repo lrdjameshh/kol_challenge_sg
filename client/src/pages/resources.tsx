@@ -215,12 +215,54 @@ const campaignGuidelines = [
 
 export default function Resources() {
   const { t } = useLanguage();
+  
+  // Function to get translated tool descriptions
+  const getToolDescription = (toolName: string) => {
+    switch (toolName) {
+      case "Hungry Hub Restaurant Images & Videos":
+        return t('hungryhubAssetsDesc');
+      case "Hungry Hub Branding":
+        return t('hungryhubBrandingDesc');
+      case "CapCut":
+        return t('capcutDesc');
+      case "InShot":
+        return t('inshotDesc');
+      case "Canva":
+        return t('canvaDesc');
+      case "Picsart":
+        return t('picsartDesc');
+      case "Snapseed":
+        return t('snapseedDesc');
+      case "Adobe Lightroom Mobile":
+        return t('lightroomDesc');
+      case "VSCO":
+        return t('vscoDesc');
+      case "Unfold":
+        return t('unfoldDesc');
+      case "Hashtag Research":
+        return t('hashtagsDesc');
+      case "Social Blade":
+        return t('socialbladeDesc');
+      case "Mematic":
+        return t('mematicDesc');
+      case "AI Chatbots":
+        return t('aiChatbotsDesc');
+      case "Google Docs":
+        return t('googleDocsDesc');
+      case "Microsoft Word":
+        return t('microsoftWordDesc');
+      case "Notes App":
+        return t('notesAppDesc');
+      default:
+        return tool.description; // fallback to original description
+    }
+  };
   return (
     <div className="animate-fade-in max-w-6xl mx-auto">
       {/* Header */}
       <div className="text-center mb-8">
         <div className="inline-block bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium mb-4">
-          Creator Resources
+          {t('creatorResources')}
         </div>
         <h1 className="text-4xl font-bold text-gray-900 mb-4">
           {t('resourcesTitle')}
@@ -271,7 +313,7 @@ export default function Resources() {
                   
                   <CardContent className="space-y-4">
                     <CardDescription className="text-sm leading-relaxed text-gray-600">
-                      {tool.description}
+                      {getToolDescription(tool.name)}
                     </CardDescription>
                     
                     <div>
@@ -294,7 +336,7 @@ export default function Resources() {
                       </Button>
                     ) : (
                       <div className="text-center text-sm text-gray-500 py-2 border border-gray-200 rounded">
-                        Available on your device
+                        {t('availableOnDevice')}
                       </div>
                     )}
                   </CardContent>
