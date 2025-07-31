@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle, ExternalLink, Eye, ArrowLeft } from "lucide-react";
 import { Prize, User, Department, Post, Challenge } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 
 interface ChallengeLeaderboard {
@@ -96,6 +97,7 @@ export default function ChallengesPrizes() {
 
   const queryClient = useQueryClient();
   const { user } = useAuth();
+  const { t } = useLanguage();
 
   // Check if user is admin
   const isAdmin = user?.email === "guillaume@hungryhub.com";
@@ -205,7 +207,7 @@ export default function ChallengesPrizes() {
             <TargetIcon className="w-5 h-5 text-red-600" />
           )}
           <Badge variant="outline" className={`text-xs ${isPrimary ? 'border-orange-400 text-orange-700' : 'border-red-400 text-red-700'}`}>
-            {challenge.type}
+{t(challenge.type === 'Primary Challenge' ? 'primaryChallenge' : 'bonusChallenge')}
           </Badge>
         </div>
         <CardTitle className={`text-xl font-bold ${isPrimary ? 'text-orange-900' : 'text-red-900'}`}>
@@ -278,18 +280,18 @@ export default function ChallengesPrizes() {
       {/* Header */}
       <div className="text-center">
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          🎯 Challenges & Prizes
+          🎯 {t('challengesAndPrizes')}
         </h1>
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-          Participate in weekly challenges and track prize distributions for the "Beyond the Buffet" campaign.
+          {t('challengesDescription')}
         </p>
       </div>
 
       <Tabs defaultValue="challenges" className="space-y-6">
         <TabsList className={`grid w-full ${isAdmin ? 'grid-cols-3' : 'grid-cols-2'}`}>
-          <TabsTrigger value="challenges">Weekly Challenges</TabsTrigger>
-          <TabsTrigger value="calendar">Prize Calendar</TabsTrigger>
-          {isAdmin && <TabsTrigger value="admin">Admin Manager</TabsTrigger>}
+          <TabsTrigger value="challenges">{t('weeklyChallenges')}</TabsTrigger>
+          <TabsTrigger value="calendar">{t('prizeCalendar')}</TabsTrigger>
+          {isAdmin && <TabsTrigger value="admin">{t('adminManager')}</TabsTrigger>}
         </TabsList>
 
         {/* Weekly Challenges Tab */}

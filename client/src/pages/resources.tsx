@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen } from "lucide-react";
 
 const creationTools = [
@@ -213,6 +214,7 @@ const campaignGuidelines = [
 ];
 
 export default function Resources() {
+  const { t } = useLanguage();
   return (
     <div className="animate-fade-in max-w-6xl mx-auto">
       {/* Header */}
@@ -221,20 +223,19 @@ export default function Resources() {
           Creator Resources
         </div>
         <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Content Creation Resources
+          {t('resourcesTitle')}
         </h1>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Everything you need to create engaging, professional-quality content for the campaign.
-          From editing tools to best practices, we've got you covered.
+          {t('resourcesDescription')}
         </p>
       </div>
 
       {/* Tabbed Interface */}
       <Tabs defaultValue="tools" className="w-full">
         <TabsList className="grid w-full grid-cols-3 mb-8">
-          <TabsTrigger value="tools" className="text-base font-medium">Creation Tools</TabsTrigger>
-          <TabsTrigger value="tips" className="text-base font-medium">Tips & Best Practices</TabsTrigger>
-          <TabsTrigger value="guidelines" className="text-base font-medium">Campaign Guidelines</TabsTrigger>
+          <TabsTrigger value="tools" className="text-base font-medium">{t('creationTools')}</TabsTrigger>
+          <TabsTrigger value="tips" className="text-base font-medium">{t('tipsAndBestPractices')}</TabsTrigger>
+          <TabsTrigger value="guidelines" className="text-base font-medium">{t('campaignGuidelines')}</TabsTrigger>
         </TabsList>
 
         {/* Creation Tools Tab */}
@@ -274,7 +275,7 @@ export default function Resources() {
                     </CardDescription>
                     
                     <div>
-                      <div className="text-sm font-semibold text-gray-900 mb-2">Best for:</div>
+                      <div className="text-sm font-semibold text-gray-900 mb-2">{t('bestFor')}:</div>
                       <div className="text-sm text-gray-600">
                         {tool.bestFor.join(', ')}
                       </div>
@@ -288,7 +289,7 @@ export default function Resources() {
                       >
                         <a href={tool.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                           <ExternalLink className="w-4 h-4" />
-                          Learn More
+{t('visitWebsite')}
                         </a>
                       </Button>
                     ) : (
@@ -315,7 +316,10 @@ export default function Resources() {
                       <div className="p-2 bg-hungryhub-red/10 rounded-lg">
                         <IconComponent className="w-5 h-5 text-hungryhub-red" />
                       </div>
-                      <CardTitle className="text-lg font-semibold">{section.title}</CardTitle>
+                      <CardTitle className="text-lg font-semibold">
+                        {t(section.title === 'Photography Tips' ? 'photographyTips' : 
+                           section.title === 'Video Content' ? 'videoContent' : 'contentStrategy')}
+                      </CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -339,7 +343,14 @@ export default function Resources() {
           {campaignGuidelines.map((section, index) => (
             <Card key={index} className="border border-gray-200">
               <CardHeader>
-                <CardTitle className="text-lg font-semibold text-gray-900">{section.title}</CardTitle>
+                <CardTitle className="text-lg font-semibold text-gray-900">
+                  {t(section.title === 'HungryHub Points System' ? 'hungryhubPointsSystem' :
+                     section.title === 'HungryHub Brand Guidelines' ? 'hungryhubBrandGuidelines' :
+                     section.title === 'Content Requirements' ? 'contentRequirements' :
+                     section.title === 'Team Competition Rules' ? 'teamCompetitionRules' :
+                     section.title === 'Social Media Best Practices' ? 'socialMediaBestPractices' :
+                     'engagementTips')}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3">
