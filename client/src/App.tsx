@@ -158,7 +158,6 @@ function App() {
       <LanguageProvider>
         <AuthProvider>
           <TooltipProvider>
-            <LanguageToggle />
             <Router />
             <Toaster />
           </TooltipProvider>

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ProfilePopup from "@/components/profile-popup";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/contexts/AuthContext";
 
 const baseNavigation = [
@@ -55,6 +56,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
+            <LanguageToggle />
             <div className="hidden md:block">
               <ProfilePopup />
             </div>
@@ -90,7 +92,10 @@ export default function Header() {
                 {item.name}
               </Link>
             ))}
-            <div className="pt-4 border-t border-gray-200 mt-4">
+            <div className="pt-4 border-t border-gray-200 mt-4 space-y-3">
+              <div className="flex justify-center">
+                <LanguageToggle />
+              </div>
               <ProfilePopup />
             </div>
           </div>
