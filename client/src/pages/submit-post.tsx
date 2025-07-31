@@ -18,6 +18,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 import { Challenge, Post, SocialAccount } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Plus } from "lucide-react";
 
 const formSchema = z.object({
@@ -49,6 +50,7 @@ const socialAccountSchema = z.object({
 export default function SubmitPost() {
   const { toast } = useToast();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
 
@@ -207,12 +209,12 @@ export default function SubmitPost() {
   return (
     <div className="animate-fade-in max-w-2xl mx-auto">
       <div className="mb-8">
-        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">🚀 Submit Your Epic Content!</h2>
-        <p className="text-lg text-gray-600">Share your HungryHub experience and help your team win amazing rewards!</p>
+        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">🚀 {t('submitYourContent')}</h2>
+        <p className="text-lg text-gray-600">{t('shareYourExperience')}</p>
         <div className="mt-4 p-6 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl border-2 border-yellow-300 shadow-lg">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-3xl animate-pulse">🔥</span>
-            <h3 className="text-xl font-bold text-orange-800">Team Competition Mode</h3>
+            <h3 className="text-xl font-bold text-orange-800">{t('teamCompetitionMode')}</h3>
           </div>
           <p className="text-orange-700 font-medium">
             Every post you submit earns points for your team in the "Beyond the Buffet" competition!
@@ -224,7 +226,7 @@ export default function SubmitPost() {
         <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white rounded-t-lg">
           <CardTitle className="text-xl flex items-center gap-3">
             <span className="text-2xl">📱</span>
-            Content Submission Portal
+{t('contentSubmissionPortal')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -236,9 +238,9 @@ export default function SubmitPost() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>👤 Your Name</FormLabel>
+                      <FormLabel>👤 {t('yourName')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter your full name" {...field} />
+                        <Input placeholder={t('enterFullName')} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

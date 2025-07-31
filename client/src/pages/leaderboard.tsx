@@ -82,7 +82,7 @@ export default function Leaderboard() {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          🏆 Team Leaderboard
+          🏆 {t('teamStandings')}
         </h1>
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <p className="text-red-800 font-medium">
@@ -97,7 +97,7 @@ export default function Leaderboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-yellow-500" />
-              Team Rankings & Prize Winners
+{t('teamRankings')} & Prize Winners
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -125,17 +125,17 @@ export default function Leaderboard() {
                       <h3 className="font-semibold text-lg">{team.teamName}</h3>
                       <div className="flex items-center gap-2 text-sm text-gray-600">
                         <Users className="h-4 w-4" />
-                        {team.memberCount} members
+{team.memberCount} {t('members')}
                       </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
                       <div className="text-2xl font-bold text-hungryhub-red">
-                        {team.totalPoints?.toLocaleString() || 0} pts
+{team.totalPoints?.toLocaleString() || 0} {t('points')}
                       </div>
                       <div className="text-sm text-gray-600">
-                        {team.totalPosts} posts • {team.totalViews?.toLocaleString() || 0} views
+{team.totalPosts} {t('posts')} • {team.totalViews?.toLocaleString() || 0} {t('views')}
                       </div>
                     </div>
                     <Dialog>
@@ -146,14 +146,14 @@ export default function Leaderboard() {
                           onClick={() => setSelectedTeam(team.teamName)}
                         >
                           <Eye className="h-4 w-4 mr-2" />
-                          View Details
+{t('viewDetails')}
                         </Button>
                       </DialogTrigger>
                       <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
                         <DialogHeader>
                           <DialogTitle className="flex items-center gap-2">
                             <Trophy className="h-5 w-5 text-hungryhub-red" />
-                            {team.teamName} - Team Details
+{team.teamName} - {t('teamDetails')}
                           </DialogTitle>
                         </DialogHeader>
                         
@@ -167,7 +167,7 @@ export default function Leaderboard() {
                                 <div className="text-2xl font-bold text-hungryhub-red">
                                   {teamDetails.totals.totalPoints || 0}
                                 </div>
-                                <div className="text-sm text-gray-600">Total Points</div>
+                                <div className="text-sm text-gray-600">{t('totalPoints')}</div>
                               </div>
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-blue-600">
