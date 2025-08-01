@@ -8,6 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { User, Crown, Users, Video, Image, ExternalLink, Calendar, Award } from "lucide-react";
 import { Department, Post, type User as UserType } from "@shared/schema";
 import { formatDistanceToNow } from "date-fns";
+import Header from "@/components/header";
 
 export default function Profile() {
   const { user } = useAuth();
@@ -25,14 +26,25 @@ export default function Profile() {
     enabled: !!user?.department,
   });
 
+  // Fetch team lead separately using the teamLeadId
+  const { data: teamLead } = useQuery<UserType>({
+    queryKey: ["/api/users", userDepartment?.teamLeadId],
+    enabled: !!userDepartment?.teamLeadId,
+  });
+
   // Fetch posts by team members
   const { data: teamPosts, isLoading: postsLoading } = useQuery<Post[]>({
     queryKey: ["/api/posts/by-department", user?.department],
     enabled: !!user?.department,
   });
 
-  // Find team lead user details
-  const teamLead = teamMembers?.find(member => member.id === userDepartment?.teamLeadId);
+  // Get current user's stats from team posts
+  const currentUserPosts = teamPosts?.filter(post => post.userId === user?.id) || [];
+  const userStats = {
+    totalPosts: currentUserPosts.length,
+    totalViews: currentUserPosts.reduce((sum, post) => sum + post.views, 0),
+    totalPoints: currentUserPosts.reduce((sum, post) => sum + post.points, 0)
+  };
 
   if (!user) {
     return (
@@ -65,6 +77,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-hungryhub-beige">
+      <Header />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Profile Header */}
         <div className="mb-8">
@@ -95,15 +108,15 @@ export default function Profile() {
             <CardContent className="p-6">
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-hungryhub-red">{user.totalPosts || 0}</div>
+                  <div className="text-3xl font-bold text-hungryhub-red">{userStats.totalPosts}</div>
                   <div className="text-gray-600">{t('totalPosts')}</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-hungryhub-red">{(user.totalViews || 0).toLocaleString()}</div>
+                  <div className="text-3xl font-bold text-hungryhub-red">{userStats.totalViews.toLocaleString()}</div>
                   <div className="text-gray-600">{t('totalViews')}</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-hungryhub-red">{(user.totalEarnings || 0).toLocaleString()}</div>
+                  <div className="text-3xl font-bold text-hungryhub-red">{userStats.totalPoints.toLocaleString()}</div>
                   <div className="text-gray-600">{t('totalPoints')}</div>
                 </div>
               </div>
@@ -179,7 +192,7 @@ export default function Profile() {
                               <div className="text-xs text-gray-500">@{member.nickname}</div>
                             </div>
                             <div className="text-xs text-gray-400">
-                              {member.totalPosts} {t('posts')}
+                              {teamPosts?.filter(post => post.userId === member.id).length || 0} {t('posts')}
                             </div>
                           </div>
                         ))
