@@ -134,88 +134,95 @@ const creationTools = [
   }
 ];
 
-const bestPractices = [
-  {
-    title: "Photography Tips",
-    icon: Camera,
-    tips: [
-      "Use natural lighting whenever possible - avoid harsh fluorescent or dim lighting",
-      "Capture multiple angles and perspectives of dishes and dining experiences",
-      "Show the restaurant atmosphere, not just the food",
-      "Include people enjoying their meals for authentic social moments",
-      "Take photos during golden hour (just after sunrise or before sunset) for warm, appealing light"
-    ]
-  },
-  {
-    title: "Video Content",
-    icon: Video,
-    tips: [
-      "Keep videos between 15-60 seconds for optimal engagement",
-      "Add trending music or sounds to increase discoverability",
-      "Include captions for accessibility and silent viewing",
-      "Show behind-the-scenes content like food preparation",
-      "Use smooth transitions and stable camera movements"
-    ]
-  },
-  {
-    title: "Content Strategy",
-    icon: Sparkles,
-    tips: [
-      "Tell a story with your content - what makes this experience special?",
-      "Ask questions in captions to encourage engagement",
-      "Use relevant hashtags but don't overdo it (5-10 hashtags max)",
-      "Post consistently to build audience expectations",
-      "Engage with comments and other creators in your niche"
-    ]
-  }
-];
+// bestPractices and campaignGuidelines will be defined inside the component
 
-const campaignGuidelines = [
-  {
-    title: "📊 HungryHub Points System",
-    content: [
+export default function Resources() {
+  const { t, isEnglish } = useLanguage();
+
+  const totalTools = creationTools.filter(tool => tool.link).length;
+  const creationToolsWithShortcuts = [...creationTools.filter(tool => tool.link), ...shortcutTools];
+  const totalToolsIncludingShortcuts = creationToolsWithShortcuts.length;
+
+  // Define bestPractices inside component to access translation functions
+  const bestPractices = [
+    {
+      title: isEnglish ? "Photography Tips" : "เคล็ดลับการถ่ายภาพ",
+      icon: Camera,
+      tips: [
+        isEnglish ? "Use natural lighting whenever possible - avoid harsh fluorescent or dim lighting" : "ใช้แสงธรรมชาติเมื่อใดก็ตามที่เป็นไปได้ - หลีกเลี่ยงแสงฟลูออเรสเซนต์ที่รุนแรงหรือแสงสลัว",
+        isEnglish ? "Capture multiple angles and perspectives of dishes and dining experiences" : "จับภาพมุมและมุมมองที่หลากหลายของอาหารและประสบการณ์การรับประทานอาหาร",
+        isEnglish ? "Show the restaurant atmosphere, not just the food" : "แสดงบรรยากาศร้านอาหาร ไม่ใช่แค่อาหาร",
+        isEnglish ? "Include people enjoying their meals for authentic social moments" : "รวมผู้คนที่เพลิดเพลินกับอาหารสำหรับช่วงเวลาทางสังคมที่แท้จริง",
+        isEnglish ? "Take photos during golden hour (just after sunrise or before sunset) for warm, appealing light" : "ถ่ายภาพในช่วงโกลเดนอาวร์ (หลังพระอาทิตย์ขึ้นหรือก่อนพระอาทิตย์ตก) เพื่อแสงที่อบอุ่นและน่าดึงดูด"
+      ]
+    },
+    {
+      title: isEnglish ? "Video Content" : "เนื้อหาวิดีโอ",
+      icon: Video,
+      tips: [
+        ...(t('videoTips') as string[]),
+        isEnglish ? "Use smooth transitions and stable camera movements" : "ใช้การเปลี่ยนผ่านที่ลื่นไหลและการเคลื่อนไหวกล้องที่มั่นคง"
+      ]
+    },
+    {
+      title: isEnglish ? "Content Strategy" : "กลยุทธ์เนื้อหา",
+      icon: Sparkles,
+      tips: [
+        isEnglish ? "Tell a story with your content - what makes this experience special?" : "เล่าเรื่องราวด้วยเนื้อหาของคุณ - อะไรทำให้ประสบการณ์นี้พิเศษ?",
+        isEnglish ? "Ask questions in captions to encourage engagement" : "ถามคำถามในแคปชั่นเพื่อส่งเสริมการมีส่วนร่วม",
+        isEnglish ? "Use relevant hashtags but don't overdo it (5-10 hashtags max)" : "ใช้แฮชแท็กที่เกี่ยวข้อง แต่อย่าทำมากเกินไป (แฮชแท็กสูงสุด 5-10 ตัว)",
+        isEnglish ? "Post consistently to build audience expectations" : "โพสต์อย่างสม่ำเสมอเพื่อสร้างความคาดหวังของผู้ชม",
+        isEnglish ? "Engage with comments and other creators in your niche" : "มีส่วนร่วมกับความคิดเห็นและครีเอเตอร์อื่นๆ ในช่องทางของคุณ"
+      ]
+    }
+  ];
+
+  // Define campaignGuidelines inside component to access translation functions
+  const campaignGuidelines = [
+    {
+      title: isEnglish ? "📊 HungryHub Points System" : "📊 ระบบคะแนน HungryHub",
+    content: isEnglish ? [
       "🎥 Video Content: +100 base points | Per view: ×1 point | Per engagement: ×1.5 points",
       "✍️ Blog Articles: +1000 base points (min 300 words, 50% penalty if under) | Per view: ×4 | Per engagement: ×6",
       "📸 Photo Posts: +50 base points | Per engagement: ×3 points",
       "⚡️ Short-Form Content: Review/Tweet/LinkedIn: +50 points | LinkedIn engagement: ×2 | Add photo: +100 bonus",
       "🚀 New Account Bonus: 1.5× multiplier on all points for new social media accounts created for campaign",
       "💰 Affiliate Booking: +1500 points per booking | Per ฿1 spent (GMV): ×3 points"
+    ] : [...(t('pointsExplanation') as string[]),
+      "💰 การจองพันธมิตร: +1500 คะแนนต่อการจอง | ต่อ ฿1 ที่ใช้ (GMV): ×3 คะแนน"
     ]
   },
   {
-    title: "HungryHub Brand Guidelines",
+    title: isEnglish ? "HungryHub Brand Guidelines" : "แนวทาง HungryHub",
     content: [
-      "Always mention HungryHub when showcasing restaurant experiences",
-      "Use our brand colors: Red (#E53E3E) and Beige (#F7FAFC) when creating graphics",
-      "Include the HungryHub logo when appropriate and ensure it's clearly visible",
-      "Maintain a positive, enthusiastic tone that reflects our brand personality"
+      isEnglish ? "Always mention HungryHub when showcasing restaurant experiences" : "ระบุ HungryHub เสมอเมื่อนำเสนอประสบการณ์ร้านอาหาร",
+      isEnglish ? "Use our brand colors: Red (#E53E3E) and Beige (#F7FAFC) when creating graphics" : "ใช้สีของแบรนด์เรา: แดง (#E53E3E) และเบจ (#F7FAFC) เมื่อสร้างกราฟิก",
+      isEnglish ? "Include the HungryHub logo when appropriate and ensure it's clearly visible" : "รวมโลโก้ HungryHub เมื่อเหมาะสมและให้แน่ใจว่ามองเห็นได้ชัดเจน",
+      isEnglish ? "Maintain a positive, enthusiastic tone that reflects our brand personality" : "รักษาน้ำเสียงที่เป็นบวกและกระตือรือร้นที่สะท้อนบุคลิกภาพของแบรนด์เรา"
     ]
   },
   {
-    title: "Content Requirements",
+    title: isEnglish ? "Content Requirements" : "ข้อกำหนดเนื้อหา",
     content: [
-      "All posts must feature genuine HungryHub restaurant experiences",
-      "Include location tags and restaurant names when posting",
-      "Ensure content is appropriate for all audiences",
-      "Get permission before filming staff or other diners",
-      "Follow platform-specific guidelines for each social media channel"
+      isEnglish ? "All posts must feature genuine HungryHub restaurant experiences" : "โพสต์ทั้งหมดต้องแสดงประสบการณ์ร้านอาหาร HungryHub ที่แท้จริง",
+      isEnglish ? "Include location tags and restaurant names when posting" : "รวมแท็กสถานที่และชื่อร้านอาหารเมื่อโพสต์",
+      isEnglish ? "Ensure content is appropriate for all audiences" : "ให้แน่ใจว่าเนื้อหาเหมาะสมสำหรับผู้ชมทุกคน",
+      isEnglish ? "Get permission before filming staff or other diners" : "ขออนุญาตก่อนถ่ายทำพนักงานหรือผู้รับประทานอาหารคนอื่น",
+      isEnglish ? "Follow platform-specific guidelines for each social media channel" : "ปฏิบัติตามแนวทางเฉพาะแพลตฟอร์มสำหรับช่องทางโซเชียลมีเดียแต่ละช่อง"
     ]
   },
   {
-    title: "Team Competition Rules",
+    title: isEnglish ? "Team Competition Rules" : "กฎการแข่งขันทีม",
     content: [
-      "Submit content through the HungryHub staff portal for point tracking",
-      "Team points are awarded based on engagement, creativity, and adherence to guidelines",
-      "Individual contributions count toward your team's overall score",
-      "Points calculated using: Base Points + (Views × Multiplier) + (Engagements × Multiplier)",
-      "Campaign runs from August 1 - September 15, 2025"
+      isEnglish ? "Submit content through the HungryHub staff portal for point tracking" : "ส่งเนื้อหาผ่านพอร์ทัลพนักงาน HungryHub เพื่อติดตามคะแนน",
+      isEnglish ? "Team points are awarded based on engagement, creativity, and adherence to guidelines" : "คะแนนทีมจะได้รับจากการมีส่วนร่วม ความคิดสร้างสรรค์ และการปฏิบัติตามแนวทาง",
+      isEnglish ? "Individual contributions count toward your team's overall score" : "การมีส่วนร่วมของแต่ละบุคคลนับรวมในคะแนนรวมของทีมคุณ",
+      isEnglish ? "Points calculated using: Base Points + (Views × Multiplier) + (Engagements × Multiplier)" : "คำนวณคะแนนโดยใช้: คะแนนพื้นฐาน + (ยอดดู × ตัวคูณ) + (การมีส่วนร่วม × ตัวคูณ)",
+      isEnglish ? "Campaign runs from August 1 - September 15, 2025" : "แคมเปญดำเนินการตั้งแต่ 1 สิงหาคม - 15 กันยายน 2025"
     ]
   }
-];
+  ];
 
-export default function Resources() {
-  const { t } = useLanguage();
-  
   // Function to get translated tool descriptions
   const getToolDescription = (toolName: string) => {
     switch (toolName) {

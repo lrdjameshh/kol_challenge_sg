@@ -123,13 +123,13 @@ export default function Home() {
             Week 1 • Current Challenge
           </Badge>
           
-          <h2 className="text-4xl font-bold text-hungryhub-dark mb-6">This Week's Challenge</h2>
+          <h2 className="text-4xl font-bold text-hungryhub-dark mb-6">{t('thisWeekChallenge')}</h2>
           
           <Card className="shadow-xl border-2 border-orange-200">
             <CardHeader>
               <CardTitle className="text-2xl text-orange-600">My Favorite Bite</CardTitle>
               <CardDescription className="text-lg">
-                Share a photo or short video of your favorite restaurant meal, highlighting what makes it special to you.
+                {t('challengeDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -201,7 +201,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Teams</span>
+                  <span className="text-gray-600 font-medium">{t('numberOfTeams')}</span>
                   <span className="text-hungryhub-dark font-semibold">
                     {teams?.length || 5} Departments
                   </span>

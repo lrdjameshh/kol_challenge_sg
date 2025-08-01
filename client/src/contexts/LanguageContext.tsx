@@ -143,6 +143,27 @@ const translations = {
     availableOnDevice: 'Available on your device',
     creatorResources: 'Creator Resources',
     
+    // Home page cards
+    campaignDuration: 'Campaign Duration',
+    numberOfTeams: 'Number of Teams',
+    thisWeekChallenge: "This Week's Challenge",
+    challengeDescription: 'Share a photo or short video of your favorite restaurant meal, highlighting what makes it special to you.',
+    
+    // Resources page tips
+    videoTips: [
+      'Keep videos between 15-60 seconds for optimal engagement',
+      'Add trending music or sounds to increase discoverability', 
+      'Include captions for accessibility and silent viewing',
+      'Show behind-the-scenes content like food preparation'
+    ],
+    pointsExplanation: [
+      'Base Points: Every qualifying post earns base points',
+      'Platform Multipliers: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
+      'Engagement Bonus: Additional points for likes, comments, shares, and saves',
+      'Challenge Bonus: Extra points for participating in weekly challenges',
+      'New Account Bonus: 50% bonus for posts from accounts created during campaign'
+    ],
+    
     // Authentication
     joinStaff: 'Join HungryHub Staff',
     createAccount: 'Create your advocacy platform account',
@@ -342,6 +363,27 @@ const translations = {
     notesAppDesc: 'แอปโน๊ตในตัวของโทรศัพท์ของคุณ สำหรับจดไอเดียเนื้อหาอย่างรวดเร็ว แฮชแท็ก และแรงบันดาลใจเมื่อคุณเดินทาง',
     availableOnDevice: 'พร้อมใช้งานบนอุปกรณ์ของคุณ',
     creatorResources: 'แหล่งข้อมูลสำหรับครีเอเตอร์',
+    
+    // Home page cards  
+    campaignDuration: 'ระยะเวลาแคมเปญ',
+    numberOfTeams: 'จำนวนทีม',
+    thisWeekChallenge: 'ความท้าทายสัปดาห์นี้',
+    challengeDescription: 'แบ่งปันภาพถ่ายหรือวิดีโอสั้นของอาหารร้านอาหารที่คุณชื่นชอบ โดยเน้นสิ่งที่ทำให้มันพิเศษสำหรับคุณ',
+    
+    // Resources page tips
+    videoTips: [
+      'เก็บวิดีโอไว้ระหว่าง 15-60 วินาทีเพื่อการมีส่วนร่วมที่เหมาะสม',
+      'เพิ่มเพลงหรือเสียงที่กำลังเป็นที่นิยมเพื่อเพิ่มการค้นพบ',
+      'รวมคำบรรยายเพื่อการเข้าถึงและการดูแบบไม่มีเสียง',
+      'แสดงเนื้อหาเบื้องหลังเช่นการเตรียมอาหาร'
+    ],
+    pointsExplanation: [
+      'คะแนนพื้นฐาน: ทุกโพสต์ที่มีคุณสมบัติจะได้รับคะแนนพื้นฐาน',
+      'ตัวคูณแพลตฟอร์ม: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
+      'โบนัสการมีส่วนร่วม: คะแนนเพิ่มเติมสำหรับการกด Like, Comment, Share และ Save',
+      'โบนัสความท้าทาย: คะแนนพิเศษสำหรับการเข้าร่วมความท้าทายรายสัปดาห์',
+      'โบนัสบัญชีใหม่: โบนัส 50% สำหรับโพสต์จากบัญชีที่สร้างระหว่างแคมเปญ'
+    ],
     
     // Authentication
     joinStaff: 'เข้าร่วมพนักงาน HungryHub',
