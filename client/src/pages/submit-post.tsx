@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
-import { Challenge, Post, SocialAccount } from "@shared/schema";
+import { Challenge, Post, SocialAccount, Department } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Plus } from "lucide-react";
@@ -75,6 +75,11 @@ export default function SubmitPost() {
   const { data: socialAccounts, isLoading: accountsLoading } = useQuery<SocialAccount[]>({
     queryKey: ["/api/social-accounts/team", user?.department],
     enabled: !!user?.department,
+  });
+
+  // Fetch departments from database
+  const { data: departments } = useQuery<Department[]>({
+    queryKey: ["/api/departments"],
   });
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -240,7 +245,13 @@ export default function SubmitPost() {
                     <FormItem>
                       <FormLabel>👤 {t('yourName')}</FormLabel>
                       <FormControl>
-                        <Input placeholder={t('enterFullName')} {...field} />
+                        <Input 
+                          {...field} 
+                          readOnly 
+                          disabled
+                          className="bg-gray-50 cursor-not-allowed"
+                          placeholder="Your name will be auto-filled" 
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -276,20 +287,15 @@ export default function SubmitPost() {
                   name="department"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>🏢 Department</FormLabel>
+                      <FormLabel>🏢 Team</FormLabel>
                       <FormControl>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select your department" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="PPT Team">PPT Team</SelectItem>
-                            <SelectItem value="Sales Team">Sales Team</SelectItem>
-                            <SelectItem value="Accounting and Ops Team">Accounting and Ops Team</SelectItem>
-                            <SelectItem value="Marketing Team">Marketing Team</SelectItem>
-                            <SelectItem value="Surasit & Mik (Founders)">Surasit & Mik (Founders)</SelectItem>
-                          </SelectContent>
-                        </Select>
+                        <Input 
+                          value={field.value} 
+                          readOnly 
+                          disabled
+                          className="bg-gray-50 cursor-not-allowed"
+                          placeholder="Your team will be auto-filled" 
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

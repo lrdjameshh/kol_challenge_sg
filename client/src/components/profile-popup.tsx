@@ -5,7 +5,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
-import { User, LogOut, Mail, Users } from "lucide-react";
+import { User, LogOut, Mail, Users, ExternalLink } from "lucide-react";
+import { Link } from "wouter";
 
 export default function ProfilePopup() {
   const { user, logout } = useAuth();
@@ -91,6 +92,17 @@ export default function ProfilePopup() {
           )}
 
           <div className="flex gap-2 pt-2">
+            <Link href="/profile">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="flex items-center gap-2 flex-1"
+                onClick={() => setIsOpen(false)}
+              >
+                <ExternalLink className="h-4 w-4" />
+                View Profile
+              </Button>
+            </Link>
             <Button 
               onClick={handleLogout}
               variant="outline" 
@@ -99,13 +111,6 @@ export default function ProfilePopup() {
             >
               <LogOut className="h-4 w-4" />
               Sign Out
-            </Button>
-            <Button 
-              onClick={() => setIsOpen(false)}
-              size="sm" 
-              className="flex-1"
-            >
-              Close
             </Button>
           </div>
         </div>

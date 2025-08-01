@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { registerUserSchema, type RegisterUser } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
+import { registerUserSchema, type RegisterUser, type Department } from "@shared/schema";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -32,6 +32,11 @@ export default function Register() {
   const { t } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
+
+  // Fetch departments from database
+  const { data: departments, isLoading: departmentsLoading } = useQuery<Department[]>({
+    queryKey: ["/api/departments"],
+  });
 
   const form = useForm<RegisterUser>({
     resolver: zodResolver(registerUserSchema),
@@ -59,7 +64,7 @@ export default function Register() {
   const handleUploadComplete = (result: UploadResult<Record<string, unknown>, Record<string, unknown>>) => {
     if (result.successful && result.successful.length > 0) {
       const uploadedFile = result.successful[0];
-      const imageUrl = uploadedFile.uploadURL;
+      const imageUrl = uploadedFile.uploadURL || "";
       setUploadedImageUrl(imageUrl);
       form.setValue("photo", imageUrl);
       toast({
@@ -200,11 +205,17 @@ export default function Register() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="PPT Team">PPT Team</SelectItem>
-                        <SelectItem value="Sales Team">Sales Team</SelectItem>
-                        <SelectItem value="Accounting and Ops Team">Accounting and Ops Team</SelectItem>
-                        <SelectItem value="Marketing Team">Marketing Team</SelectItem>
-                        <SelectItem value="Surasit & Mik (Founders)">Surasit & Mik (Founders)</SelectItem>
+                        {departmentsLoading ? (
+                          <SelectItem value="" disabled>Loading teams...</SelectItem>
+                        ) : departments && departments.length > 0 ? (
+                          departments.map((department) => (
+                            <SelectItem key={department.id} value={department.name}>
+                              {department.name}
+                            </SelectItem>
+                          ))
+                        ) : (
+                          <SelectItem value="" disabled>No teams available</SelectItem>
+                        )}
                       </SelectContent>
                     </Select>
                     <FormMessage />

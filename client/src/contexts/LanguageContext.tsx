@@ -218,6 +218,11 @@ const translations = {
     totalViews: 'Total Views',
     viewPost: 'View Post',
     
+    // Profile page
+    teamInformation: 'Team Information',
+    teamLeader: 'Team Leader',
+    teamMembers: 'Team Members',
+    
     // General
     loading: 'Loading...',
     points: 'points',
@@ -433,6 +438,15 @@ const translations = {
     teamLeaderboard: 'อันดับทีม',
     teamCompetitionNotice: 'การแข่งขันทีมเท่านั้น • 1 สิงหาคม - 15 กันยายน 2025 • 11 คนใน 5 ทีม',
     teamRankings: 'อันดับทีมและผู้ชนะรางวัล',
+    
+    // Profile page
+    teamInformation: 'ข้อมูลทีม',
+    teamLeader: 'หัวหน้าทีม',
+    teamMembers: 'สมาชิกทีม',
+    teamPosts: 'โพสต์ทีม',
+    totalPosts: 'โพสต์ทั้งหมด',
+    totalViews: 'ยอดดูทั้งหมด',
+    totalPoints: 'คะแนนทั้งหมด',
     distributedPrizes: 'รางวัลที่แจกและผู้ชนะ',
     latestContent: 'โพสต์เนื้อหาล่าสุด',
     viewDetails: 'ดูรายละเอียด',

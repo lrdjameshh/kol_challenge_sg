@@ -398,6 +398,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get department by name
+  app.get("/api/departments/by-name/:name", async (req, res) => {
+    try {
+      const name = req.params.name;
+      const department = await storage.getDepartmentByName(name);
+      
+      if (!department) {
+        res.status(404).json({ message: "Department not found" });
+        return;
+      }
+      
+      res.json(department);
+    } catch (error) {
+      console.error("Error fetching department by name:", error);
+      res.status(500).json({ message: "Failed to fetch department" });
+    }
+  });
+
+  // Get users by department
+  app.get("/api/users/by-department/:department", async (req, res) => {
+    try {
+      const department = req.params.department;
+      const departmentUsers = await db
+        .select()
+        .from(users)
+        .where(eq(users.department, department));
+      
+      res.json(departmentUsers);
+    } catch (error) {
+      console.error("Error fetching users by department:", error);
+      res.status(500).json({ message: "Failed to fetch users" });
+    }
+  });
+
+  // Get posts by department
+  app.get("/api/posts/by-department/:department", async (req, res) => {
+    try {
+      const department = req.params.department;
+      const departmentPosts = await db
+        .select()
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .where(eq(users.department, department))
+        .orderBy(desc(posts.createdAt));
+      
+      res.json(departmentPosts.map(row => row.posts));
+    } catch (error) {
+      console.error("Error fetching posts by department:", error);
+      res.status(500).json({ message: "Failed to fetch posts" });
+    }
+  });
+
   // Team details with posts
   app.get("/api/teams/:teamName/details", async (req, res) => {
     try {

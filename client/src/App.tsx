@@ -20,6 +20,7 @@ import AdminGuard from "@/components/admin-guard";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import VideoPosts from "@/pages/video-posts";
+import Profile from "@/pages/profile";
 import Header from "@/components/header";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -152,6 +153,14 @@ function Router() {
                 </AdminGuard>
               </main>
             </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+
+      <Route path="/profile">
+        {() => (
+          <ProtectedRoute>
+            <Profile />
           </ProtectedRoute>
         )}
       </Route>
