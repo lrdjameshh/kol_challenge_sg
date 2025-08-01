@@ -332,7 +332,9 @@ export class DatabaseStorage implements IStorage {
           totalPosts: 0,
           totalViews: 0,
           totalEarnings: 0,
-          memberCount: 0
+          memberCount: 0,
+          teamLeadId: null,
+          createdAt: null
         });
       }
       

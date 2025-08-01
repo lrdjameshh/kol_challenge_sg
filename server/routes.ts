@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, prizes, socialAccounts, users, posts, departments } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql } from "drizzle-orm";
@@ -349,7 +349,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/departments", async (req, res) => {
     try {
-      const { insertDepartmentSchema } = await import("@shared/schema");
       const departmentData = insertDepartmentSchema.parse(req.body);
       const department = await storage.createDepartment(departmentData);
       res.status(201).json(department);
@@ -391,7 +390,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Delete department
-      const { departments } = await import("@shared/schema");
       await db.delete(departments).where(eq(departments.id, id));
       res.json({ message: "Department deleted successfully" });
     } catch (error) {

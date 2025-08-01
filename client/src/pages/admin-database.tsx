@@ -570,14 +570,14 @@ export default function AdminDatabase() {
                   <div>
                     <Label htmlFor="teamLeadId">Team Lead (optional)</Label>
                     <Select 
-                      value={departmentCreateForm.watch("teamLeadId")?.toString() || ""} 
-                      onValueChange={(value) => departmentCreateForm.setValue("teamLeadId", value ? parseInt(value) : null)}
+                      value={departmentCreateForm.watch("teamLeadId")?.toString() || "none"} 
+                      onValueChange={(value) => departmentCreateForm.setValue("teamLeadId", value === "none" ? null : parseInt(value))}
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select team lead" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">No team lead</SelectItem>
+                        <SelectItem value="none">No team lead</SelectItem>
                         {users?.map((user) => (
                           <SelectItem key={user.id} value={user.id.toString()}>
                             {user.fullName} ({user.email})
@@ -681,14 +681,14 @@ export default function AdminDatabase() {
                   <div>
                     <Label htmlFor="edit-teamLeadId">Team Lead</Label>
                     <Select 
-                      value={departmentEditForm.watch("teamLeadId")?.toString() || ""} 
-                      onValueChange={(value) => departmentEditForm.setValue("teamLeadId", value ? parseInt(value) : null)}
+                      value={departmentEditForm.watch("teamLeadId")?.toString() || "none"} 
+                      onValueChange={(value) => departmentEditForm.setValue("teamLeadId", value === "none" ? null : parseInt(value))}
                     >
                       <SelectTrigger>
                         <SelectValue placeholder="Select team lead" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="">No team lead</SelectItem>
+                        <SelectItem value="none">No team lead</SelectItem>
                         {users?.map((user) => (
                           <SelectItem key={user.id} value={user.id.toString()}>
                             {user.fullName} ({user.email})
