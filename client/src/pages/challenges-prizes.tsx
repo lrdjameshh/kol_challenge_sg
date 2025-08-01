@@ -109,7 +109,7 @@ export default function ChallengesPrizes() {
     queryKey: ["/api/challenges"],
   });
 
-  const { data: weekChallenges } = useQuery({
+  const { data: weekChallenges } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/week", selectedWeek],
   });
 
@@ -341,7 +341,7 @@ export default function ChallengesPrizes() {
           ) : (
             <div className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
-                {weekChallenges?.map((challenge: any) => (
+                {(weekChallenges || []).map((challenge) => (
                   <Card key={challenge.id} className={`hover:shadow-lg transition-shadow border-2 ${
                     challenge.challengeType === 'primary' 
                       ? 'border-hungryhub-red/20' 
@@ -566,7 +566,7 @@ export default function ChallengesPrizes() {
                   </Card>
                 ))}
                 
-                {(!weekChallenges || weekChallenges.length === 0) && (
+                {(!weekChallenges || !Array.isArray(weekChallenges) || weekChallenges.length === 0) && (
                   <div className="col-span-full text-center py-12">
                     <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                     <h3 className="text-lg font-semibold text-gray-600 mb-2">
@@ -589,7 +589,7 @@ export default function ChallengesPrizes() {
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {posts
                       .filter((post: Post) => 
-                        weekChallenges?.some((challenge: any) => challenge.id === post.challengeId)
+                        (weekChallenges || []).some((challenge) => challenge.id === post.challengeId)
                       )
                       .slice(0, 6)
                       .map((post: Post) => (
@@ -610,17 +610,17 @@ export default function ChallengesPrizes() {
                                   {post.status}
                                 </Badge>
                               </div>
-                              {post.socialMediaUrl && (
+                              {post.postUrl && (
                                 <Button variant="ghost" size="sm" asChild>
-                                  <a href={post.socialMediaUrl} target="_blank" rel="noopener noreferrer">
+                                  <a href={post.postUrl} target="_blank" rel="noopener noreferrer">
                                     <ExternalLink className="h-4 w-4" />
                                   </a>
                                 </Button>
                               )}
                             </div>
-                            {post.description && (
+                            {post.customDescription && (
                               <p className="text-xs text-gray-600 line-clamp-2">
-                                {post.description}
+                                {post.customDescription}
                               </p>
                             )}
                             <div className="mt-2 text-xs text-gray-500">
@@ -631,7 +631,7 @@ export default function ChallengesPrizes() {
                       ))}
                   </div>
                   {posts.filter((post: Post) => 
-                    weekChallenges?.some((challenge: any) => challenge.id === post.challengeId)
+                    (weekChallenges || []).some((challenge) => challenge.id === post.challengeId)
                   ).length === 0 && (
                     <div className="text-center py-8 text-gray-500">
                       No posts submitted for this week's challenges yet.
@@ -856,7 +856,7 @@ export default function ChallengesPrizes() {
                                   <SelectValue placeholder="Choose user" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {users?.map((user) => (
+                                  {users?.filter(user => user.id != null && user.id !== undefined).map((user) => (
                                     <SelectItem key={user.id} value={user.id.toString()}>
                                       {user.fullName} ({user.department})
                                     </SelectItem>

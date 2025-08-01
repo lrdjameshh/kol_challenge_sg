@@ -285,7 +285,7 @@ export default function Prizes() {
                                   <SelectValue placeholder="Choose user" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {users?.map((user) => (
+                                  {users?.filter(user => user.id != null && user.id !== undefined).map((user) => (
                                     <SelectItem key={user.id} value={user.id.toString()}>
                                       {user.fullName} ({user.department})
                                     </SelectItem>
@@ -306,7 +306,7 @@ export default function Prizes() {
                                   <SelectValue placeholder="Choose team" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {teams?.map((team) => (
+                                  {teams?.filter(team => team.id != null && team.id !== undefined).map((team) => (
                                     <SelectItem key={team.id} value={team.id.toString()}>
                                       {team.name} ({team.memberCount} members)
                                     </SelectItem>

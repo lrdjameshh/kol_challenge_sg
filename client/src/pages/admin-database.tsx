@@ -578,7 +578,7 @@ export default function AdminDatabase() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="none">No team lead</SelectItem>
-                        {users?.map((user) => (
+                        {users?.filter(user => user.id != null && user.id !== undefined).map((user) => (
                           <SelectItem key={user.id} value={user.id.toString()}>
                             {user.fullName} ({user.email})
                           </SelectItem>
@@ -689,7 +689,7 @@ export default function AdminDatabase() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="none">No team lead</SelectItem>
-                        {users?.map((user) => (
+                        {users?.filter(user => user.id != null && user.id !== undefined).map((user) => (
                           <SelectItem key={user.id} value={user.id.toString()}>
                             {user.fullName} ({user.email})
                           </SelectItem>

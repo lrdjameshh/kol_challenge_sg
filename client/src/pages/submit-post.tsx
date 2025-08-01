@@ -316,7 +316,7 @@ export default function SubmitPost() {
                             <SelectValue placeholder={accountsLoading ? "Loading accounts..." : "Select an account"} />
                           </SelectTrigger>
                           <SelectContent>
-                            {socialAccounts?.map((account) => (
+                            {socialAccounts?.filter(account => account.id != null && account.id !== undefined).map((account) => (
                               <SelectItem key={account.id} value={account.id.toString()}>
                                 <div className="flex items-center gap-2">
                                   <span className="capitalize">{account.platform}</span>
@@ -503,7 +503,7 @@ export default function SubmitPost() {
                                   <SelectValue placeholder="Select a challenge" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {challenges?.map((challenge) => (
+                                  {challenges?.filter(challenge => challenge.id != null && challenge.id !== undefined).map((challenge) => (
                                     <SelectItem key={challenge.id} value={challenge.id.toString()}>
                                       {challenge.name}
                                     </SelectItem>
