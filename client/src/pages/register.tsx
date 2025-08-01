@@ -206,7 +206,7 @@ export default function Register() {
                       </FormControl>
                       <SelectContent>
                         {departmentsLoading ? (
-                          <SelectItem value="" disabled>Loading teams...</SelectItem>
+                          <SelectItem value="loading" disabled>Loading teams...</SelectItem>
                         ) : departments && departments.length > 0 ? (
                           departments.map((department) => (
                             <SelectItem key={department.id} value={department.name}>
@@ -214,7 +214,7 @@ export default function Register() {
                             </SelectItem>
                           ))
                         ) : (
-                          <SelectItem value="" disabled>No teams available</SelectItem>
+                          <SelectItem value="no-teams" disabled>No teams available</SelectItem>
                         )}
                       </SelectContent>
                     </Select>
