@@ -37,21 +37,7 @@ interface ChallengeLeaderboard {
   }>;
 }
 
-const VALUE_COLORS = {
-  "Very High": "bg-purple-100 text-purple-800 border-purple-300",
-  "High": "bg-red-100 text-red-800 border-red-300",
-  "Medium": "bg-orange-100 text-orange-800 border-orange-300",
-  "Low": "bg-green-100 text-green-800 border-green-300",
-  "Very Low": "bg-gray-100 text-gray-800 border-gray-300"
-};
 
-const VALUE_ICONS = {
-  "Very High": "🏆",
-  "High": "🥇",
-  "Medium": "🥈",
-  "Low": "🥉",
-  "Very Low": "🎖️"
-};
 
 // Helper function to check if a week's challenges should be visible
 function isWeekVisible(week: number): boolean {
@@ -664,9 +650,6 @@ export default function ChallengesPrizes() {
                 <Card key={prize.id} className="border-gray-200">
                   <CardContent className="pt-4">
                     <div className="flex items-center justify-between mb-2">
-                      <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
-                        {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
-                      </Badge>
                       {prize.isDistributed ? (
                         <CheckCircle className="h-4 w-4 text-green-500" />
                       ) : (
@@ -716,9 +699,6 @@ export default function ChallengesPrizes() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <CardTitle className="text-lg leading-tight mb-2">{prize.name}</CardTitle>
-                      <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
-                        {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
-                      </Badge>
                     </div>
                     <div className="flex items-center gap-2">
                       {prize.isDistributed ? (
@@ -822,9 +802,6 @@ export default function ChallengesPrizes() {
                       <div className="flex-1">
                         <CardTitle className="text-base leading-tight mb-2">{prize.name}</CardTitle>
                         <div className="flex items-center gap-2">
-                          <Badge className={`${VALUE_COLORS[prize.value as keyof typeof VALUE_COLORS]} text-xs`}>
-                            {VALUE_ICONS[prize.value as keyof typeof VALUE_ICONS]} {prize.value}
-                          </Badge>
                           {prize.distributionWeek && (
                             <Badge variant="outline" className="text-xs">
                               Week {prize.distributionWeek}
