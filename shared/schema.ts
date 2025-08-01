@@ -66,10 +66,12 @@ export const posts = pgTable("posts", {
 export const departments = pgTable("departments", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  teamLeadId: integer("team_lead_id").references(() => users.id),
   totalPosts: integer("total_posts").notNull().default(0),
   totalViews: integer("total_views").notNull().default(0),
   totalEarnings: integer("total_earnings").notNull().default(0),
   memberCount: integer("member_count").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
 export const pointsSystem = pgTable("points_system", {
@@ -137,6 +139,7 @@ export const insertDepartmentSchema = createInsertSchema(departments).omit({
   totalViews: true,
   totalEarnings: true,
   memberCount: true,
+  createdAt: true,
 });
 
 export const socialAccounts = pgTable("social_accounts", {
@@ -168,9 +171,13 @@ export type SocialAccount = typeof socialAccounts.$inferSelect;
 export type InsertSocialAccount = z.infer<typeof insertSocialAccountSchema>;
 
 // Relations
-export const usersRelations = relations(users, ({ many }) => ({
+export const usersRelations = relations(users, ({ many, one }) => ({
   sessions: many(sessions),
   posts: many(posts),
+  leadingDepartment: one(departments, {
+    fields: [users.id],
+    references: [departments.teamLeadId],
+  }),
 }));
 
 export const sessionsRelations = relations(sessions, ({ one }) => ({
@@ -193,6 +200,14 @@ export const postsRelations = relations(posts, ({ one }) => ({
 
 export const challengesRelations = relations(challenges, ({ many }) => ({
   posts: many(posts),
+}));
+
+export const departmentsRelations = relations(departments, ({ one, many }) => ({
+  teamLead: one(users, {
+    fields: [departments.teamLeadId],
+    references: [users.id],
+  }),
+  members: many(users),
 }));
 
 export type InsertUser = z.infer<typeof insertUserSchema>;

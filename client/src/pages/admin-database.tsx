@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Trash2, Edit, Plus, Database, Gift, Users, Trophy } from "lucide-react";
+import { Trash2, Edit, Plus, Database, Gift, Users, Trophy, Building2 } from "lucide-react";
 import { Prize, User, Department } from "@shared/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,7 +22,13 @@ const prizeFormSchema = z.object({
   howToWin: z.string().min(1, "How to win description is required"),
 });
 
+const departmentFormSchema = z.object({
+  name: z.string().min(1, "Department name is required"),
+  teamLeadId: z.number().nullable(),
+});
+
 type PrizeFormData = z.infer<typeof prizeFormSchema>;
+type DepartmentFormData = z.infer<typeof departmentFormSchema>;
 
 interface TeamLeaderboard {
   teamName: string;
@@ -38,6 +44,11 @@ interface DistributionFormData {
   notes: string;
 }
 
+interface DepartmentWithLead extends Department {
+  teamLeadName?: string;
+  teamLeadEmail?: string;
+}
+
 export default function AdminDatabase() {
   const [createPrizeDialog, setCreatePrizeDialog] = useState(false);
   const [editPrizeDialog, setEditPrizeDialog] = useState<Prize | null>(null);
@@ -45,6 +56,11 @@ export default function AdminDatabase() {
   const [distributionDialog, setDistributionDialog] = useState<Prize | null>(null);
   const [selectedWinnerTeam, setSelectedWinnerTeam] = useState<string>("");
   const [distributionNotes, setDistributionNotes] = useState<string>("");
+  
+  // Department management state
+  const [createDepartmentDialog, setCreateDepartmentDialog] = useState(false);
+  const [editDepartmentDialog, setEditDepartmentDialog] = useState<DepartmentWithLead | null>(null);
+  const [deleteDepartmentDialog, setDeleteDepartmentDialog] = useState<DepartmentWithLead | null>(null);
 
   const queryClient = useQueryClient();
 
@@ -58,6 +74,10 @@ export default function AdminDatabase() {
 
   const { data: teams } = useQuery<TeamLeaderboard[]>({
     queryKey: ["/api/leaderboard/team"],
+  });
+
+  const { data: departments, isLoading: departmentsLoading } = useQuery<DepartmentWithLead[]>({
+    queryKey: ["/api/departments"],
   });
 
   const createPrizeMutation = useMutation({
@@ -150,13 +170,59 @@ export default function AdminDatabase() {
       setDistributionDialog(null);
       setSelectedWinnerTeam("");
       setDistributionNotes("");
-      alert("Prize distributed successfully!");
     },
-    onError: (error) => {
-      alert(`Failed to distribute prize: ${error.message}`);
-    }
   });
 
+  // Department mutations
+  const createDepartmentMutation = useMutation({
+    mutationFn: async (departmentData: DepartmentFormData) => {
+      const response = await fetch("/api/departments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(departmentData),
+      });
+      if (!response.ok) throw new Error("Failed to create department");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/departments"] });
+      setCreateDepartmentDialog(false);
+      departmentCreateForm.reset();
+    },
+  });
+
+  const updateDepartmentMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: Partial<DepartmentFormData> }) => {
+      const response = await fetch(`/api/departments/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) throw new Error("Failed to update department");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/departments"] });
+      setEditDepartmentDialog(null);
+      departmentEditForm.reset();
+    },
+  });
+
+  const deleteDepartmentMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await fetch(`/api/departments/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) throw new Error("Failed to delete department");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/departments"] });
+      setDeleteDepartmentDialog(null);
+    },
+  });
+
+  // Forms
   const createForm = useForm<PrizeFormData>({
     resolver: zodResolver(prizeFormSchema),
     defaultValues: {
@@ -169,6 +235,28 @@ export default function AdminDatabase() {
 
   const editForm = useForm<PrizeFormData>({
     resolver: zodResolver(prizeFormSchema),
+    defaultValues: {
+      name: "",
+      value: "Medium", 
+      distributionWeek: null,
+      howToWin: "",
+    },
+  });
+
+  const departmentCreateForm = useForm<DepartmentFormData>({
+    resolver: zodResolver(departmentFormSchema),
+    defaultValues: {
+      name: "",
+      teamLeadId: null,
+    },
+  });
+
+  const departmentEditForm = useForm<DepartmentFormData>({
+    resolver: zodResolver(departmentFormSchema),
+    defaultValues: {
+      name: "",
+      teamLeadId: null,
+    },
   });
 
   const handleCreatePrize = (data: PrizeFormData) => {
@@ -211,6 +299,32 @@ export default function AdminDatabase() {
       prizeId: distributionDialog.id,
       winnerTeamId: selectedWinnerTeam,
       notes: distributionNotes || undefined
+    });
+  };
+
+  // Department handlers
+  const handleCreateDepartment = (data: DepartmentFormData) => {
+    createDepartmentMutation.mutate(data);
+  };
+
+  const handleEditDepartment = (data: DepartmentFormData) => {
+    if (!editDepartmentDialog) return;
+    updateDepartmentMutation.mutate({
+      id: editDepartmentDialog.id,
+      data,
+    });
+  };
+
+  const handleDeleteDepartment = () => {
+    if (!deleteDepartmentDialog) return;
+    deleteDepartmentMutation.mutate(deleteDepartmentDialog.id);
+  };
+
+  const handleEditDepartmentClick = (department: DepartmentWithLead) => {
+    setEditDepartmentDialog(department);
+    departmentEditForm.reset({
+      name: department.name,
+      teamLeadId: department.teamLeadId || null,
     });
   };
 
@@ -257,8 +371,9 @@ export default function AdminDatabase() {
       </div>
 
       <Tabs defaultValue="prizes" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="prizes">Prize Management</TabsTrigger>
+          <TabsTrigger value="departments">Department Management</TabsTrigger>
           <TabsTrigger value="distribute">Distribute Rewards</TabsTrigger>
           <TabsTrigger value="stats">Database Stats</TabsTrigger>
           <TabsTrigger value="import">Import/Export</TabsTrigger>
@@ -422,6 +537,212 @@ export default function AdminDatabase() {
               </Card>
             ))}
           </div>
+        </TabsContent>
+
+        {/* Department Management Tab */}
+        <TabsContent value="departments" className="space-y-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold text-hungryhub-dark">Department Management</h2>
+            <Dialog open={createDepartmentDialog} onOpenChange={setCreateDepartmentDialog}>
+              <DialogTrigger asChild>
+                <Button className="bg-hungryhub-red hover:bg-red-700">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add New Department
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Create New Department</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={departmentCreateForm.handleSubmit(handleCreateDepartment)} className="space-y-4">
+                  <div>
+                    <Label htmlFor="name">Department Name</Label>
+                    <Input
+                      id="name"
+                      {...departmentCreateForm.register("name")}
+                      placeholder="Enter department name..."
+                    />
+                    {departmentCreateForm.formState.errors.name && (
+                      <p className="text-sm text-red-600">{departmentCreateForm.formState.errors.name.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="teamLeadId">Team Lead (optional)</Label>
+                    <Select 
+                      value={departmentCreateForm.watch("teamLeadId")?.toString() || ""} 
+                      onValueChange={(value) => departmentCreateForm.setValue("teamLeadId", value ? parseInt(value) : null)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select team lead" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="">No team lead</SelectItem>
+                        {users?.map((user) => (
+                          <SelectItem key={user.id} value={user.id.toString()}>
+                            {user.fullName} ({user.email})
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button 
+                      type="submit" 
+                      disabled={createDepartmentMutation.isPending}
+                      className="flex-1"
+                    >
+                      {createDepartmentMutation.isPending ? "Creating..." : "Create Department"}
+                    </Button>
+                    <Button type="button" variant="outline" onClick={() => setCreateDepartmentDialog(false)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          {/* Departments Table */}
+          <div className="grid gap-4">
+            {departments?.map((department) => (
+              <Card key={department.id} className="hover:shadow-md transition-shadow">
+                <CardContent className="pt-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3 mb-2">
+                        <Building2 className="h-5 w-5 text-hungryhub-red" />
+                        <h4 className="font-semibold text-lg">{department.name}</h4>
+                        {department.teamLeadName && (
+                          <Badge variant="outline">
+                            Lead: {department.teamLeadName}
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <p>Members: {department.memberCount} • Posts: {department.totalPosts}</p>
+                        <p>Views: {department.totalViews.toLocaleString()} • Earnings: {department.totalEarnings.toLocaleString()} points</p>
+                        {department.teamLeadEmail && (
+                          <p>Team Lead Email: {department.teamLeadEmail}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex gap-2 ml-4">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleEditDepartmentClick(department)}
+                      >
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setDeleteDepartmentDialog(department)}
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+            {(!departments || departments.length === 0) && (
+              <Card>
+                <CardContent className="text-center py-8">
+                  <p className="text-gray-500">No departments found. Create your first department to get started.</p>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* Edit Department Dialog */}
+          <Dialog open={!!editDepartmentDialog} onOpenChange={() => setEditDepartmentDialog(null)}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Edit Department</DialogTitle>
+              </DialogHeader>
+              {editDepartmentDialog && (
+                <form onSubmit={departmentEditForm.handleSubmit(handleEditDepartment)} className="space-y-4">
+                  <div>
+                    <Label htmlFor="edit-name">Department Name</Label>
+                    <Input
+                      id="edit-name"
+                      {...departmentEditForm.register("name")}
+                      placeholder="Enter department name..."
+                    />
+                    {departmentEditForm.formState.errors.name && (
+                      <p className="text-sm text-red-600">{departmentEditForm.formState.errors.name.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="edit-teamLeadId">Team Lead</Label>
+                    <Select 
+                      value={departmentEditForm.watch("teamLeadId")?.toString() || ""} 
+                      onValueChange={(value) => departmentEditForm.setValue("teamLeadId", value ? parseInt(value) : null)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select team lead" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="">No team lead</SelectItem>
+                        {users?.map((user) => (
+                          <SelectItem key={user.id} value={user.id.toString()}>
+                            {user.fullName} ({user.email})
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <Button 
+                      type="submit" 
+                      disabled={updateDepartmentMutation.isPending}
+                      className="flex-1"
+                    >
+                      {updateDepartmentMutation.isPending ? "Updating..." : "Update Department"}
+                    </Button>
+                    <Button type="button" variant="outline" onClick={() => setEditDepartmentDialog(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </form>
+              )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Delete Department Dialog */}
+          <Dialog open={!!deleteDepartmentDialog} onOpenChange={() => setDeleteDepartmentDialog(null)}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Delete Department</DialogTitle>
+              </DialogHeader>
+              {deleteDepartmentDialog && (
+                <div className="space-y-4">
+                  <p>Are you sure you want to delete the department "{deleteDepartmentDialog.name}"?</p>
+                  <p className="text-sm text-red-600">This action cannot be undone.</p>
+                  
+                  <div className="flex gap-2">
+                    <Button 
+                      onClick={handleDeleteDepartment}
+                      disabled={deleteDepartmentMutation.isPending}
+                      variant="destructive"
+                      className="flex-1"
+                    >
+                      {deleteDepartmentMutation.isPending ? "Deleting..." : "Delete Department"}
+                    </Button>
+                    <Button variant="outline" onClick={() => setDeleteDepartmentDialog(null)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         </TabsContent>
 
         {/* Distribute Rewards Tab */}

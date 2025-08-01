@@ -293,9 +293,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Departments
   app.get("/api/departments", async (req, res) => {
     try {
-      const departments = await storage.getAllDepartments();
-      res.json(departments);
+      const departmentsList = await db
+        .select({
+          id: departments.id,
+          name: departments.name,
+          teamLeadId: departments.teamLeadId,
+          teamLeadName: users.fullName,
+          teamLeadEmail: users.email,
+          totalPosts: departments.totalPosts,
+          totalViews: departments.totalViews,
+          totalEarnings: departments.totalEarnings,
+          memberCount: departments.memberCount,
+          createdAt: departments.createdAt,
+        })
+        .from(departments)
+        .leftJoin(users, eq(departments.teamLeadId, users.id));
+      
+      res.json(departmentsList);
     } catch (error) {
+      console.error("Error fetching departments:", error);
       res.status(500).json({ message: "Failed to fetch departments" });
     }
   });
@@ -303,14 +319,84 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/departments/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const department = await storage.getDepartment(id);
+      const [department] = await db
+        .select({
+          id: departments.id,
+          name: departments.name,
+          teamLeadId: departments.teamLeadId,
+          teamLeadName: users.fullName,
+          teamLeadEmail: users.email,
+          totalPosts: departments.totalPosts,
+          totalViews: departments.totalViews,
+          totalEarnings: departments.totalEarnings,
+          memberCount: departments.memberCount,
+          createdAt: departments.createdAt,
+        })
+        .from(departments)
+        .leftJoin(users, eq(departments.teamLeadId, users.id))
+        .where(eq(departments.id, id));
+      
       if (!department) {
         res.status(404).json({ message: "Department not found" });
         return;
       }
       res.json(department);
     } catch (error) {
+      console.error("Error fetching department:", error);
       res.status(500).json({ message: "Failed to fetch department" });
+    }
+  });
+
+  app.post("/api/departments", async (req, res) => {
+    try {
+      const { insertDepartmentSchema } = await import("@shared/schema");
+      const departmentData = insertDepartmentSchema.parse(req.body);
+      const department = await storage.createDepartment(departmentData);
+      res.status(201).json(department);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid department data", errors: error.errors });
+      } else {
+        console.error("Error creating department:", error);
+        res.status(500).json({ message: "Failed to create department" });
+      }
+    }
+  });
+
+  app.patch("/api/departments/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updates = req.body;
+      const department = await storage.updateDepartment(id, updates);
+      res.json(department);
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("not found")) {
+        res.status(404).json({ message: error.message });
+      } else {
+        console.error("Error updating department:", error);
+        res.status(500).json({ message: "Failed to update department" });
+      }
+    }
+  });
+
+  app.delete("/api/departments/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      
+      // Check if department exists
+      const department = await storage.getDepartment(id);
+      if (!department) {
+        res.status(404).json({ message: "Department not found" });
+        return;
+      }
+      
+      // Delete department
+      const { departments } = await import("@shared/schema");
+      await db.delete(departments).where(eq(departments.id, id));
+      res.json({ message: "Department deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting department:", error);
+      res.status(500).json({ message: "Failed to delete department" });
     }
   });
 
@@ -387,7 +473,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
         .where(eq(posts.challengeId, challengeId))
-        .orderBy(posts.points.desc());
+        .orderBy(desc(posts.points));
 
       // Calculate leaderboard by department for this challenge
       const departmentStats = await db
