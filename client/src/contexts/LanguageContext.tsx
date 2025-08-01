@@ -123,7 +123,8 @@ const translations = {
     teamCompetitionRules: 'Team Competition Rules',
     
     // Tools Descriptions (English)
-    hungryhubAssetsDesc: 'Official HungryHub restaurant photos and videos collection. High-quality assets of restaurant partners, food photography, and dining experiences.',
+    hungryhubImagesDesc: 'Official HungryHub restaurant photos collection. High-quality images of restaurant partners, food photography, and dining experiences organized in a comprehensive spreadsheet.',
+    hungryhubVideosDesc: 'Official HungryHub restaurant videos collection. High-quality video assets of restaurant partners, food preparation, and dining experiences.',
     hungryhubBrandingDesc: 'Complete HungryHub brand guidelines, logos, color palettes, fonts, and visual identity elements for consistent brand representation.',
     capcutDesc: 'Professional video editing app with templates, effects, and easy-to-use features perfect for TikTok and Instagram content.',
     inshotDesc: 'Simple yet powerful video editor for quick social media content creation with music, text, and filters.',
@@ -352,7 +353,8 @@ const translations = {
     teamCompetitionRules: 'กฎการแข่งขันทีม',
     
     // Tools Descriptions (Thai)
-    hungryhubAssetsDesc: 'คอลเลกชันภาพและวิดีโอร้านอาหาร HungryHub อย่างเป็นทางการ ภาพคุณภาพสูงของพันธมิตรร้านอาหาร การถ่ายภาพอาหาร และประสบการณ์การรับประทานอาหาร',
+    hungryhubImagesDesc: 'คอลเลกชันภาพร้านอาหาร HungryHub อย่างเป็นทางการ ภาพคุณภาพสูงของพันธมิตรร้านอาหาร การถ่ายภาพอาหาร และประสบการณ์การรับประทานอาหารที่จัดไว้ในสเปรดชีตที่ครอบคลุม',
+    hungryhubVideosDesc: 'คอลเลกชันวิดีโอร้านอาหาร HungryHub อย่างเป็นทางการ วิดีโอคุณภาพสูงของพันธมิตรร้านอาหาร การเตรียมอาหาร และประสบการณ์การรับประทานอาหาร',
     hungryhubBrandingDesc: 'แนวทางแบรนด์ HungryHub ที่สมบูรณ์ โลโก้ โทนสี ฟอนต์ และองค์ประกอบอัตลักษณ์ทางภาพเพื่อการนำเสนอแบรนด์ที่สอดคล้องกัน',
     capcutDesc: 'แอปแก้ไขวิดีโอระดับมืออาชีพ พร้อมเทมเพลต เอฟเฟกต์ และฟีเจอร์ที่ใช้งานง่าย เหมาะสำหรับเนื้อหา TikTok และ Instagram',
     inshotDesc: 'โปรแกรมแก้ไขวิดีโอที่เรียบง่ายแต่ทรงพลัง สำหรับสร้างเนื้อหาโซเชียลมีเดียอย่างรวดเร็วพร้อมดนตรี ข้อความ และฟิลเตอร์',

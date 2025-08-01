@@ -7,12 +7,21 @@ import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, Messa
 
 const creationTools = [
   {
-    name: "Hungry Hub Restaurant Images & Videos",
-    category: "Brand Assets",
-    description: "Official HungryHub restaurant photos and videos collection. High-quality assets of restaurant partners, food photography, and dining experiences.",
+    name: "Hungry Hub Restaurant Images",
+    category: "Brand Assets", 
+    description: "Official HungryHub restaurant photos collection. High-quality images of restaurant partners, food photography, and dining experiences organized in a comprehensive spreadsheet.",
     icon: FolderOpen,
-    platform: "Google Drive",
+    platform: "Google Sheets",
     bestFor: ["Restaurant Photos", "Food Photography", "Marketing Assets", "Brand Content"],
+    link: "https://docs.google.com/spreadsheets/d/1qYfcCwEjHLi4_mAOeNaQaAoXr95yK_1e9GooHYu66zY/edit?gid=0#gid=0"
+  },
+  {
+    name: "Hungry Hub Restaurant Videos",
+    category: "Brand Assets",
+    description: "Official HungryHub restaurant videos collection. High-quality video assets of restaurant partners, food preparation, and dining experiences.",
+    icon: Video,
+    platform: "Google Drive", 
+    bestFor: ["Restaurant Videos", "Food Preparation", "Marketing Videos", "Brand Content"],
     link: "https://drive.google.com/drive/u/0/folders/1RL7-Pa-_fTLRVFuAKSnvvu6mwnbmwcpm"
   },
   {
@@ -226,8 +235,10 @@ export default function Resources() {
   // Function to get translated tool descriptions
   const getToolDescription = (toolName: string) => {
     switch (toolName) {
-      case "Hungry Hub Restaurant Images & Videos":
-        return t('hungryhubAssetsDesc');
+      case "Hungry Hub Restaurant Images":
+        return t('hungryhubImagesDesc');
+      case "Hungry Hub Restaurant Videos":
+        return t('hungryhubVideosDesc');
       case "Hungry Hub Branding":
         return t('hungryhubBrandingDesc');
       case "CapCut":
@@ -261,7 +272,7 @@ export default function Resources() {
       case "Notes App":
         return t('notesAppDesc');
       default:
-        return tool.description; // fallback to original description
+        return toolName; // fallback to tool name
     }
   };
   return (
