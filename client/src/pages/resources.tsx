@@ -140,7 +140,7 @@ export default function Resources() {
   const { t, isEnglish } = useLanguage();
 
   const totalTools = creationTools.filter(tool => tool.link).length;
-  const creationToolsWithShortcuts = [...creationTools.filter(tool => tool.link), ...shortcutTools];
+  const creationToolsWithShortcuts = creationTools.filter(tool => tool.link);
   const totalToolsIncludingShortcuts = creationToolsWithShortcuts.length;
 
   // Define bestPractices inside component to access translation functions

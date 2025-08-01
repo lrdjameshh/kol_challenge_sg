@@ -91,10 +91,10 @@ export default function Home() {
                   <Users className="h-6 w-6 text-red-600" />
                 </div>
                 <CardTitle className="text-2xl">5 Teams</CardTitle>
-                <CardDescription>Departmental Competition</CardDescription>
+                <CardDescription>{t('departmentalCompetition')}</CardDescription>
               </CardHeader>
               <CardContent className="text-center">
-                <p className="text-gray-600">Cross-department collaboration and friendly rivalry</p>
+                <p className="text-gray-600">{t('crossDepartmentCollaboration')}</p>
               </CardContent>
             </Card>
 

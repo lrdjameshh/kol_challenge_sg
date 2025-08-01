@@ -228,7 +228,10 @@ const translations = {
     week: 'Week',
     allChallengesComplete: 'All Current Challenges Complete!',
     challengesCompleteDesc: 'Congratulations! All challenges for the current weeks have been completed and prizes have been distributed.',
-    checkBackSoon: 'Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.'
+    checkBackSoon: 'Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.',
+    departmentalCompetition: 'Departmental Competition',
+    crossDepartmentCollaboration: 'Cross-department collaboration and friendly rivalry',
+    selectSocialAccountText: 'Select the social media account you\'ll use for this post. Campaign accounts get 1.5x bonus points!'
   },
   th: {
     // Navigation & General
@@ -449,7 +452,10 @@ const translations = {
     week: 'สัปดาห์',
     allChallengesComplete: 'ภารกิจปัจจุบันเสร็จสิ้นแล้ว!',
     challengesCompleteDesc: 'ยินดีด้วย! ภารกิจทั้งหมดสำหรับสัปดาห์ปัจจุบันได้เสร็จสิ้นแล้วและรางวัลได้ถูกแจกแล้ว',
-    checkBackSoon: 'กลับมาดูอีกครั้งเร็วๆ นี้สำหรับภารกิจรายสัปดาห์ใหม่ หรือสร้างเนื้อหาที่กำหนดเองโดยใช้ตัวเลือก "สร้างเอง" เมื่อพร้อมใช้งาน'
+    checkBackSoon: 'กลับมาดูอีกครั้งเร็วๆ นี้สำหรับภารกิจรายสัปดาห์ใหม่ หรือสร้างเนื้อหาที่กำหนดเองโดยใช้ตัวเลือก "สร้างเอง" เมื่อพร้อมใช้งาน',
+    departmentalCompetition: 'การแข่งขันแผนก',
+    crossDepartmentCollaboration: 'การทำงานร่วมกันข้ามแผนกและการแข่งขันที่เป็นมิตร',
+    selectSocialAccountText: 'เลือกบัญชีโซเชียลมีเดียที่คุณจะใช้สำหรับโพสต์นี้ บัญชีแคมเปญได้รับคะแนนโบนัส 1.5 เท่า!'
   }
 };
 

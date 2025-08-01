@@ -446,7 +446,7 @@ export default function SubmitPost() {
                       </Dialog>
                     </div>
                     <p className="text-sm text-gray-500">
-                      Select the social media account you'll use for this post. Campaign accounts get 1.5x bonus points!
+                      {t('selectSocialAccountText')}
                     </p>
                     <FormMessage />
                   </FormItem>
