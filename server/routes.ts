@@ -214,6 +214,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Video posts feed for mobile interface
+  app.get("/api/posts/video-feed", async (req, res) => {
+    try {
+      const videoPosts = await db
+        .select()
+        .from(posts)
+        .where(sql`${posts.contentType} = 'video' OR ${posts.platform} = 'TikTok'`)
+        .orderBy(desc(posts.createdAt));
+      
+      res.json(videoPosts);
+    } catch (error) {
+      console.error("Error fetching video posts:", error);
+      res.status(500).json({ message: "Failed to fetch video posts" });
+    }
+  });
+
   app.post("/api/posts", async (req, res) => {
     try {
       const postData = insertPostSchema.parse(req.body);

@@ -116,42 +116,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Current Week Highlight */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <Badge className="mb-6 bg-orange-100 text-orange-700 border-orange-300">
-            Week 1 • Current Challenge
-          </Badge>
-          
-          <h2 className="text-4xl font-bold text-hungryhub-dark mb-6">{t('thisWeekChallenge')}</h2>
-          
-          <Card className="shadow-xl border-2 border-orange-200">
-            <CardHeader>
-              <CardTitle className="text-2xl text-orange-600">My Favorite Bite</CardTitle>
-              <CardDescription className="text-lg">
-                {t('challengeDescription')}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex flex-wrap justify-center gap-2">
-                <Badge className="bg-black text-white">TikTok</Badge>
-                <Badge className="bg-yellow-100 text-yellow-800">Lemon8</Badge>
-                <Badge className="bg-pink-100 text-pink-800">Instagram</Badge>
-              </div>
-              
-              <div className="flex flex-wrap justify-center gap-2">
-                <Badge variant="outline">#HungryHubs</Badge>
-                <Badge variant="outline">#MyFavoriteBite</Badge>
-                <Badge variant="outline">#BeyondTheBuffet</Badge>
-              </div>
-              
-              <Button asChild size="lg" className="mt-6 bg-orange-500 hover:bg-orange-600">
-                <Link href="/challenges">View All Challenges</Link>
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+
 
       {/* Campaign Timeline & Participation Details */}
       <section className="py-20 px-6 bg-gray-50">

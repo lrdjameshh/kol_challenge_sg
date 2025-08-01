@@ -19,6 +19,7 @@ import AdminDatabase from "@/pages/admin-database";
 import AdminGuard from "@/components/admin-guard";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+import VideoPosts from "@/pages/video-posts";
 import Header from "@/components/header";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -128,6 +129,14 @@ function Router() {
                 <ChallengesPrizes />
               </main>
             </div>
+          </ProtectedRoute>
+        )}
+      </Route>
+
+      <Route path="/videos">
+        {() => (
+          <ProtectedRoute>
+            <VideoPosts />
           </ProtectedRoute>
         )}
       </Route>
