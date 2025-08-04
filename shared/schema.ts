@@ -71,6 +71,7 @@ export const departments = pgTable("departments", {
   totalViews: integer("total_views").notNull().default(0),
   totalEarnings: integer("total_earnings").notNull().default(0),
   memberCount: integer("member_count").notNull().default(0),
+  trackingLink: text("tracking_link"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

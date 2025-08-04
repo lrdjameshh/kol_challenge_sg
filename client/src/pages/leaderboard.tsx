@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft } from "lucide-react";
+import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link } from "lucide-react";
 import { Department, Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -66,7 +66,16 @@ export default function Leaderboard() {
     select: (data: any[]) => data.filter(prize => prize.isDistributed)
   });
 
-  if (teamLoading || postsLoading || prizesLoading) {
+  // Fetch departments with tracking links
+  const { data: departments, isLoading: departmentsLoading } = useQuery<Department[]>({
+    queryKey: ["/api/departments"],
+  });
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+  };
+
+  if (teamLoading || postsLoading || prizesLoading || departmentsLoading) {
     return (
       <div className="animate-fade-in">
         <div className="animate-pulse space-y-6">
@@ -282,6 +291,55 @@ export default function Leaderboard() {
                 </div>
               </div>
             )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Team Tracking Links */}
+      <div className="mb-12">
+        <Card className="shadow-lg">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Link className="h-5 w-5 text-blue-500" />
+              Team Tracking Links - Sales & Booking Monitoring
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 gap-4">
+              {departments?.filter(dept => dept.trackingLink).map((dept) => (
+                <div key={dept.id} className="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="font-semibold text-lg">{dept.name}</h3>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => copyToClipboard(dept.trackingLink!)}
+                      className="flex items-center gap-2"
+                    >
+                      <Copy className="h-4 w-4" />
+                      Copy
+                    </Button>
+                  </div>
+                  <div className="text-sm text-gray-600 break-all mb-3">
+                    {dept.trackingLink}
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => window.open(dept.trackingLink!, '_blank')}
+                      className="flex items-center gap-2"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Visit
+                    </Button>
+                  </div>
+                  <div className="mt-2 text-xs text-blue-600">
+                    Add to your pages • Track sales, booking & GMV
+                  </div>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
       </div>
