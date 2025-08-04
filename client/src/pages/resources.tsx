@@ -69,15 +69,7 @@ const creationTools = [
     bestFor: ["AI Tools", "Filters", "Background Removal", "Collages"],
     link: "https://picsart.com/"
   },
-  {
-    name: "Snapseed",
-    category: "Photo Editing", 
-    description: "Google's professional photo editing app with precise controls for color, exposure, and details.",
-    icon: Camera,
-    platform: "Mobile",
-    bestFor: ["Professional Tools", "Selective Editing", "HDR", "Healing"],
-    link: "https://snapseed.online/"
-  },
+
   {
     name: "Adobe Lightroom Mobile",
     category: "Photo Editing",
