@@ -371,20 +371,6 @@ export default function ChallengesPrizes() {
                       
                       <div className="space-y-3">
                         <div>
-                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">📱 Platforms</h4>
-                          <div className="flex gap-2">
-                            {challenge.platform === 'both' ? (
-                              <>
-                                <Badge variant="secondary">TikTok</Badge>
-                                <Badge variant="secondary">Instagram</Badge>
-                              </>
-                            ) : (
-                              <Badge variant="secondary" className="capitalize">{challenge.platform}</Badge>
-                            )}
-                          </div>
-                        </div>
-                        
-                        <div>
                           <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🏷️ Hashtags</h4>
                           <p className="text-sm text-gray-600">
                             {(() => {
