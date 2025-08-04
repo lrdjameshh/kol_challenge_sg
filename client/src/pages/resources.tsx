@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen } from "lucide-react";
+import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen, Mic } from "lucide-react";
 
 const creationTools = [
   {
@@ -140,6 +140,24 @@ const creationTools = [
     platform: "Mobile",
     bestFor: ["Quick Access", "Voice Notes", "Photo Attachments", "Cross-device Sync"],
     link: null
+  },
+  {
+    name: "ElevenLabs",
+    category: "Audio & Voice",
+    description: "AI voice generation and cloning platform for creating professional voiceovers, narrations, and audio content for your videos.",
+    icon: Mic,
+    platform: "Web",
+    bestFor: ["AI Voice Generation", "Voice Cloning", "Multilingual Support", "Professional Audio"],
+    link: "https://elevenlabs.io/"
+  },
+  {
+    name: "Creatify.ai",
+    category: "Video Creation",
+    description: "AI-powered video creation platform that transforms text into engaging video content with automated editing and effects.",
+    icon: Video,
+    platform: "Web",
+    bestFor: ["AI Video Generation", "Text-to-Video", "Automated Editing", "Content Scaling"],
+    link: "https://creatify.ai/"
   }
 ];
 
