@@ -36,8 +36,6 @@ export const challenges = pgTable("challenges", {
   platform: text("platform").notNull(), // 'tiktok', 'instagram', or 'both'
   hashtags: json("hashtags").$type<string[]>().notNull(),
   requirements: json("requirements").$type<string[]>().notNull(),
-  tips: json("tips").$type<string[]>().notNull(),
-  judgingCriteria: json("judging_criteria").$type<string[]>().notNull(),
   rewards: json("rewards").$type<Record<string, string | number>>().notNull(),
   isActive: integer("is_active").notNull().default(1),
   startDate: timestamp("start_date").notNull(),

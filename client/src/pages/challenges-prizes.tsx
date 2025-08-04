@@ -422,45 +422,7 @@ export default function ChallengesPrizes() {
                           </ul>
                         </div>
                         
-                        <div>
-                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">💡 Tips</h4>
-                          <ul className="text-sm text-gray-600 space-y-1">
-                            {(() => {
-                              try {
-                                const tips = typeof challenge.tips === 'string' 
-                                  ? JSON.parse(challenge.tips) 
-                                  : challenge.tips;
-                                return Array.isArray(tips) 
-                                  ? tips.map((tip: string, index: number) => (
-                                      <li key={index}>• {tip}</li>
-                                    ))
-                                  : null;
-                              } catch (e) {
-                                return <li className="text-gray-400">• No tips available</li>;
-                              }
-                            })()}
-                          </ul>
-                        </div>
-                        
-                        <div>
-                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">⚖️ Judging Criteria</h4>
-                          <ul className="text-sm text-gray-600 space-y-1">
-                            {(() => {
-                              try {
-                                const criteria = typeof challenge.judgingCriteria === 'string' 
-                                  ? JSON.parse(challenge.judgingCriteria) 
-                                  : challenge.judgingCriteria;
-                                return Array.isArray(criteria) 
-                                  ? criteria.map((criteria: string, index: number) => (
-                                      <li key={index}>• {criteria}</li>
-                                    ))
-                                  : null;
-                              } catch (e) {
-                                return <li className="text-gray-400">• No criteria specified</li>;
-                              }
-                            })()}
-                          </ul>
-                        </div>
+
                         
                         <div className="flex items-center justify-between pt-2 border-t">
                           <span className="text-sm font-medium text-hungryhub-dark">
