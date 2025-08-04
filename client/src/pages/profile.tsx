@@ -136,6 +136,53 @@ export default function Profile() {
           </Card>
         </div>
 
+        {/* Team Tracking Link - Top Priority */}
+        {currentTeamDepartment?.trackingLink && (
+          <div className="mb-8">
+            <Card className="border-2 border-blue-500 shadow-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-blue-600">
+                  <Link className="h-5 w-5" />
+                  {t('teamTrackingLink')} - {t('salesAndBookingMonitoring')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="p-4 border border-gray-200 rounded-lg bg-blue-50">
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-semibold text-lg text-blue-800">{user?.department}</h3>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => copyToClipboard(currentTeamDepartment.trackingLink!)}
+                      className="flex items-center gap-2 border-blue-500 text-blue-600 hover:bg-blue-100"
+                    >
+                      <Copy className="h-4 w-4" />
+                      {t('copy')}
+                    </Button>
+                  </div>
+                  <div className="text-sm text-gray-700 break-all mb-4 p-3 bg-white rounded border border-blue-200">
+                    {currentTeamDepartment.trackingLink}
+                  </div>
+                  <div className="flex gap-2 mb-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => window.open(currentTeamDepartment.trackingLink!, '_blank')}
+                      className="flex items-center gap-2 border-blue-500 text-blue-600 hover:bg-blue-100"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      {t('visit')}
+                    </Button>
+                  </div>
+                  <div className="text-sm text-blue-700 bg-blue-100 p-3 rounded border border-blue-300">
+                    💡 <strong>{t('addToYourPages')}</strong> • {t('trackSalesBookingGMV')}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Team Information */}
           <div className="lg:col-span-1">
@@ -301,52 +348,7 @@ export default function Profile() {
             </Card>
           </div>
 
-          {/* Team Tracking Link */}
-          {currentTeamDepartment?.trackingLink && (
-            <div className="lg:col-span-2 mt-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Link className="h-5 w-5 text-blue-500" />
-                    {t('teamTrackingLink')} - {t('salesAndBookingMonitoring')}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="p-4 border border-gray-200 rounded-lg bg-gray-50">
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className="font-semibold text-lg">{user?.department}</h3>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => copyToClipboard(currentTeamDepartment.trackingLink!)}
-                        className="flex items-center gap-2"
-                      >
-                        <Copy className="h-4 w-4" />
-                        {t('copy')}
-                      </Button>
-                    </div>
-                    <div className="text-sm text-gray-600 break-all mb-4 p-2 bg-white rounded border">
-                      {currentTeamDepartment.trackingLink}
-                    </div>
-                    <div className="flex gap-2 mb-3">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => window.open(currentTeamDepartment.trackingLink!, '_blank')}
-                        className="flex items-center gap-2"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        {t('visit')}
-                      </Button>
-                    </div>
-                    <div className="text-xs text-blue-600 bg-blue-50 p-2 rounded">
-                      💡 {t('addToYourPages')} • {t('trackSalesBookingGMV')}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
+
         </div>
       </div>
     </div>

@@ -22,7 +22,6 @@ export default function Header() {
   const baseNavigation = [
     { name: `🏠 ${t('home')}`, href: "/" },
     { name: `🏆 ${t('leaderboard')}`, href: "/leaderboard" },
-    { name: `🎬 Videos`, href: "/videos" },
     { name: `📝 ${t('submit')}`, href: "/submit" },
     { name: `📚 ${t('resources')}`, href: "/resources" },
     { name: `🎯 ${t('challenges')}`, href: "/challenges" },
