@@ -387,34 +387,78 @@ export default function ChallengesPrizes() {
                         <div>
                           <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🏷️ Hashtags</h4>
                           <p className="text-sm text-gray-600">
-                            {challenge.hashtags?.join(' ') || 'No hashtags specified'}
+                            {(() => {
+                              try {
+                                const hashtags = typeof challenge.hashtags === 'string' 
+                                  ? JSON.parse(challenge.hashtags) 
+                                  : challenge.hashtags;
+                                return Array.isArray(hashtags) 
+                                  ? hashtags.join(' ') 
+                                  : 'No hashtags specified';
+                              } catch (e) {
+                                return 'No hashtags specified';
+                              }
+                            })()}
                           </p>
                         </div>
                         
                         <div>
-                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">✅ Requirements</h4>
+                          <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">🛠️ Recommended Tools</h4>
                           <ul className="text-sm text-gray-600 space-y-1">
-                            {challenge.requirements?.map((req: string, index: number) => (
-                              <li key={index}>• {req}</li>
-                            ))}
+                            {(() => {
+                              try {
+                                const requirements = typeof challenge.requirements === 'string' 
+                                  ? JSON.parse(challenge.requirements) 
+                                  : challenge.requirements;
+                                return Array.isArray(requirements) 
+                                  ? requirements.map((req: string, index: number) => (
+                                      <li key={index}>• {req}</li>
+                                    ))
+                                  : null;
+                              } catch (e) {
+                                return <li className="text-gray-400">• No tools specified</li>;
+                              }
+                            })()}
                           </ul>
                         </div>
                         
                         <div>
                           <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">💡 Tips</h4>
                           <ul className="text-sm text-gray-600 space-y-1">
-                            {challenge.tips?.map((tip: string, index: number) => (
-                              <li key={index}>• {tip}</li>
-                            ))}
+                            {(() => {
+                              try {
+                                const tips = typeof challenge.tips === 'string' 
+                                  ? JSON.parse(challenge.tips) 
+                                  : challenge.tips;
+                                return Array.isArray(tips) 
+                                  ? tips.map((tip: string, index: number) => (
+                                      <li key={index}>• {tip}</li>
+                                    ))
+                                  : null;
+                              } catch (e) {
+                                return <li className="text-gray-400">• No tips available</li>;
+                              }
+                            })()}
                           </ul>
                         </div>
                         
                         <div>
                           <h4 className="font-semibold text-sm text-hungryhub-dark mb-1">⚖️ Judging Criteria</h4>
                           <ul className="text-sm text-gray-600 space-y-1">
-                            {challenge.judgingCriteria?.map((criteria: string, index: number) => (
-                              <li key={index}>• {criteria}</li>
-                            ))}
+                            {(() => {
+                              try {
+                                const criteria = typeof challenge.judgingCriteria === 'string' 
+                                  ? JSON.parse(challenge.judgingCriteria) 
+                                  : challenge.judgingCriteria;
+                                return Array.isArray(criteria) 
+                                  ? criteria.map((criteria: string, index: number) => (
+                                      <li key={index}>• {criteria}</li>
+                                    ))
+                                  : null;
+                              } catch (e) {
+                                return <li className="text-gray-400">• No criteria specified</li>;
+                              }
+                            })()}
                           </ul>
                         </div>
                         
