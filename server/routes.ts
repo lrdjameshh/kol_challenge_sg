@@ -304,6 +304,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           totalViews: departments.totalViews,
           totalEarnings: departments.totalEarnings,
           memberCount: departments.memberCount,
+          trackingLink: departments.trackingLink,
           createdAt: departments.createdAt,
         })
         .from(departments)

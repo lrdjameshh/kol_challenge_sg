@@ -237,7 +237,13 @@ const translations = {
     checkBackSoon: 'Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.',
     departmentalCompetition: 'Departmental Competition',
     crossDepartmentCollaboration: 'Cross-department collaboration and friendly rivalry',
-    selectSocialAccountText: 'Select the social media account you\'ll use for this post. Campaign accounts get 1.5x bonus points!'
+    selectSocialAccountText: 'Select the social media account you\'ll use for this post. Campaign accounts get 1.5x bonus points!',
+    teamTrackingLink: 'Team Tracking Link',
+    salesAndBookingMonitoring: 'Sales & Booking Monitoring',
+    copy: 'Copy',
+    visit: 'Visit',
+    addToYourPages: 'Add to your pages',
+    trackSalesBookingGMV: 'Track sales, booking & GMV'
   },
   th: {
     // Navigation & General
@@ -471,7 +477,13 @@ const translations = {
     checkBackSoon: 'กลับมาดูอีกครั้งเร็วๆ นี้สำหรับภารกิจรายสัปดาห์ใหม่ หรือสร้างเนื้อหาที่กำหนดเองโดยใช้ตัวเลือก "สร้างเอง" เมื่อพร้อมใช้งาน',
     departmentalCompetition: 'การแข่งขันแผนก',
     crossDepartmentCollaboration: 'การทำงานร่วมกันข้ามแผนกและการแข่งขันที่เป็นมิตร',
-    selectSocialAccountText: 'เลือกบัญชีโซเชียลมีเดียที่คุณจะใช้สำหรับโพสต์นี้ บัญชีแคมเปญได้รับคะแนนโบนัส 1.5 เท่า!'
+    selectSocialAccountText: 'เลือกบัญชีโซเชียลมีเดียที่คุณจะใช้สำหรับโพสต์นี้ บัญชีแคมเปญได้รับคะแนนโบนัส 1.5 เท่า!',
+    teamTrackingLink: 'ลิงก์ติดตามทีม',
+    salesAndBookingMonitoring: 'การติดตามยอดขายและการจอง',
+    copy: 'คัดลอก',
+    visit: 'เยี่ยมชม',
+    addToYourPages: 'เพิ่มในหน้าของคุณ',
+    trackSalesBookingGMV: 'ติดตามยอดขาย การจอง และ GMV'
   }
 };
 
