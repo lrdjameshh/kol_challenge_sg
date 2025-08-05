@@ -264,9 +264,9 @@ export default function Profile() {
                     </Dialog>
                   </div>
                   <div>
-                    <h1 className="text-3xl font-bold">{user.fullName}</h1>
-                    <p className="text-xl opacity-90">@{user.nickname}</p>
-                    <p className="text-lg opacity-80">{user.email}</p>
+                    <h1 className="text-3xl font-bold text-hungryhub-red">{user.fullName}</h1>
+                    <p className="text-xl text-hungryhub-red opacity-90">@{user.nickname}</p>
+                    <p className="text-lg text-hungryhub-red opacity-80">{user.email}</p>
                   </div>
                 </div>
                 <div className="text-right">
