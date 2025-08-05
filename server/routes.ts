@@ -285,9 +285,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Posts
   app.get("/api/posts", async (req, res) => {
     try {
-      const posts = await storage.getAllPosts();
-      res.json(posts);
+      const postsList = await db
+        .select({
+          id: posts.id,
+          userId: posts.userId,
+          challengeId: posts.challengeId,
+          challengeName: posts.challengeName,
+          platform: posts.platform,
+          contentType: posts.contentType,
+          socialAccountId: posts.socialAccountId,
+          postUrl: posts.postUrl,
+          status: posts.status,
+          views: posts.views,
+          engagements: posts.engagements,
+          earnings: posts.earnings,
+          points: posts.points,
+          rewards: posts.rewards,
+          createdAt: posts.createdAt,
+          customDescription: posts.customDescription,
+          userName: users.fullName,
+          userDepartment: users.department,
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .orderBy(desc(posts.createdAt));
+      
+      res.json(postsList);
     } catch (error) {
+      console.error("Error fetching posts:", error);
+      res.status(500).json({ message: "Failed to fetch posts" });
+    }
+  });
+
+  // Paginated posts endpoint for infinite scroll
+  app.get("/api/posts/paginated", async (req, res) => {
+    try {
+      const page = parseInt(req.query.page as string) || 0;
+      const limit = parseInt(req.query.limit as string) || 10;
+      const offset = page * limit;
+
+      const postsList = await db
+        .select({
+          id: posts.id,
+          userId: posts.userId,
+          challengeId: posts.challengeId,
+          challengeName: posts.challengeName,
+          platform: posts.platform,
+          contentType: posts.contentType,
+          socialAccountId: posts.socialAccountId,
+          postUrl: posts.postUrl,
+          status: posts.status,
+          views: posts.views,
+          engagements: posts.engagements,
+          earnings: posts.earnings,
+          points: posts.points,
+          rewards: posts.rewards,
+          createdAt: posts.createdAt,
+          customDescription: posts.customDescription,
+          userName: users.fullName,
+          userDepartment: users.department,
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .orderBy(desc(posts.createdAt))
+        .limit(limit + 1) // Get one extra to check if there are more
+        .offset(offset);
+
+      const hasMore = postsList.length > limit;
+      const posts_data = hasMore ? postsList.slice(0, limit) : postsList;
+
+      res.json({
+        posts: posts_data,
+        hasMore,
+        page,
+      });
+    } catch (error) {
+      console.error("Error fetching paginated posts:", error);
       res.status(500).json({ message: "Failed to fetch posts" });
     }
   });

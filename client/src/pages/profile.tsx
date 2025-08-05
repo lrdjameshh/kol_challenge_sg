@@ -378,18 +378,16 @@ export default function Profile() {
                   )}
 
                   {/* Team Stats */}
-                  {userDepartment && (
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-center p-3 bg-blue-50 rounded-lg">
-                        <div className="text-2xl font-bold text-blue-600">{userDepartment.memberCount}</div>
-                        <div className="text-sm text-blue-800">{t('members')}</div>
-                      </div>
-                      <div className="text-center p-3 bg-green-50 rounded-lg">
-                        <div className="text-2xl font-bold text-green-600">{userDepartment.totalPosts}</div>
-                        <div className="text-sm text-green-800">{t('teamPosts')}</div>
-                      </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-3 bg-blue-50 rounded-lg">
+                      <div className="text-2xl font-bold text-blue-600">{teamMembers?.length || 0}</div>
+                      <div className="text-sm text-blue-800">{t('members')}</div>
                     </div>
-                  )}
+                    <div className="text-center p-3 bg-green-50 rounded-lg">
+                      <div className="text-2xl font-bold text-green-600">{teamPosts?.length || 0}</div>
+                      <div className="text-sm text-green-800">{t('teamPosts')}</div>
+                    </div>
+                  </div>
 
                   {/* Team Members */}
                   <div>

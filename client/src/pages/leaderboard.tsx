@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState, useCallback, useEffect } from "react";
+import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,9 +57,28 @@ export default function Leaderboard() {
     gcTime: 0, // Don't cache (previously cacheTime)
   });
 
-  const { data: recentPosts, isLoading: postsLoading } = useQuery<Post[]>({
-    queryKey: ["/api/posts"],
+  // Replace the regular query with an infinite query for posts
+  const {
+    data: postsData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading: postsLoading,
+  } = useInfiniteQuery({
+    queryKey: ["/api/posts/paginated"],
+    queryFn: async ({ pageParam = 0 }) => {
+      const response = await fetch(`/api/posts/paginated?page=${pageParam}&limit=10`);
+      if (!response.ok) throw new Error('Failed to fetch posts');
+      return response.json();
+    },
+    getNextPageParam: (lastPage, pages) => {
+      return lastPage.hasMore ? pages.length : undefined;
+    },
+    initialPageParam: 0,
   });
+
+  // Flatten the paginated data
+  const recentPosts = postsData?.pages.flatMap(page => page.posts) || [];
 
   const { data: distributedPrizes, isLoading: prizesLoading } = useQuery({
     queryKey: ["/api/prizes"],
@@ -382,7 +401,15 @@ export default function Leaderboard() {
                       {post.customDescription && (
                         <p className="text-sm text-gray-600 mt-1">{post.customDescription}</p>
                       )}
-                      <div className="text-xs text-gray-500 mt-2">
+                      <div className="flex items-center gap-2 mt-2">
+                        <div className="text-sm text-hungryhub-red font-medium">
+                          👤 {post.userName || 'Unknown User'}
+                        </div>
+                        <div className="text-sm text-blue-600 font-medium">
+                          🏢 {post.userDepartment || 'No Team'}
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500 mt-1">
                         {new Date(post.createdAt).toLocaleDateString()}
                       </div>
                     </div>
@@ -397,6 +424,20 @@ export default function Leaderboard() {
                     </a>
                   </div>
                 ))}
+                
+                {/* Load More Button */}
+                {hasNextPage && (
+                  <div className="text-center pt-4">
+                    <Button
+                      onClick={() => fetchNextPage()}
+                      disabled={isFetchingNextPage}
+                      variant="outline"
+                      className="w-full"
+                    >
+                      {isFetchingNextPage ? 'Loading more...' : 'Load More Posts'}
+                    </Button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="text-center py-8 text-gray-500">
