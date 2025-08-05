@@ -6,6 +6,7 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
+  isEnglish: boolean;
 }
 
 const translations = {
@@ -100,6 +101,19 @@ const translations = {
     contentRequirements: 'Content Requirements',
     socialMediaBestPractices: 'Social Media Best Practices',
     engagementTips: 'Engagement Tips',
+    
+    // New Tips & Best Practices sections
+    whatCanIPost: 'What can I post?',
+    howToParticipate: 'How to Participate',
+    
+    // Video tips array
+    videoTips: [
+      'Keep videos under 60 seconds for maximum engagement on most platforms',
+      'Show the cooking process, not just the final dish',
+      'Add upbeat background music that matches your content mood',
+      'Use quick cuts and dynamic angles to maintain viewer interest',
+      'Include captions for accessibility and silent viewing'
+    ],
     
     // Challenges Page
     challengesAndPrizes: 'Challenges & Prizes',
@@ -337,6 +351,19 @@ const translations = {
     socialMediaBestPractices: 'แนวปฏิบัติที่ดีสำหรับโซเชียลมีเดีย',
     engagementTips: 'เคล็ดลับการมีส่วนร่วม',
     
+    // New Tips & Best Practices sections
+    whatCanIPost: 'ฉันสามารถโพสต์อะไรได้บ้าง?',
+    howToParticipate: 'วิธีการเข้าร่วม',
+    
+    // Video tips array
+    videoTips: [
+      'ให้วิดีโอสั้นกว่า 60 วินาทีเพื่อการมีส่วนร่วมสูงสุดในแพลตฟอร์มส่วนใหญ่',
+      'แสดงกระบวนการทำอาหาร ไม่ใช่แค่จานสุดท้าย',
+      'เพิ่มเพลงพื้นหลังสนุกสนานที่เข้ากับอารมณ์เนื้อหาของคุณ',
+      'ใช้การตัดเร็วและมุมกล้องที่มีพลังเพื่อรักษาความสนใจของผู้ชม',
+      'รวมคำบรรยายเพื่อการเข้าถึงและการรับชมแบบเงียบ'
+    ],
+    
     // Challenges Page
     challengesAndPrizes: 'ภารกิจและรางวัล',
     challengesDescription: 'เข้าร่วมภารกิจรายสัปดาห์และติดตามการแจกรางวัลสำหรับแคมเปญ "Beyond the Buffet"',
@@ -504,7 +531,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t, isEnglish: language === 'en' }}>
       {children}
     </LanguageContext.Provider>
   );

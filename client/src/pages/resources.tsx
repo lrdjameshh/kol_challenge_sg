@@ -201,7 +201,11 @@ export default function Resources() {
       title: isEnglish ? "Video Content" : "เนื้อหาวิดีโอ",
       icon: Video,
       tips: [
-        ...(t('videoTips') as string[]),
+        isEnglish ? "Keep videos under 60 seconds for maximum engagement on most platforms" : "ให้วิดีโอสั้นกว่า 60 วินาทีเพื่อการมีส่วนร่วมสูงสุดในแพลตฟอร์มส่วนใหญ่",
+        isEnglish ? "Show the cooking process, not just the final dish" : "แสดงกระบวนการทำอาหาร ไม่ใช่แค่จานสุดท้าย",
+        isEnglish ? "Add upbeat background music that matches your content mood" : "เพิ่มเพลงพื้นหลังสนุกสนานที่เข้ากับอารมณ์เนื้อหาของคุณ",
+        isEnglish ? "Use quick cuts and dynamic angles to maintain viewer interest" : "ใช้การตัดเร็วและมุมกล้องที่มีพลังเพื่อรักษาความสนใจของผู้ชม",
+        isEnglish ? "Include captions for accessibility and silent viewing" : "รวมคำบรรยายเพื่อการเข้าถึงและการรับชมแบบเงียบ",
         isEnglish ? "Use smooth transitions and stable camera movements" : "ใช้การเปลี่ยนผ่านที่ลื่นไหลและการเคลื่อนไหวกล้องที่มั่นคง"
       ]
     },
@@ -229,7 +233,12 @@ export default function Resources() {
       "⚡️ Short-Form Content: Review/Tweet/LinkedIn: +50 points | LinkedIn engagement: ×2 | Add photo: +100 bonus",
       "🚀 New Account Bonus: 1.5× multiplier on all points for new social media accounts created for campaign",
       "💰 Affiliate Booking: +1500 points per booking | Per ฿1 spent (GMV): ×3 points"
-    ] : [...(t('pointsExplanation') as string[]),
+    ] : [
+      "🎥 เนื้อหาวิดีโอ: +100 คะแนนพื้นฐาน | ต่อการดู: ×1 คะแนน | ต่อการมีส่วนร่วม: ×1.5 คะแนน",
+      "✍️ บทความบล็อก: +1000 คะแนนพื้นฐาน (ขั้นต่ำ 300 คำ, ปรับลด 50% หากต่ำกว่า) | ต่อการดู: ×4 | ต่อการมีส่วนร่วม: ×6",
+      "📸 โพสต์ภาพ: +50 คะแนนพื้นฐาน | ต่อการมีส่วนร่วม: ×3 คะแนน",
+      "⚡️ เนื้อหาแบบสั้น: รีวิว/ทวีต/LinkedIn: +50 คะแนน | การมีส่วนร่วม LinkedIn: ×2 | เพิ่มภาพ: +100 โบนัส",
+      "🚀 โบนัสบัญชีใหม่: ตัวคูณ 1.5× สำหรับทุกคะแนนสำหรับบัญชีโซเชียลมีเดียใหม่ที่สร้างสำหรับแคมเปญ",
       "💰 การจองพันธมิตร: +1500 คะแนนต่อการจอง | ต่อ ฿1 ที่ใช้ (GMV): ×3 คะแนน"
     ]
   },
@@ -409,8 +418,7 @@ export default function Resources() {
                         <IconComponent className="w-5 h-5 text-hungryhub-red" />
                       </div>
                       <CardTitle className="text-lg font-semibold">
-                        {t(section.title === 'Photography Tips' ? 'photographyTips' : 
-                           section.title === 'Video Content' ? 'videoContent' : 'contentStrategy')}
+                        {section.title}
                       </CardTitle>
                     </div>
                   </CardHeader>
@@ -428,6 +436,83 @@ export default function Resources() {
               );
             })}
           </div>
+          
+          {/* New sections: What can I post? and How to Participate */}
+          <div className="grid md:grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+            <Card className="border border-gray-200">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-hungryhub-red/10 rounded-lg">
+                    <Camera className="w-5 h-5 text-hungryhub-red" />
+                  </div>
+                  <CardTitle className="text-lg font-semibold">
+                    {t('whatCanIPost')}
+                  </CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {(isEnglish ? [
+                    "Restaurant reviews and dining experiences",
+                    "Behind-the-scenes content of your HungryHub meals",
+                    "Food photography and styling tutorials",
+                    "Team dining activities and celebrations",
+                    "Personal food stories and recommendations",
+                    "Creative content that showcases your personality alongside HungryHub"
+                  ] : [
+                    "รีวิวร้านอาหารและประสบการณ์การรับประทานอาหาร",
+                    "เนื้อหาเบื้องหลังของมื้ออาหาร HungryHub ของคุณ",
+                    "การถ่ายภาพอาหารและการจัดแต่งตัวอย่าง",
+                    "กิจกรรมการรับประทานอาหารของทีมและการเฉลิมฉลอง",
+                    "เรื่องราวอาหารส่วนตัวและคำแนะนำ",
+                    "เนื้อหาสร้างสรรค์ที่แสดงบุคลิกภาพของคุณร้วมกับ HungryHub"
+                  ]).map((item, index) => (
+                    <li key={index} className="text-sm text-gray-600 flex items-start gap-2">
+                      <span className="text-hungryhub-red font-bold">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+            
+            <Card className="border border-gray-200">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-hungryhub-red/10 rounded-lg">
+                    <Users className="w-5 h-5 text-hungryhub-red" />
+                  </div>
+                  <CardTitle className="text-lg font-semibold">
+                    {t('howToParticipate')}
+                  </CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {(isEnglish ? [
+                    "Join weekly challenges for structured content ideas",
+                    "Create your own custom content anytime",
+                    "Use both approaches - challenges AND freestyle posts",
+                    "Submit through our portal to earn team points",
+                    "Follow campaign guidelines for maximum impact",
+                    "Collaborate with your team for bonus opportunities"
+                  ] : [
+                    "เข้าร่วมภารกิจรายสัปดาห์สำหรับไอเดียเนื้อหาที่มีโครงสร้าง",
+                    "สร้างเนื้อหาที่กำหนดเองได้ตลอดเวลา",
+                    "ใช้ทั้งสองวิธี - ภารกิจ และ โพสต์แบบอิสระ",
+                    "ส่งผ่านพอร์ทัลของเราเพื่อรับคะแนนทีม",
+                    "ปฏิบัติตามแนวทางแคมเปญเพื่อผลกระทบสูงสุด",
+                    "ทำงานร่วมกับทีมของคุณสำหรับโอกาสโบนัส"
+                  ]).map((item, index) => (
+                    <li key={index} className="text-sm text-gray-600 flex items-start gap-2">
+                      <span className="text-hungryhub-red font-bold">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
 
         {/* Campaign Guidelines Tab */}
@@ -436,12 +521,7 @@ export default function Resources() {
             <Card key={index} className="border border-gray-200">
               <CardHeader>
                 <CardTitle className="text-lg font-semibold text-gray-900">
-                  {t(section.title === 'HungryHub Points System' ? 'hungryhubPointsSystem' :
-                     section.title === 'HungryHub Brand Guidelines' ? 'hungryhubBrandGuidelines' :
-                     section.title === 'Content Requirements' ? 'contentRequirements' :
-                     section.title === 'Team Competition Rules' ? 'teamCompetitionRules' :
-                     section.title === 'Social Media Best Practices' ? 'socialMediaBestPractices' :
-                     'engagementTips')}
+                  {section.title}
                 </CardTitle>
               </CardHeader>
               <CardContent>
