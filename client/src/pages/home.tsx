@@ -147,9 +147,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center py-3">
                   <span className="text-gray-600 font-medium">Challenges per Week</span>
-                  <span className="text-hungryhub-dark font-semibold">
-                    {challenges ? Math.floor(challenges.length / 7) : 2} (Primary + Bonus)
-                  </span>
+                  <span className="text-hungryhub-dark font-semibold">2</span>
                 </div>
               </CardContent>
             </Card>
@@ -167,9 +165,7 @@ export default function Home() {
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">{t('numberOfTeams')}</span>
-                  <span className="text-hungryhub-dark font-semibold">
-                    {teams?.length || 5} Departments
-                  </span>
+                  <span className="text-hungryhub-dark font-semibold">6 Teams</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">Expected Participants</span>
@@ -183,7 +179,7 @@ export default function Home() {
                 </div>
                 <div className="flex justify-between items-center py-3">
                   <span className="text-gray-600 font-medium">Submission Format</span>
-                  <span className="text-hungryhub-dark font-semibold">Photos & Videos</span>
+                  <span className="text-hungryhub-dark font-semibold">Photo, Videos, Blog</span>
                 </div>
               </CardContent>
             </Card>

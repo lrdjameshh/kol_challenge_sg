@@ -165,6 +165,28 @@ export default function Resources() {
   // Define bestPractices inside component to access translation functions
   const bestPractices = [
     {
+      title: isEnglish ? "What can I post?" : "ฉันสามารถโพสต์อะไรได้บ้าง?",
+      icon: MessageSquare,
+      tips: [
+        isEnglish ? "Post anything related to HungryHub - from showcasing how great it is to work here to sharing your dining experiences" : "โพสต์ทุกอย่างที่เกี่ยวข้องกับ HungryHub - ตั้งแต่การแสดงให้เห็นว่าการทำงานที่นี่ดีแค่ไหนไปจนถึงการแบ่งปันประสบการณ์การรับประทานอาหารของคุณ",
+        isEnglish ? "Share behind-the-scenes content: office culture, team meetings, workspace tours, or day-in-the-life content" : "แบ่งปันเนื้อหาเบื้องหลัง: วัฒนธรรมสำนักงาน การประชุมทีม ทัวร์พื้นที่ทำงาน หรือเนื้อหาชีวิตประจำวัน",
+        isEnglish ? "Repost and share existing HungryHub content with your personal touch and commentary" : "รีโพสต์และแบ่งปันเนื้อหา HungryHub ที่มีอยู่พร้อมกับการสัมผัสและความคิดเห็นส่วนตัวของคุณ",
+        isEnglish ? "Create memes, funny content, or creative interpretations related to food, dining, or HungryHub" : "สร้างมีม เนื้อหาตลก หรือการตีความเชิงสร้างสรรค์ที่เกี่ยวข้องกับอาหาร การรับประทานอาหาร หรือ HungryHub",
+        isEnglish ? "We want to see your creativity! There are no strict limits - just keep it professional and positive" : "เราต้องการเห็นความคิดสร้างสรรค์ของคุณ! ไม่มีข้อจำกัดที่เข้มงวด - เพียงรักษาความเป็นมืออาชีพและเป็นบวก"
+      ]
+    },
+    {
+      title: isEnglish ? "How to Participate" : "วิธีการเข้าร่วม",
+      icon: Sparkles,
+      tips: [
+        isEnglish ? "You can participate in official weekly challenges for structured content creation" : "คุณสามารถเข้าร่วมในความท้าทายรายสัปดาห์อย่างเป็นทางการสำหรับการสร้างเนื้อหาที่มีโครงสร้าง",
+        isEnglish ? "Create your own custom challenges and content ideas - innovation is encouraged!" : "สร้างความท้าทายและไอเดียเนื้อหาที่กำหนดเองของคุณ - นวัตกรรมได้รับการส่งเสริม!",
+        isEnglish ? "Submit both challenge entries and freestyle content through the submission portal" : "ส่งทั้งรายการความท้าทายและเนื้อหาแบบฟรีสไตล์ผ่านพอร์ทัลการส่ง",
+        isEnglish ? "Mix and match: complete official challenges while also sharing your own creative content" : "ผสมผสานและจับคู่: ทำความท้าทายอย่างเป็นทางการให้เสร็จในขณะที่แบ่งปันเนื้อหาสร้างสรรค์ของคุณเอง",
+        isEnglish ? "All content contributes to your team's points - whether it's a challenge or your own idea!" : "เนื้อหาทั้งหมดมีส่วนช่วยให้ทีมของคุณได้คะแนน - ไม่ว่าจะเป็นความท้าทายหรือไอเดียของคุณเอง!"
+      ]
+    },
+    {
       title: isEnglish ? "Photography Tips" : "เคล็ดลับการถ่ายภาพ",
       icon: Camera,
       tips: [
