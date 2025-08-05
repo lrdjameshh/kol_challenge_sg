@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen, Mic } from "lucide-react";
+import { ExternalLink, Smartphone, Image, Video, Edit, Sparkles, FileText, MessageSquare, Monitor, Camera, Palette, FolderOpen, Mic, Users } from "lucide-react";
 
 const creationTools = [
   {
