@@ -6,7 +6,45 @@ import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
-import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+import { ObjectStorageService, ObjectNotFoundError, objectStorageClient } from "./objectStorage";
+import multer from "multer";
+
+// Helper function to parse object path
+function parseObjectPath(path: string): {
+  bucketName: string;
+  objectName: string;
+} {
+  if (!path.startsWith("/")) {
+    path = `/${path}`;
+  }
+  const pathParts = path.split("/");
+  if (pathParts.length < 3) {
+    throw new Error("Invalid path: must contain at least a bucket name");
+  }
+
+  const bucketName = pathParts[1];
+  const objectName = pathParts.slice(2).join("/");
+
+  return {
+    bucketName,
+    objectName,
+  };
+}
+
+// Configure multer for file uploads
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // 5MB limit
+  },
+  fileFilter: (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only image files are allowed'));
+    }
+  },
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -120,6 +158,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to create user" });
       }
+    }
+  });
+
+  // Profile photo upload endpoint
+  app.post("/api/users/profile/photo", upload.single('photo'), async (req, res) => {
+    try {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        res.status(401).json({ message: "Authentication required" });
+        return;
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        res.status(401).json({ message: "Invalid or expired token" });
+        return;
+      }
+
+      if (!req.file) {
+        res.status(400).json({ message: "No photo file uploaded" });
+        return;
+      }
+
+      const user = await storage.getUser(session.userId);
+      if (!user) {
+        res.status(404).json({ message: "User not found" });
+        return;
+      }
+
+      try {
+        // Upload to object storage
+        const objectStorage = new ObjectStorageService();
+        const privateDir = objectStorage.getPrivateObjectDir();
+        const filename = `profile-photos/${user.id}-${Date.now()}.${req.file.originalname.split('.').pop()}`;
+        const fullPath = `${privateDir}/${filename}`;
+        
+        // Parse the path to get bucket and object name
+        const { bucketName, objectName } = parseObjectPath(fullPath);
+        const bucket = objectStorageClient.bucket(bucketName);
+        const file = bucket.file(objectName);
+        
+        // Upload the file buffer directly
+        await file.save(req.file.buffer, {
+          metadata: {
+            contentType: req.file.mimetype,
+          },
+        });
+        
+        // Create the public URL for the uploaded file
+        const photoUrl = `/objects/${filename}`;
+
+        // Update user's photo in database
+        await db.update(users)
+          .set({ photo: photoUrl })
+          .where(eq(users.id, user.id));
+
+        res.json({ photoUrl });
+      } catch (uploadError) {
+        console.error('Photo upload error:', uploadError);
+        res.status(500).json({ message: "Failed to upload photo to storage" });
+      }
+    } catch (error) {
+      console.error('Profile photo upload error:', error);
+      res.status(500).json({ message: "Failed to update profile photo" });
     }
   });
 

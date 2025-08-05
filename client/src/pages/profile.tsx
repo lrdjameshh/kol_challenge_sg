@@ -1,18 +1,28 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { User, Crown, Users, Video, Image, ExternalLink, Calendar, Award, Link, Copy } from "lucide-react";
+import { User, Crown, Users, Video, Image, ExternalLink, Calendar, Award, Link, Copy, Camera, Upload } from "lucide-react";
 import { Department, Post, type User as UserType } from "@shared/schema";
 import { formatDistanceToNow } from "date-fns";
 import Header from "@/components/header";
+import { useState } from "react";
+import { queryClient } from "@/lib/queryClient";
 
 export default function Profile() {
   const { user } = useAuth();
   const { t } = useLanguage();
+  const { toast } = useToast();
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   // Fetch user's department details including team lead
   const { data: userDepartment, isLoading: departmentLoading } = useQuery<Department>({
@@ -58,6 +68,86 @@ export default function Profile() {
     navigator.clipboard.writeText(text);
   };
 
+  // Photo upload mutation
+  const uploadPhotoMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const formData = new FormData();
+      formData.append('photo', file);
+      
+      const token = localStorage.getItem('auth_token');
+      const response = await fetch('/api/users/profile/photo', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+        },
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to upload photo');
+      }
+      
+      return response.json();
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/me'] });
+      setIsEditDialogOpen(false);
+      setSelectedFile(null);
+      setPreviewUrl(null);
+      toast({
+        title: "Profile photo updated",
+        description: "Your profile picture has been successfully updated.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Upload failed",
+        description: "Failed to upload profile photo. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      // Check file size (5MB limit)
+      if (file.size > 5 * 1024 * 1024) {
+        toast({
+          title: "File too large",
+          description: "Please select an image smaller than 5MB.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Check file type
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: "Invalid file type",
+          description: "Please select an image file.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      setSelectedFile(file);
+      
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreviewUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleUpload = () => {
+    if (selectedFile) {
+      uploadPhotoMutation.mutate(selectedFile);
+    }
+  };
+
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -97,12 +187,82 @@ export default function Profile() {
             <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <Avatar className="h-20 w-20 border-4 border-white">
-                    <AvatarImage src={user.photo || undefined} alt={user.fullName} />
-                    <AvatarFallback className="text-2xl bg-white text-hungryhub-red">
-                      {user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
+                  <div className="relative">
+                    <Avatar className="h-20 w-20 border-4 border-white">
+                      <AvatarImage src={user.photo || undefined} alt={user.fullName} />
+                      <AvatarFallback className="text-2xl bg-white text-hungryhub-red">
+                        {user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+                      <DialogTrigger asChild>
+                        <Button 
+                          size="sm" 
+                          className="absolute -bottom-1 -right-1 h-8 w-8 rounded-full bg-white text-hungryhub-red hover:bg-gray-100 border-2 border-hungryhub-red"
+                        >
+                          <Camera className="h-4 w-4" />
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                          <DialogTitle>Update Profile Photo</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                          <div className="flex flex-col items-center gap-4">
+                            <Avatar className="h-24 w-24 border-4 border-hungryhub-red">
+                              <AvatarImage src={previewUrl || user.photo || undefined} alt={user.fullName} />
+                              <AvatarFallback className="text-2xl bg-hungryhub-red text-white">
+                                {user.fullName.split(' ').map(n => n[0]).join('').toUpperCase()}
+                              </AvatarFallback>
+                            </Avatar>
+                            
+                            <div className="grid w-full max-w-sm items-center gap-1.5">
+                              <Label htmlFor="photo">Choose new photo</Label>
+                              <Input
+                                id="photo"
+                                type="file"
+                                accept="image/*"
+                                onChange={handleFileSelect}
+                                className="cursor-pointer"
+                              />
+                              <p className="text-sm text-gray-500">
+                                Maximum file size: 5MB. Supported formats: JPG, PNG, GIF
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-end gap-2">
+                            <Button
+                              variant="outline"
+                              onClick={() => {
+                                setIsEditDialogOpen(false);
+                                setSelectedFile(null);
+                                setPreviewUrl(null);
+                              }}
+                            >
+                              Cancel
+                            </Button>
+                            <Button
+                              onClick={handleUpload}
+                              disabled={!selectedFile || uploadPhotoMutation.isPending}
+                            >
+                              {uploadPhotoMutation.isPending ? (
+                                <>
+                                  <Upload className="h-4 w-4 mr-2 animate-spin" />
+                                  Uploading...
+                                </>
+                              ) : (
+                                <>
+                                  <Upload className="h-4 w-4 mr-2" />
+                                  Upload Photo
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </div>
                   <div>
                     <h1 className="text-3xl font-bold">{user.fullName}</h1>
                     <p className="text-xl opacity-90">@{user.nickname}</p>
