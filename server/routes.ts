@@ -305,9 +305,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           customDescription: posts.customDescription,
           userName: users.fullName,
           userDepartment: users.department,
+          socialAccountUsername: socialAccounts.username,
+          socialAccountDisplayName: socialAccounts.displayName,
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
+        .leftJoin(socialAccounts, eq(posts.socialAccountId, socialAccounts.id))
         .orderBy(desc(posts.createdAt));
       
       res.json(postsList);
@@ -344,9 +347,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
           customDescription: posts.customDescription,
           userName: users.fullName,
           userDepartment: users.department,
+          socialAccountUsername: socialAccounts.username,
+          socialAccountDisplayName: socialAccounts.displayName,
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
+        .leftJoin(socialAccounts, eq(posts.socialAccountId, socialAccounts.id))
         .orderBy(desc(posts.createdAt))
         .limit(limit + 1) // Get one extra to check if there are more
         .offset(offset);
@@ -408,6 +414,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/posts", async (req, res) => {
     try {
       const postData = insertPostSchema.parse(req.body);
+      
+      // Check for duplicate post URL
+      const existingPost = await db
+        .select()
+        .from(posts)
+        .where(eq(posts.postUrl, postData.postUrl))
+        .limit(1);
+      
+      if (existingPost.length > 0) {
+        const postUser = await db
+          .select({ userName: users.fullName, department: users.department })
+          .from(users)
+          .where(eq(users.id, existingPost[0].userId))
+          .limit(1);
+        
+        res.status(409).json({ 
+          message: "This social media link has already been submitted",
+          duplicatePost: {
+            platform: existingPost[0].platform,
+            challengeName: existingPost[0].challengeName,
+            userName: postUser[0]?.userName || "Unknown",
+            department: postUser[0]?.department || "Unknown",
+            submittedAt: existingPost[0].createdAt
+          }
+        });
+        return;
+      }
+      
       const post = await storage.createPost(postData);
       res.status(201).json(post);
     } catch (error) {

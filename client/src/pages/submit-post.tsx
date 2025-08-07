@@ -165,7 +165,21 @@ export default function SubmitPost() {
         customDescription: data.customDescription || null,
       };
 
-      return apiRequest("POST", "/api/posts", postData);
+      const response = await fetch("/api/posts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(postData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        if (response.status === 409) {
+          throw new Error(`Duplicate submission: This link was already posted by ${errorData.duplicatePost?.userName} (${errorData.duplicatePost?.department}) for "${errorData.duplicatePost?.challengeName}"`);
+        }
+        throw new Error(errorData.message || "Failed to submit post");
+      }
+
+      return response.json();
     },
     onSuccess: () => {
       toast({
@@ -611,19 +625,26 @@ export default function SubmitPost() {
               <div 
                 key={post.id}
                 className={`flex items-center justify-between p-4 rounded-lg border ${
-                  post.status === 'approved' 
+                  post.status === 'approved' || post.status === 'validated'
                     ? 'bg-green-50 border-green-200' 
+                    : post.status === 'rejected'
+                    ? 'bg-red-50 border-red-200'
                     : 'bg-yellow-50 border-yellow-200'
                 }`}
               >
                 <div className="flex items-center">
                   <span className="text-2xl mr-3">
-                    {post.status === 'approved' ? '✅' : '⏳'}
+                    {post.status === 'approved' || post.status === 'validated' ? '✅' : 
+                     post.status === 'rejected' ? '❌' : '⏳'}
                   </span>
                   <div>
                     <p className="font-semibold">{post.challengeName}</p>
                     <p className="text-sm text-gray-600">
-                      {post.platform === 'tiktok' ? 'TikTok' : 'Instagram'} • {
+                      {post.platform === 'tiktok' ? 'TikTok' : 
+                       post.platform === 'instagram' ? 'Instagram' :
+                       post.platform === 'lemon8' ? 'Lemon8' :
+                       post.platform === 'linkedin' ? 'LinkedIn' :
+                       post.platform} • @{post.socialAccountUsername || 'Unknown'} ({post.socialAccountDisplayName || post.userName}) • {
                         new Date(post.createdAt).toLocaleDateString()
                       }
                     </p>
@@ -631,12 +652,15 @@ export default function SubmitPost() {
                 </div>
                 <div className="text-right">
                   <p className={`font-semibold ${
-                    post.status === 'approved' ? 'text-green-600' : 'text-yellow-600'
+                    post.status === 'approved' || post.status === 'validated' ? 'text-green-600' : 
+                    post.status === 'rejected' ? 'text-red-600' : 'text-yellow-600'
                   }`}>
-                    {post.status === 'approved' ? 'Approved' : 'Pending'}
+                    {post.status === 'approved' || post.status === 'validated' ? 'Approved' : 
+                     post.status === 'rejected' ? 'Rejected' : 'Pending'}
                   </p>
                   <p className="text-sm text-gray-600">
-                    {post.status === 'approved' ? `฿${post.earnings} credited` : 'Under review'}
+                    {post.status === 'approved' || post.status === 'validated' ? `${post.points} points earned` : 
+                     post.status === 'rejected' ? 'Not eligible for points' : 'Under review'}
                   </p>
                 </div>
               </div>
