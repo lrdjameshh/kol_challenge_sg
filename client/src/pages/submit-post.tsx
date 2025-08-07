@@ -189,12 +189,23 @@ export default function SubmitPost() {
       form.reset();
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
     },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to submit post. Please try again.",
-        variant: "destructive",
-      });
+    onError: (error: any) => {
+      const errorMessage = error.message || "Failed to submit post. Please try again.";
+      
+      // Check if it's a duplicate post error
+      if (errorMessage.includes("Duplicate submission") || errorMessage.includes("already been submitted")) {
+        toast({
+          title: "Post URL has already been added",
+          description: errorMessage.replace("Duplicate submission: ", ""),
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: errorMessage,
+          variant: "destructive",
+        });
+      }
     },
   });
 
