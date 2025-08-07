@@ -653,7 +653,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .where(eq(users.department, teamName))
         .orderBy(posts.createdAt);
 
-      // Calculate team totals
+      // Calculate team totals (exclude rejected posts)
       const teamTotals = await db
         .select({
           totalPosts: count(posts.id),
@@ -662,7 +662,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(eq(users.department, teamName));
+        .where(sql`${users.department} = ${teamName} AND ${posts.status} != 'rejected'`);
 
       res.json({
         teamName,
@@ -701,7 +701,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .where(eq(posts.challengeId, challengeId))
         .orderBy(desc(posts.points));
 
-      // Calculate leaderboard by department for this challenge
+      // Calculate leaderboard by department for this challenge (exclude rejected posts)
       const departmentStats = await db
         .select({
           department: users.department,
@@ -711,7 +711,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${posts.challengeId} = ${challengeId} AND ${users.department} IS NOT NULL`)
+        .where(sql`${posts.challengeId} = ${challengeId} AND ${users.department} IS NOT NULL AND ${posts.status} != 'rejected'`)
         .groupBy(users.department)
         .orderBy(desc(sum(posts.points)));
 
@@ -738,7 +738,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/leaderboard/team", async (req, res) => {
     try {
-      // Get team leaderboard based on points sum
+      // Get team leaderboard based on points sum (exclude rejected posts)
       const teamLeaderboard = await db
         .select({
           teamName: users.department,
@@ -749,7 +749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${users.department} IS NOT NULL`)
+        .where(sql`${users.department} IS NOT NULL AND ${posts.status} != 'rejected'`)
         .groupBy(users.department)
         .orderBy(desc(sum(posts.points)));
 

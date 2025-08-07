@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { posts, pointsSystem, users, socialAccounts } from "@shared/schema";
-import { eq, sum, count } from "drizzle-orm";
+import { eq, sum, count, sql } from "drizzle-orm";
 
 export interface PostCalculationResult {
   postId: number;
@@ -153,7 +153,7 @@ async function isNewAccount(socialAccountId: number | null): Promise<boolean> {
 }
 
 async function updateUserTotals(): Promise<void> {
-  // Aggregate points by user and update user totals
+  // Aggregate points by user and update user totals (exclude rejected posts)
   const userAggregates = await db
     .select({
       userId: posts.userId,
@@ -162,6 +162,7 @@ async function updateUserTotals(): Promise<void> {
       totalViews: sum(posts.views)
     })
     .from(posts)
+    .where(sql`${posts.status} != 'rejected'`)
     .groupBy(posts.userId);
   
   for (const aggregate of userAggregates) {
