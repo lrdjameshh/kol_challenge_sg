@@ -339,10 +339,10 @@ export default function ChallengesPrizes() {
                 Week {selectedWeek} Challenges Coming Soon
               </h3>
               <p className="text-gray-500 mb-4">
-                New challenges will be revealed on Sunday at 3:00 PM Bangkok time.
+                New challenges will be revealed on Wednesday at midnight Bangkok time.
               </p>
               <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">
-                Reveals Sunday 3:00 PM (Bangkok Time)
+                Reveals Wednesday Midnight (Bangkok Time)
               </Badge>
             </div>
           ) : (
