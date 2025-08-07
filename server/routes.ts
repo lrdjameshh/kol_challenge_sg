@@ -1013,6 +1013,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/social-accounts", async (req, res) => {
     try {
       const accountData = insertSocialAccountSchema.parse(req.body);
+      
+      // Check for duplicate profile URL
+      const existingAccount = await db
+        .select()
+        .from(socialAccounts)
+        .where(eq(socialAccounts.profileUrl, accountData.profileUrl))
+        .limit(1);
+      
+      if (existingAccount.length > 0) {
+        res.status(409).json({ 
+          message: "An account with this profile URL already exists",
+          duplicateAccount: {
+            platform: existingAccount[0].platform,
+            displayName: existingAccount[0].displayName,
+            teamName: existingAccount[0].teamName
+          }
+        });
+        return;
+      }
+      
       const [newAccount] = await db
         .insert(socialAccounts)
         .values(accountData)

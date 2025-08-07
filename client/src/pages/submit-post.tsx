@@ -119,7 +119,14 @@ export default function SubmitPost() {
         },
         body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error("Failed to add account");
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        if (response.status === 409) {
+          throw new Error(`Duplicate account: This profile URL is already registered to ${errorData.duplicateAccount?.displayName} (${errorData.duplicateAccount?.teamName} team)`);
+        }
+        throw new Error(errorData.message || "Failed to add account");
+      }
       return response.json();
     },
     onSuccess: () => {
