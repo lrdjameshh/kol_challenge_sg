@@ -44,20 +44,24 @@ function isWeekVisible(week: number): boolean {
   const now = new Date();
   const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
   
-  // Campaign starts August 1, 2025
+  // Campaign starts August 1, 2025 (Thursday) - challenges run Wednesday to Wednesday
   const campaignStart = new Date('2025-08-01T00:00:00+07:00'); // Bangkok timezone
   
-  // Calculate which week we're currently in
+  // Calculate which week we're currently in based on Wednesday cycles
+  // First, find how many days since campaign start
   const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
   const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-  const currentWeek = Math.floor(daysDiff / 7) + 1;
   
-  // Check if it's Sunday 3pm or later for the week reveal
-  const sundayRevealTime = new Date(campaignStart);
-  sundayRevealTime.setDate(sundayRevealTime.getDate() + (week - 1) * 7 - 1); // Sunday before the week
-  sundayRevealTime.setHours(15, 0, 0, 0); // 3pm Bangkok time
+  // Adjust for Wednesday start: campaign starts on Thursday (Aug 1), so first Wednesday is Aug 7 (6 days later)
+  const adjustedDays = daysDiff + 3; // Thursday = 3 days before next Wednesday
+  const currentWeek = Math.floor(adjustedDays / 7) + 1;
   
-  return bangkokTime >= sundayRevealTime;
+  // Check if it's Wednesday midnight or later for the week reveal
+  const wednesdayRevealTime = new Date(campaignStart);
+  wednesdayRevealTime.setDate(wednesdayRevealTime.getDate() + (week - 1) * 7 + 3); // Wednesday of the week (Thursday + 3 days = Sunday, + 3 more = Wednesday)
+  wednesdayRevealTime.setHours(0, 0, 0, 0); // Midnight Bangkok time
+  
+  return bangkokTime >= wednesdayRevealTime;
 }
 
 function getWeekStatus(week: number): 'past' | 'current' | 'future' {
@@ -67,7 +71,10 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const campaignStart = new Date('2025-08-01T00:00:00+07:00');
   const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
   const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-  const currentWeek = Math.floor(daysDiff / 7) + 1;
+  
+  // Adjust for Wednesday cycles: campaign starts Thursday, so first Wednesday is 6 days later
+  const adjustedDays = daysDiff + 3;
+  const currentWeek = Math.floor(adjustedDays / 7) + 1;
   
   if (week < currentWeek) return 'past';
   if (week === currentWeek) return 'current';

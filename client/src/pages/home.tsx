@@ -142,6 +142,14 @@ export default function Home() {
                   <span className="text-hungryhub-dark font-semibold">August 1, 2025</span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">Challenge Schedule</span>
+                  <span className="text-hungryhub-dark font-semibold">Wednesday to Wednesday</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-gray-100">
+                  <span className="text-gray-600 font-medium">Challenge Release</span>
+                  <span className="text-hungryhub-dark font-semibold">Wednesdays at Midnight</span>
+                </div>
+                <div className="flex justify-between items-center py-3 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">End Date</span>
                   <span className="text-hungryhub-dark font-semibold">September 15, 2025</span>
                 </div>

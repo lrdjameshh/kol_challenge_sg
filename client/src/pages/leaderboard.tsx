@@ -160,10 +160,10 @@ export default function Leaderboard() {
                   <div className="flex items-center gap-4">
                     <div className="text-right">
                       <div className="text-2xl font-bold text-hungryhub-red">
-{team.totalPoints?.toLocaleString() || 0} {t('points')}
+{(team.totalPoints || 0).toLocaleString()} {t('points')}
                       </div>
                       <div className="text-sm text-gray-600">
-{team.totalPosts} {t('posts')} • {team.totalViews?.toLocaleString() || 0} {t('views')}
+{(team.totalPosts || 0).toLocaleString()} {t('posts')} • {(team.totalViews || 0).toLocaleString()} {t('views')}
                       </div>
                     </div>
                     <Dialog>
@@ -193,19 +193,19 @@ export default function Leaderboard() {
                             <div className="grid grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-hungryhub-red">
-                                  {teamDetails.totals.totalPoints || 0}
+                                  {(teamDetails.totals.totalPoints || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">{t('totalPoints')}</div>
                               </div>
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-blue-600">
-                                  {teamDetails.totals.totalPosts || 0}
+                                  {(teamDetails.totals.totalPosts || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Posts</div>
                               </div>
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-green-600">
-                                  {teamDetails.totals.totalViews?.toLocaleString() || 0}
+                                  {(teamDetails.totals.totalViews || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Views</div>
                               </div>
@@ -242,10 +242,10 @@ export default function Leaderboard() {
                                       </div>
                                       <div className="text-right">
                                         <div className="text-lg font-bold text-hungryhub-red">
-                                          {post.points} pts
+                                          {post.points.toLocaleString()} pts
                                         </div>
                                         <div className="text-sm text-gray-600">
-                                          {post.views} views
+                                          {post.views.toLocaleString()} views
                                         </div>
                                         <div className="flex flex-col gap-1">
                                           <a 
