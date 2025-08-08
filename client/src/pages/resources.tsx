@@ -226,22 +226,45 @@ export default function Resources() {
   const campaignGuidelines = [
     {
       title: isEnglish ? "📊 HungryHub Points System" : "📊 ระบบคะแนน HungryHub",
-    content: isEnglish ? [
-      "🎥 Video Content: +100 base points | Per view: ×1 point | Per engagement: ×1.5 points",
-      "✍️ Blog Articles: +1000 base points (min 300 words, 50% penalty if under) | Per view: ×4 | Per engagement: ×6",
-      "📸 Photo Posts: +50 base points | Per engagement: ×3 points",
-      "⚡️ Short-Form Content: Review/Tweet/LinkedIn: +50 points | LinkedIn engagement: ×2 | Add photo: +100 bonus",
-      "🚀 New Account Bonus: 1.5× multiplier on all points for new social media accounts created for campaign",
-      "💰 Affiliate Booking: +1500 points per booking | Per ฿1 spent (GMV): ×3 points"
-    ] : [
-      "🎥 เนื้อหาวิดีโอ: +100 คะแนนพื้นฐาน | ต่อการดู: ×1 คะแนน | ต่อการมีส่วนร่วม: ×1.5 คะแนน",
-      "✍️ บทความบล็อก: +1000 คะแนนพื้นฐาน (ขั้นต่ำ 300 คำ, ปรับลด 50% หากต่ำกว่า) | ต่อการดู: ×4 | ต่อการมีส่วนร่วม: ×6",
-      "📸 โพสต์ภาพ: +50 คะแนนพื้นฐาน | ต่อการมีส่วนร่วม: ×3 คะแนน",
-      "⚡️ เนื้อหาแบบสั้น: รีวิว/ทวีต/LinkedIn: +50 คะแนน | การมีส่วนร่วม LinkedIn: ×2 | เพิ่มภาพ: +100 โบนัส",
-      "🚀 โบนัสบัญชีใหม่: ตัวคูณ 1.5× สำหรับทุกคะแนนสำหรับบัญชีโซเชียลมีเดียใหม่ที่สร้างสำหรับแคมเปญ",
-      "💰 การจองพันธมิตร: +1500 คะแนนต่อการจอง | ต่อ ฿1 ที่ใช้ (GMV): ×3 คะแนน"
-    ]
-  },
+      isTable: true,
+      tableData: isEnglish ? [
+        { category: "Video content", action: "Posting a video", multiplier: "100" },
+        { category: "", action: "Views", multiplier: "1" },
+        { category: "", action: "Total Engagements", multiplier: "1.5" },
+        { category: "Blog Article (min 300 word)", action: "Posting blog Article", multiplier: "1000" },
+        { category: "", action: "Views", multiplier: "4" },
+        { category: "", action: "Total Engagements", multiplier: "6" },
+        { category: "Photo Post", action: "Posting a Photo", multiplier: "75" },
+        { category: "", action: "Total Engagements", multiplier: "3" },
+        { category: "Short Content", action: "", multiplier: "" },
+        { category: "Reviews", action: "Per Review", multiplier: "50" },
+        { category: "Tweets", action: "Per Tweet", multiplier: "50" },
+        { category: "LinkedIn Post", action: "Per LinkedIn", multiplier: "50" },
+        { category: "", action: "Engagements", multiplier: "2" },
+        { category: "", action: "Add photo", multiplier: "100" },
+        { category: "", action: "Get additional 1.5 Boost for new social media (social media accounts created for the campaign)", multiplier: "" },
+        { category: "Affiliate Booking points", action: "Per successful booking", multiplier: "1500" },
+        { category: "", action: "GMV Spent", multiplier: "3" }
+      ] : [
+        { category: "เนื้อหาวิดีโอ", action: "โพสต์วิดีโอ", multiplier: "100" },
+        { category: "", action: "ยอดดู", multiplier: "1" },
+        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "1.5" },
+        { category: "บทความบล็อก (ขั้นต่ำ 300 คำ)", action: "โพสต์บทความบล็อก", multiplier: "1000" },
+        { category: "", action: "ยอดดู", multiplier: "4" },
+        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "6" },
+        { category: "โพสต์ภาพ", action: "โพสต์ภาพ", multiplier: "75" },
+        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "3" },
+        { category: "เนื้อหาแบบสั้น", action: "", multiplier: "" },
+        { category: "รีวิว", action: "ต่อรีวิว", multiplier: "50" },
+        { category: "ทวีต", action: "ต่อทวีต", multiplier: "50" },
+        { category: "โพสต์ LinkedIn", action: "ต่อ LinkedIn", multiplier: "50" },
+        { category: "", action: "การมีส่วนร่วม", multiplier: "2" },
+        { category: "", action: "เพิ่มภาพ", multiplier: "100" },
+        { category: "", action: "รับโบนัส 1.5 เท่าสำหรับโซเชียลมีเดียใหม่ (บัญชีที่สร้างสำหรับแคมเปญ)", multiplier: "" },
+        { category: "คะแนนการจองพันธมิตร", action: "ต่อการจองที่สำเร็จ", multiplier: "1500" },
+        { category: "", action: "GMV ที่ใช้", multiplier: "3" }
+      ]
+    },
   {
     title: isEnglish ? "HungryHub Brand Guidelines" : "แนวทาง HungryHub",
     content: [
@@ -525,14 +548,49 @@ export default function Resources() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-3">
-                  {section.content.map((item, itemIndex) => (
-                    <li key={itemIndex} className="text-sm text-gray-600 flex items-start gap-2">
-                      <span className="text-hungryhub-red font-bold">•</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                {section.isTable && section.tableData ? (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse border border-gray-300">
+                      <thead>
+                        <tr className="bg-gray-50">
+                          <th className="border border-gray-300 px-4 py-2 text-left font-semibold">
+                            {isEnglish ? 'Content Type' : 'ประเภทเนื้อหา'}
+                          </th>
+                          <th className="border border-gray-300 px-4 py-2 text-left font-semibold">
+                            {isEnglish ? 'Points system' : 'ระบบคะแนน'}
+                          </th>
+                          <th className="border border-gray-300 px-4 py-2 text-left font-semibold">
+                            {isEnglish ? 'Multiplier' : 'ตัวคูณ'}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.tableData.map((row, rowIndex) => (
+                          <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                            <td className="border border-gray-300 px-4 py-2 font-medium">
+                              {row.category}
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2">
+                              {row.action}
+                            </td>
+                            <td className="border border-gray-300 px-4 py-2 text-center font-semibold">
+                              {row.multiplier}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <ul className="space-y-3">
+                    {section.content?.map((item, itemIndex) => (
+                      <li key={itemIndex} className="text-sm text-gray-600 flex items-start gap-2">
+                        <span className="text-hungryhub-red font-bold">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </CardContent>
             </Card>
           ))}
