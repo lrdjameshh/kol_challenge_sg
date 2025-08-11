@@ -47,19 +47,13 @@ function isWeekVisible(week: number): boolean {
   // Campaign starts August 1, 2025 (Thursday) - challenges run Wednesday to Wednesday
   const campaignStart = new Date('2025-08-01T00:00:00+07:00'); // Bangkok timezone
   
-  // Calculate which week we're currently in based on Wednesday cycles
-  // First, find how many days since campaign start
-  const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
-  const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  // Calculate when the specific week's challenges should be revealed (Wednesday midnight)
+  // Week 1 starts on the first Wednesday after campaign start: August 7, 2025
+  const firstWednesday = new Date('2025-08-07T00:00:00+07:00'); // First Wednesday
   
-  // Adjust for Wednesday start: campaign starts on Thursday (Aug 1), so first Wednesday is Aug 7 (6 days later)
-  const adjustedDays = daysDiff + 3; // Thursday = 3 days before next Wednesday
-  const currentWeek = Math.floor(adjustedDays / 7) + 1;
-  
-  // Check if it's Wednesday midnight or later for the week reveal
-  const wednesdayRevealTime = new Date(campaignStart);
-  wednesdayRevealTime.setDate(wednesdayRevealTime.getDate() + (week - 1) * 7 + 3); // Wednesday of the week (Thursday + 3 days = Sunday, + 3 more = Wednesday)
-  wednesdayRevealTime.setHours(0, 0, 0, 0); // Midnight Bangkok time
+  // Calculate the reveal time for this specific week
+  const wednesdayRevealTime = new Date(firstWednesday);
+  wednesdayRevealTime.setDate(wednesdayRevealTime.getDate() + (week - 1) * 7);
   
   return bangkokTime >= wednesdayRevealTime;
 }
@@ -68,17 +62,19 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const now = new Date();
   const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
   
-  const campaignStart = new Date('2025-08-01T00:00:00+07:00');
-  const timeDiff = bangkokTime.getTime() - campaignStart.getTime();
-  const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  // Week 1 starts on Wednesday August 7, 2025
+  const firstWednesday = new Date('2025-08-07T00:00:00+07:00');
   
-  // Adjust for Wednesday cycles: campaign starts Thursday, so first Wednesday is 6 days later
-  const adjustedDays = daysDiff + 3;
-  const currentWeek = Math.floor(adjustedDays / 7) + 1;
+  // Calculate start and end of the requested week
+  const weekStart = new Date(firstWednesday);
+  weekStart.setDate(weekStart.getDate() + (week - 1) * 7);
   
-  if (week < currentWeek) return 'past';
-  if (week === currentWeek) return 'current';
-  return 'future';
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekEnd.getDate() + 7); // Next Wednesday
+  
+  if (bangkokTime < weekStart) return 'future';
+  if (bangkokTime >= weekEnd) return 'past';
+  return 'current';
 }
 
 export default function ChallengesPrizes() {
