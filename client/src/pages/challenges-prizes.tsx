@@ -77,6 +77,26 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   return 'current';
 }
 
+// Helper function to get the current week for prize distribution (Wednesday schedule)
+function getCurrentDistributionWeek(): number {
+  const now = new Date();
+  const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
+  
+  // Week 1 starts on Wednesday August 7, 2025
+  const firstWednesday = new Date('2025-08-07T00:00:00+07:00');
+  
+  // If we're before the first Wednesday, return week 0 (pre-campaign)
+  if (bangkokTime < firstWednesday) return 0;
+  
+  // Calculate which week we're in
+  const timeDiff = bangkokTime.getTime() - firstWednesday.getTime();
+  const daysDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+  const currentWeek = Math.floor(daysDiff / 7) + 1;
+  
+  // Cap at week 7 (campaign end)
+  return Math.min(currentWeek, 7);
+}
+
 export default function ChallengesPrizes() {
   const [selectedWeek, setSelectedWeek] = useState(1);
   const [distributionDialog, setDistributionDialog] = useState<Prize | null>(null);
@@ -672,18 +692,37 @@ export default function ChallengesPrizes() {
           <div className="flex items-center justify-center gap-4">
             <span className="text-sm font-medium">Select Week:</span>
             <div className="flex gap-2">
-              {[1, 2, 3, 4, 5, 6, 7].map((week) => (
-                <Button
-                  key={week}
-                  variant={selectedWeek === week ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedWeek(week)}
-                  className={selectedWeek === week ? "bg-hungryhub-red" : ""}
-                >
-                  Week {week}
-                </Button>
-              ))}
+              {[1, 2, 3, 4, 5, 6, 7].map((week) => {
+                const currentWeek = getCurrentDistributionWeek();
+                const isAvailable = week <= currentWeek;
+                const isCurrent = week === currentWeek;
+                
+                return (
+                  <Button
+                    key={week}
+                    variant={selectedWeek === week ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedWeek(week)}
+                    className={`${selectedWeek === week ? "bg-hungryhub-red" : ""} ${
+                      isCurrent ? "ring-2 ring-green-400" : ""
+                    } ${!isAvailable ? "opacity-50" : ""}`}
+                    title={
+                      !isAvailable ? "Week not yet available" :
+                      isCurrent ? "Current week" : ""
+                    }
+                  >
+                    Week {week}
+                    {isCurrent && <span className="ml-1 text-xs">●</span>}
+                  </Button>
+                );
+              })}
             </div>
+          </div>
+          
+          <div className="text-center text-sm text-gray-600">
+            Current distribution week: <strong>{getCurrentDistributionWeek()}</strong> 
+            {getCurrentDistributionWeek() === 0 && " (Campaign not yet started)"}
+            <span className="ml-2">• Prizes distributed on Wednesday schedule</span>
           </div>
 
           {/* Weekly Prizes Grid */}
@@ -789,17 +828,43 @@ export default function ChallengesPrizes() {
           {/* Undistributed Prizes */}
           <div>
             <h2 className="text-xl font-bold text-hungryhub-dark mb-4">Pending Distributions</h2>
+            <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <p className="text-sm text-blue-800">
+                <strong>Distribution Schedule:</strong> Prizes are available for distribution based on the Wednesday-to-Wednesday challenge cycle. 
+                Current distribution week: {getCurrentDistributionWeek()} 
+                {getCurrentDistributionWeek() === 0 && " (Pre-campaign)"}
+              </p>
+            </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {allPrizes?.filter(p => !p.isDistributed).map((prize) => (
+              {allPrizes?.filter(p => {
+                // Only show undistributed prizes
+                if (p.isDistributed) return false;
+                
+                // Always show special prizes (no distribution week)
+                if (!p.distributionWeek) return true;
+                
+                // Show weekly prizes only if their week has started (Wednesday schedule)
+                const currentWeek = getCurrentDistributionWeek();
+                return p.distributionWeek <= currentWeek;
+              }).map((prize) => (
                 <Card key={prize.id} className="hover:shadow-md transition-shadow">
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <CardTitle className="text-base leading-tight mb-2">{prize.name}</CardTitle>
                         <div className="flex items-center gap-2">
-                          {prize.distributionWeek && (
+                          {prize.distributionWeek ? (
                             <Badge variant="outline" className="text-xs">
                               Week {prize.distributionWeek}
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-xs bg-purple-50 text-purple-700 border-purple-300">
+                              Special Prize
+                            </Badge>
+                          )}
+                          {prize.distributionWeek && prize.distributionWeek <= getCurrentDistributionWeek() && (
+                            <Badge className="text-xs bg-green-100 text-green-800">
+                              Ready to Distribute
                             </Badge>
                           )}
                         </div>
