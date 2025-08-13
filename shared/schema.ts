@@ -59,6 +59,7 @@ export const posts = pgTable("posts", {
   rewards: text("rewards").default(""),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   customDescription: text("custom_description"),
+  restaurantName: text("restaurant_name"), // For challenges like "The Underdog Challenge"
 });
 
 export const departments = pgTable("departments", {

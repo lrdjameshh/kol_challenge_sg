@@ -34,7 +34,17 @@ const formSchema = z.object({
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
+  restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
+}).refine((data) => {
+  // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
+  if (data.challengeType === "preset" && data.challengeId === 4) {
+    return data.restaurantName && data.restaurantName.trim().length > 0;
+  }
+  return true;
+}, {
+  message: "Restaurant name is required for The Underdog Challenge",
+  path: ["restaurantName"],
 });
 
 const socialAccountSchema = z.object({
@@ -93,6 +103,7 @@ export default function SubmitPost() {
       challengeType: "preset",
       challengeId: undefined,
       customDescription: "",
+      restaurantName: "",
       taggedHungryHub: false,
     },
   });
@@ -550,6 +561,51 @@ export default function SubmitPost() {
                           </FormItem>
                         )}
                       />
+                      {/* Restaurant Name Field for Challenge ID 4 */}
+                      {form.watch("challengeId") === 4 && (
+                        <div className="mt-4">
+                          <FormField
+                            control={form.control}
+                            name="restaurantName"
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>🏪 Restaurant Name (Required for The Underdog Challenge)</FormLabel>
+                                <FormControl>
+                                  <Select onValueChange={field.onChange} value={field.value}>
+                                    <SelectTrigger>
+                                      <SelectValue placeholder="Select restaurant from the list" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="28Ventotto">28Ventotto</SelectItem>
+                                      <SelectItem value="82 Concept">82 Concept</SelectItem>
+                                      <SelectItem value="Akimitsu">Akimitsu</SelectItem>
+                                      <SelectItem value="Beastie">Beastie</SelectItem>
+                                      <SelectItem value="CIBO Bangkok">CIBO Bangkok</SelectItem>
+                                      <SelectItem value="EKKA Indian Grill and Bar">EKKA Indian Grill and Bar</SelectItem>
+                                      <SelectItem value="Embers">Embers</SelectItem>
+                                      <SelectItem value="Makin bar & restaurant">Makin bar & restaurant</SelectItem>
+                                      <SelectItem value="Hannari Cafe de Kyoto Thonglor">Hannari Cafe de Kyoto Thonglor</SelectItem>
+                                      <SelectItem value="SM168 Restaurant & Bar">SM168 Restaurant & Bar</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </FormControl>
+                                <p className="text-xs text-gray-500">
+                                  Choose from our underdog partner restaurants. 
+                                  <a 
+                                    href="https://docs.google.com/spreadsheets/d/1qYfcCwEjHLi4_mAOeNaQaAoXr95yK_1e9GooHYu66zY/edit?gid=251165720#gid=251165720" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="text-blue-500 hover:underline ml-1"
+                                  >
+                                    View full list →
+                                  </a>
+                                </p>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
+                      )}
                     </div>
                   )}
                   
