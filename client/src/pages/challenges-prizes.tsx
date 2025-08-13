@@ -47,22 +47,22 @@ function isWeekVisible(week: number): boolean {
   // Campaign starts August 1, 2025 (Thursday) - challenges run Wednesday to Wednesday
   const campaignStart = new Date('2025-08-01T00:00:00+07:00'); // Bangkok timezone
   
-  // Calculate when the specific week's challenges should be revealed (Wednesday midnight)
-  // Week 1 starts on the first Wednesday after campaign start: August 7, 2025
-  const firstWednesday = new Date('2025-08-07T00:00:00+07:00'); // First Wednesday
+  // Calculate when the specific week's challenges should be revealed (Tuesday midnight)
+  // Week 1 challenges revealed on Tuesday August 6, 2025 at midnight (for Wednesday start)
+  const firstTuesdayReveal = new Date('2025-08-06T00:00:00+07:00'); // First Tuesday reveal
   
-  // Calculate the reveal time for this specific week
-  const wednesdayRevealTime = new Date(firstWednesday);
-  wednesdayRevealTime.setDate(wednesdayRevealTime.getDate() + (week - 1) * 7);
+  // Calculate the reveal time for this specific week (every Tuesday at midnight)
+  const tuesdayRevealTime = new Date(firstTuesdayReveal);
+  tuesdayRevealTime.setDate(tuesdayRevealTime.getDate() + (week - 1) * 7);
   
-  return bangkokTime >= wednesdayRevealTime;
+  return bangkokTime >= tuesdayRevealTime;
 }
 
 function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const now = new Date();
   const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
   
-  // Week 1 starts on Wednesday August 7, 2025
+  // Week 1 starts on Wednesday August 7, 2025 (challenges revealed Tuesday night)
   const firstWednesday = new Date('2025-08-07T00:00:00+07:00');
   
   // Calculate start and end of the requested week
@@ -722,7 +722,7 @@ export default function ChallengesPrizes() {
           <div className="text-center text-sm text-gray-600">
             Current distribution week: <strong>{getCurrentDistributionWeek()}</strong> 
             {getCurrentDistributionWeek() === 0 && " (Campaign not yet started)"}
-            <span className="ml-2">• Prizes distributed on Wednesday schedule</span>
+            <span className="ml-2">• Challenges revealed Tuesday midnight, prizes on Wednesday schedule</span>
           </div>
 
           {/* Weekly Prizes Grid */}
