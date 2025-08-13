@@ -390,7 +390,35 @@ export default function ChallengesPrizes() {
                       </div>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <p className="text-gray-700">{challenge.description}</p>
+                      <div className="text-gray-700 space-y-3">
+                        {challenge.description.split('\n\n').map((paragraph: string, index: number) => (
+                          <div key={index}>
+                            {paragraph.includes('Ideas:') ? (
+                              <div>
+                                <h4 className="font-semibold text-hungryhub-dark mb-2">💡 Content Ideas:</h4>
+                                <div className="space-y-2 ml-2">
+                                  {paragraph.split('\n').slice(1).map((idea: string, ideaIndex: number) => {
+                                    if (idea.trim()) {
+                                      const [title, ...rest] = idea.split(':');
+                                      return (
+                                        <div key={ideaIndex} className="bg-gray-50 p-3 rounded-lg border-l-4 border-hungryhub-red">
+                                          <h5 className="font-medium text-hungryhub-dark">{title.trim()}</h5>
+                                          {rest.length > 0 && (
+                                            <p className="text-sm text-gray-600 mt-1">{rest.join(':').trim()}</p>
+                                          )}
+                                        </div>
+                                      );
+                                    }
+                                    return null;
+                                  })}
+                                </div>
+                              </div>
+                            ) : (
+                              <p className="leading-relaxed">{paragraph}</p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
                       
                       <div className="space-y-3">
                         <div>
