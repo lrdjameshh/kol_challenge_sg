@@ -2,7 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Trophy, Target, Users, TrendingUp, Clock, FileText } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Calendar, Trophy, Target, Users, TrendingUp, Clock, FileText, HelpCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@assets/HungryHub image Hero_1753672549976.jpg";
@@ -116,7 +117,111 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <HelpCircle className="h-6 w-6 text-blue-600" />
+            </div>
+            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Get answers to common questions about the campaign rules, submissions, and scoring
+            </p>
+          </div>
 
+          <Card className="shadow-lg border-2 border-blue-200">
+            <CardContent className="p-6">
+              <Accordion type="single" collapsible className="w-full">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    Can I post content for a challenge after it has finished?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    Yes! You can submit content for past challenges under "Other Challenges" when submitting a post. 
+                    However, these submissions won't count toward the current week's challenge prizes but will still 
+                    contribute to your team's overall points throughout the campaign.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    What social media platforms are allowed for submissions?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    All challenges accept submissions from <strong>TikTok and Instagram</strong> only. Make sure your 
+                    content is posted on one of these authorized platforms and include the direct post URL when submitting.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    How are points calculated for my posts?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    Points are calculated based on multiple factors: views, engagement (likes, comments, shares), 
+                    content type multipliers, platform bonuses, and new account bonuses. Video content typically 
+                    earns higher points than photos. Check the leaderboard for detailed point breakdowns.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-4">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    When do new challenges get revealed each week?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    New challenges are revealed every <strong>Tuesday at midnight Bangkok time</strong> and run from 
+                    Wednesday to Wednesday. This gives you time to plan your content before the challenge week officially starts.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-5">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    Can I submit multiple posts for the same challenge?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    Yes! You can submit multiple posts for each challenge. Each submission earns points based on its 
+                    individual performance, so more quality content means more opportunities to score points for your team.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-6">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    What if my post gets rejected? Can I resubmit?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    If your post is rejected, you'll receive feedback on why it didn't meet the challenge requirements. 
+                    You can absolutely create and submit new content that addresses the feedback. There's no limit on 
+                    resubmissions as long as they meet the guidelines.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-7">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    How do team competitions work? Are there individual prizes?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    The campaign focuses on <strong>team-based competition only</strong>. All prizes are awarded to 
+                    winning teams, not individuals. Your posts contribute points to your department's team total, 
+                    fostering collaboration and collective success rather than individual competition.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-8">
+                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    Do I need to use my personal social media accounts?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-700 leading-relaxed">
+                    You can use personal accounts or create new dedicated accounts for the campaign. New accounts 
+                    receive bonus point multipliers to help level the playing field. Make sure to link your social 
+                    accounts in your profile for proper attribution.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Campaign Timeline & Participation Details */}
       <section className="py-20 px-6 bg-gray-50">
