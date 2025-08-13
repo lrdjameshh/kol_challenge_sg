@@ -257,7 +257,27 @@ const translations = {
     copy: 'Copy',
     visit: 'Visit',
     addToYourPages: 'Add to your pages',
-    trackSalesBookingGMV: 'Track sales, booking & GMV'
+    trackSalesBookingGMV: 'Track sales, booking & GMV',
+    
+    // FAQ Section
+    frequentlyAskedQuestions: 'Frequently Asked Questions',
+    faqDescription: 'Get answers to common questions about the campaign rules, submissions, and scoring',
+    faqQuestion1: 'Can I post content for a challenge after it has finished?',
+    faqAnswer1: 'Yes! You can submit content for past challenges under "Other Challenges" when submitting a post. However, these submissions won\'t count toward the current week\'s challenge prizes but will still contribute to your team\'s overall points throughout the campaign.',
+    faqQuestion2: 'What social media platforms are allowed for submissions?',
+    faqAnswer2: 'All social media platforms are authorized for submissions, including TikTok, Instagram, Lemon8, YouTube, Facebook, Twitter/X, and more. Simply include the direct post URL when submitting your content.',
+    faqQuestion3: 'How are points calculated for my posts?',
+    faqAnswer3: 'Points are calculated based on multiple factors: views, engagement (likes, comments, shares), content type multipliers, platform bonuses, and new account bonuses. Video content typically earns higher points than photos. Check the leaderboard for detailed point breakdowns.',
+    faqQuestion4: 'When do new challenges get revealed each week?',
+    faqAnswer4: 'New challenges are revealed every Tuesday at midnight Bangkok time and run from Wednesday to Wednesday. This gives you time to plan your content before the challenge week officially starts.',
+    faqQuestion5: 'Can I submit multiple posts for the same challenge?',
+    faqAnswer5: 'Yes! You can submit multiple posts for each challenge. Each submission earns points based on its individual performance, so more quality content means more opportunities to score points for your team.',
+    faqQuestion6: 'What if my post gets rejected? Can I resubmit?',
+    faqAnswer6: 'If your post is rejected, you\'ll receive feedback on why it didn\'t meet the challenge requirements. You can absolutely create and submit new content that addresses the feedback. There\'s no limit on resubmissions as long as they meet the guidelines.',
+    faqQuestion7: 'How do team competitions work? Are there individual prizes?',
+    faqAnswer7: 'The campaign focuses on team-based competition only. All prizes are awarded to winning teams, not individuals. Your posts contribute points to your department\'s team total, fostering collaboration and collective success rather than individual competition.',
+    faqQuestion8: 'Do I need to use my personal social media accounts?',
+    faqAnswer8: 'You can use personal accounts or create new dedicated accounts for the campaign. New accounts receive bonus point multipliers to help level the playing field. Make sure to link your social accounts in your profile for proper attribution.'
   },
   th: {
     // Navigation & General
@@ -510,7 +530,27 @@ const translations = {
     copy: 'คัดลอก',
     visit: 'เยี่ยมชม',
     addToYourPages: 'เพิ่มในหน้าของคุณ',
-    trackSalesBookingGMV: 'ติดตามยอดขาย การจอง และ GMV'
+    trackSalesBookingGMV: 'ติดตามยอดขาย การจอง และ GMV',
+    
+    // FAQ Section
+    frequentlyAskedQuestions: 'คำถามที่พบบ่อย',
+    faqDescription: 'รับคำตอบสำหรับคำถามทั่วไปเกี่ยวกับกฎของแคมเปญ การส่งผลงาน และการให้คะแนน',
+    faqQuestion1: 'ฉันสามารถโพสต์เนื้อหาสำหรับภารกิจที่จบไปแล้วได้ไหม?',
+    faqAnswer1: 'ได้! คุณสามารถส่งเนื้อหาสำหรับภารกิจที่ผ่านมาแล้วใต้หัวข้อ "ภารกิจอื่นๆ" เมื่อส่งโพสต์ อย่างไรก็ตาม การส่งงานเหล่านี้จะไม่นับเข้าสำหรับรางวัลภารกิจปัจจุบัน แต่จะยังคงสนับสนุนคะแนนรวมของทีมตลอดแคมเปญ',
+    faqQuestion2: 'แพลตฟอร์มโซเชียลมีเดียใดบ้างที่อนุญาตให้ส่งผลงาน?',
+    faqAnswer2: 'ทุกแพลตฟอร์มโซเชียลมีเดียได้รับอนุญาตสำหรับการส่งผลงาน รวมถึง TikTok, Instagram, Lemon8, YouTube, Facebook, Twitter/X และอื่นๆ เพียงใส่ URL โพสต์โดยตรงเมื่อส่งเนื้อหาของคุณ',
+    faqQuestion3: 'คะแนนสำหรับโพสต์ของฉันคำนวณอย่างไร?',
+    faqAnswer3: 'คะแนนคำนวณจากหลายปัจจัย: ยอดดู การมีส่วนร่วม (ไลค์ คอมเมนต์ แชร์) ตัวคูณประเภทเนื้อหา โบนัสแพลตฟอร์ม และโบนัสบัญชีใหม่ เนื้อหาวิดีโอมักจะได้คะแนนสูงกว่าภาพถ่าย ตรวจสอบกระดานผู้นำสำหรับการแบ่งคะแนนโดยละเอียด',
+    faqQuestion4: 'ภารกิจใหม่เปิดเผยเมื่อไหร่ในแต่ละสัปดาห์?',
+    faqAnswer4: 'ภารกิจใหม่เปิดเผยทุกวันอังคารเที่ยงคืนตามเวลาไทย และดำเนินการตั้งแต่วันพุธถึงวันพุธ ทำให้คุณมีเวลาวางแผนเนื้อหาก่อนสัปดาห์ภารกิจเริ่มต้นอย่างเป็นทางการ',
+    faqQuestion5: 'ฉันสามารถส่งโพสต์หลายโพสต์สำหรับภารกิจเดียวกันได้ไหม?',
+    faqAnswer5: 'ได้! คุณสามารถส่งโพสต์หลายโพสต์สำหรับแต่ละภารกิจ การส่งแต่ละครั้งจะได้คะแนนตามประสิทธิภาพของแต่ละโพสต์ ดังนั้นเนื้อหาคุณภาพมากขึ้นหมายถึงโอกาสทำคะแนนให้ทีมมากขึ้น',
+    faqQuestion6: 'หากโพสต์ของฉันถูกปฏิเสธ ฉันสามารถส่งใหม่ได้ไหม?',
+    faqAnswer6: 'หากโพสต์ของคุณถูกปฏิเสธ คุณจะได้รับข้อเสนอแนะว่าทำไมไม่ตรงตามข้อกำหนดภารกิจ คุณสามารถสร้างและส่งเนื้อหาใหม่ที่แก้ไขตามข้อเสนอแนะได้อย่างแน่นอน ไม่มีขีดจำกัดการส่งใหม่ตราบใดที่ตรงตามแนวทาง',
+    faqQuestion7: 'การแข่งขันทีมทำงานอย่างไร มีรางวัลส่วนบุคคลไหม?',
+    faqAnswer7: 'แคมเปญมุ่งเน้นการแข่งขันแบบทีมเท่านั้น รางวัลทั้งหมดจะมอบให้ทีมที่ชนะ ไม่ใช่บุคคล โพสต์ของคุณสนับสนุนคะแนนรวมของแผนกทีม ส่งเสริมความร่วมมือและความสำเร็จร่วมกันมากกว่าการแข่งขันแต่ละบุคคล',
+    faqQuestion8: 'ฉันต้องใช้บัญชีโซเชียลมีเดียส่วนตัวไหม?',
+    faqAnswer8: 'คุณสามารถใช้บัญชีส่วนตัวหรือสร้างบัญชีใหม่เฉพาะสำหรับแคมเปญ บัญชีใหม่จะได้รับตัวคูณคะแนนโบนัสเพื่อช่วยปรับสมดุล ตรวจสอบให้แน่ใจว่าได้เชื่อมโยงบัญชีโซเชียลของคุณในโปรไฟล์เพื่อการระบุที่ถูกต้อง'
   }
 };
 
