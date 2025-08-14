@@ -90,6 +90,22 @@ export const pointsSystem = pgTable("points_system", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+export const challengeSnapshots = pgTable("challenge_snapshots", {
+  id: serial("id").primaryKey(),
+  challengeId: integer("challenge_id").notNull(),
+  challengeName: text("challenge_name").notNull(),
+  week: integer("week").notNull(),
+  teamName: text("team_name").notNull(),
+  totalPosts: integer("total_posts").notNull().default(0),
+  totalPoints: integer("total_points").notNull().default(0),
+  totalViews: integer("total_views").notNull().default(0),
+  memberCount: integer("member_count").notNull().default(0),
+  topPostUrl: text("top_post_url"),
+  topPostPoints: integer("top_post_points").default(0),
+  snapshotDate: timestamp("snapshot_date").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   totalPosts: true,
@@ -122,6 +138,20 @@ export const insertSessionSchema = createInsertSchema(sessions).omit({
 export const insertChallengeSchema = createInsertSchema(challenges).omit({
   id: true,
 });
+
+export const insertChallengeSnapshotSchema = createInsertSchema(challengeSnapshots).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type Challenge = typeof challenges.$inferSelect;
+export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
+export type Post = typeof posts.$inferSelect;
+export type Department = typeof departments.$inferSelect;
+export type ChallengeSnapshot = typeof challengeSnapshots.$inferSelect;
+export type InsertChallengeSnapshot = z.infer<typeof insertChallengeSnapshotSchema>;
 
 export const insertPostSchema = createInsertSchema(posts).omit({
   id: true,

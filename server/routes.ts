@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, prizes, socialAccounts, users, posts, departments } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, prizes, socialAccounts, users, posts, departments, challengeSnapshots } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql } from "drizzle-orm";
@@ -791,6 +791,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching team leaderboard:", error);
       res.status(500).json({ message: "Failed to fetch team leaderboard" });
+    }
+  });
+
+  // Challenge snapshots
+  app.get("/api/challenges/snapshots/:week", async (req, res) => {
+    try {
+      const week = parseInt(req.params.week);
+      const snapshots = await db
+        .select()
+        .from(challengeSnapshots)
+        .where(eq(challengeSnapshots.week, week))
+        .orderBy(desc(challengeSnapshots.totalPoints));
+
+      res.json(snapshots);
+    } catch (error) {
+      console.error("Error fetching challenge snapshots:", error);
+      res.status(500).json({ message: "Failed to fetch challenge snapshots" });
     }
   });
 

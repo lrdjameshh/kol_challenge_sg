@@ -37,6 +37,21 @@ interface ChallengeLeaderboard {
   }>;
 }
 
+interface ChallengeSnapshot {
+  id: number;
+  challengeId: number;
+  challengeName: string;
+  week: number;
+  teamName: string;
+  totalPosts: number;
+  totalPoints: number;
+  totalViews: number;
+  memberCount: number;
+  topPostUrl?: string;
+  topPostPoints?: number;
+  snapshotDate: string;
+}
+
 
 
 // Helper function to check if a week's challenges should be visible
@@ -138,6 +153,10 @@ export default function ChallengesPrizes() {
 
   const { data: posts } = useQuery<Post[]>({
     queryKey: ["/api/posts"],
+  });
+
+  const { data: challengeSnapshots } = useQuery<ChallengeSnapshot[]>({
+    queryKey: ["/api/challenges/snapshots", selectedWeek],
   });
 
   const distributePrizeMutation = useMutation({
@@ -680,6 +699,101 @@ export default function ChallengesPrizes() {
                       No posts submitted for this week's challenges yet.
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Weekly Challenge Snapshot for Completed Weeks */}
+              {getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+                <div className="mt-8 space-y-4">
+                  <div className="flex items-center gap-2 mb-6">
+                    <Trophy className="h-6 w-6 text-yellow-600" />
+                    <h3 className="text-2xl font-bold text-hungryhub-dark">
+                      Week {selectedWeek} Final Results
+                    </h3>
+                    <Badge className="bg-green-100 text-green-800 border-green-300">
+                      Completed
+                    </Badge>
+                  </div>
+                  
+                  <Card className="border-2 border-yellow-200 bg-gradient-to-r from-yellow-50 to-orange-50">
+                    <CardHeader>
+                      <CardTitle className="text-lg text-hungryhub-dark">
+                        Team Performance Snapshot - {challengeSnapshots[0]?.challengeName}
+                      </CardTitle>
+                      <p className="text-sm text-gray-600">
+                        Final standings captured on {new Date(challengeSnapshots[0]?.snapshotDate).toLocaleDateString()}
+                      </p>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {challengeSnapshots
+                          .sort((a, b) => b.totalPoints - a.totalPoints)
+                          .map((snapshot, index) => (
+                          <div key={snapshot.id} className={`flex items-center justify-between p-4 rounded-lg border-2 ${
+                            index === 0 ? 'bg-yellow-100 border-yellow-400' :
+                            index === 1 ? 'bg-gray-100 border-gray-400' :
+                            index === 2 ? 'bg-orange-100 border-orange-400' :
+                            'bg-white border-gray-300'
+                          }`}>
+                            <div className="flex items-center gap-3">
+                              <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold ${
+                                index === 0 ? 'bg-yellow-500 text-white' :
+                                index === 1 ? 'bg-gray-500 text-white' :
+                                index === 2 ? 'bg-orange-500 text-white' :
+                                'bg-blue-500 text-white'
+                              }`}>
+                                {index + 1}
+                              </div>
+                              <div>
+                                <h4 className="font-semibold text-hungryhub-dark">{snapshot.teamName}</h4>
+                                <p className="text-sm text-gray-600">
+                                  {snapshot.memberCount} members
+                                </p>
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-6 text-sm">
+                              <div className="text-center">
+                                <div className="font-semibold text-hungryhub-dark">
+                                  {snapshot.totalPosts?.toLocaleString() || 0}
+                                </div>
+                                <div className="text-gray-500">Posts</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="font-semibold text-green-600">
+                                  {snapshot.totalPoints?.toLocaleString() || 0}
+                                </div>
+                                <div className="text-gray-500">Points</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="font-semibold text-blue-600">
+                                  {snapshot.totalViews?.toLocaleString() || 0}
+                                </div>
+                                <div className="text-gray-500">Views</div>
+                              </div>
+                              {snapshot.topPostUrl && (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  asChild
+                                  className="ml-2"
+                                >
+                                  <a
+                                    href={snapshot.topPostUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                  >
+                                    <Eye className="h-3 w-3 mr-1" />
+                                    Top Post
+                                  </a>
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               )}
             </div>
