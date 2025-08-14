@@ -372,6 +372,40 @@ export default function ChallengesPrizes() {
             </div>
           )}
 
+          {/* Secondary Challenge Winner - Most Active Team */}
+          {selectedWeek === 1 && getWeekStatus(1) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+            <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <TargetIcon className="h-8 w-8 text-blue-200" />
+                <div className="text-center">
+                  <h3 className="text-xl font-bold mb-1">🎯 Most Active Team Award!</h3>
+                  <p className="text-sm opacity-90">Secondary Challenge Winner</p>
+                </div>
+                <TargetIcon className="h-8 w-8 text-blue-200" />
+              </div>
+              
+              <div className="text-center">
+                <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
+                  <div className="text-lg mb-1">📊</div>
+                  <h4 className="font-bold text-lg">Sales Team</h4>
+                  <p className="text-sm opacity-90">
+                    {challengeSnapshots.find(s => s.teamName === 'Sales Team')?.totalPosts || 11} posts submitted
+                  </p>
+                  <p className="text-xs opacity-75">
+                    Most content created • {challengeSnapshots.find(s => s.teamName === 'Sales Team')?.memberCount || 11} members
+                  </p>
+                </div>
+              </div>
+              
+              <div className="text-center mt-3">
+                <p className="text-sm font-medium">
+                  Congratulations to <span className="text-blue-200 font-bold">Sales Team</span> for being our most active participants 
+                  with <span className="font-bold">11 posts</span> submitted!
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Team Competition Banner */}
           <div className="bg-gradient-to-r from-orange-100 via-red-50 to-orange-100 border border-orange-200 rounded-xl p-6 text-center">
             <h2 className="text-2xl font-bold text-orange-900 mb-2">🏆 Team Competition: "Beyond the Buffet"</h2>
