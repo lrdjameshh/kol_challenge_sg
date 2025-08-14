@@ -324,6 +324,54 @@ export default function ChallengesPrizes() {
 
         {/* Weekly Challenges Tab */}
         <TabsContent value="challenges" className="space-y-6">
+          {/* Champion Celebration Banner for Completed Week 1 */}
+          {selectedWeek === 1 && getWeekStatus(1) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+            <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
+              <div className="flex items-center justify-center gap-4 mb-4">
+                <Trophy className="h-10 w-10 text-yellow-200" />
+                <div className="text-center">
+                  <h2 className="text-3xl font-bold mb-2">🏆 Challenge Champions! 🏆</h2>
+                  <p className="text-lg opacity-90">Week 1 - Repost Remix Relay Winners</p>
+                </div>
+                <Trophy className="h-10 w-10 text-yellow-200" />
+              </div>
+              
+              <div className="grid md:grid-cols-3 gap-4 text-center">
+                {challengeSnapshots
+                  .sort((a, b) => b.totalPoints - a.totalPoints)
+                  .slice(0, 3)
+                  .map((snapshot, index) => (
+                  <div key={snapshot.id} className={`p-4 rounded-lg ${
+                    index === 0 ? 'bg-yellow-600/30 border-2 border-yellow-300' :
+                    index === 1 ? 'bg-white/20 border border-white/30' :
+                    'bg-orange-600/30 border border-orange-300'
+                  }`}>
+                    <div className="text-2xl mb-2">
+                      {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
+                    </div>
+                    <h3 className="font-bold text-lg">{snapshot.teamName}</h3>
+                    <p className="text-sm opacity-90 mb-1">
+                      {snapshot.totalPoints?.toLocaleString()} points
+                    </p>
+                    <p className="text-xs opacity-75">
+                      {snapshot.totalPosts} posts • {snapshot.memberCount} members
+                    </p>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="text-center mt-4">
+                <p className="text-lg font-semibold">
+                  Congratulations to <span className="text-yellow-200 font-bold">Sit team</span> for winning Week 1 
+                  with an incredible <span className="font-bold">880,460 points</span>!
+                </p>
+                <p className="text-sm opacity-90 mt-1">
+                  Amazing teamwork from everyone who participated in our first challenge! 🎉
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Team Competition Banner */}
           <div className="bg-gradient-to-r from-orange-100 via-red-50 to-orange-100 border border-orange-200 rounded-xl p-6 text-center">
             <h2 className="text-2xl font-bold text-orange-900 mb-2">🏆 Team Competition: "Beyond the Buffet"</h2>
