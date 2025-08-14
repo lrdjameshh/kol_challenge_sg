@@ -1161,9 +1161,9 @@ export default function ChallengesPrizes() {
                                   <SelectValue placeholder="Choose team" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {teams?.map((team) => (
-                                    <SelectItem key={team.id} value={team.id.toString()}>
-                                      {team.name} ({team.memberCount} members)
+                                  {teams?.map((team, index) => (
+                                    <SelectItem key={team.teamName} value={index.toString()}>
+                                      {team.teamName} ({team.memberCount || 0} members)
                                     </SelectItem>
                                   ))}
                                 </SelectContent>
