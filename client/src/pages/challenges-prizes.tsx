@@ -421,20 +421,20 @@ export default function ChallengesPrizes() {
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
                   <div className="text-lg mb-1">📊</div>
-                  <h4 className="font-bold text-lg">Sales Team</h4>
+                  <h4 className="font-bold text-lg">Marketing team</h4>
                   <p className="text-sm opacity-90">
-                    {challengeSnapshots.find(s => s.teamName === 'Sales Team')?.totalPosts || 11} posts submitted
+                    13 posts submitted (until Aug 12)
                   </p>
                   <p className="text-xs opacity-75">
-                    Most content created • {challengeSnapshots.find(s => s.teamName === 'Sales Team')?.memberCount || 11} members
+                    Most content created • {challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13} members
                   </p>
                 </div>
               </div>
               
               <div className="text-center mt-3">
                 <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">Sales Team</span> for being our most active participants 
-                  with <span className="font-bold">11 posts</span> submitted!
+                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for being our most active participants 
+                  with <span className="font-bold">13 posts</span> submitted across all challenges!
                 </p>
               </div>
             </div>
