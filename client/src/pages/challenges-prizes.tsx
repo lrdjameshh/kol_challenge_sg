@@ -324,6 +324,40 @@ export default function ChallengesPrizes() {
 
         {/* Weekly Challenges Tab */}
         <TabsContent value="challenges" className="space-y-6">
+          {/* Team Competition Banner */}
+          <div className="bg-gradient-to-r from-orange-100 via-red-50 to-orange-100 border border-orange-200 rounded-xl p-6 text-center">
+            <h2 className="text-2xl font-bold text-orange-900 mb-2">🏆 Team Competition: "Beyond the Buffet"</h2>
+            <p className="text-orange-700 mb-4">August 1 - September 15, 2025 • Teams compete for shared rewards</p>
+            <div className="flex justify-center items-center gap-4 text-sm">
+              <div className="flex items-center gap-2">
+                <CalendarIcon className="w-4 h-4 text-orange-600" />
+                <span className="text-orange-800 font-medium">6 weeks remaining</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <TrophyIcon className="w-4 h-4 text-orange-600" />
+                <span className="text-orange-800 font-medium">5 teams competing</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Week Selector */}
+          <div className="flex items-center justify-center gap-4">
+            <span className="text-sm font-medium">Select Week:</span>
+            <div className="flex gap-2">
+              {[1, 2, 3, 4, 5, 6, 7].map((week) => (
+                <Button
+                  key={week}
+                  variant={selectedWeek === week ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedWeek(week)}
+                  className={selectedWeek === week ? "bg-orange-500 hover:bg-orange-600" : ""}
+                >
+                  Week {week}
+                </Button>
+              ))}
+            </div>
+          </div>
+
           {/* Champion Celebration Banner for Completed Week 1 */}
           {selectedWeek === 1 && getWeekStatus(1) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
@@ -405,40 +439,6 @@ export default function ChallengesPrizes() {
               </div>
             </div>
           )}
-
-          {/* Team Competition Banner */}
-          <div className="bg-gradient-to-r from-orange-100 via-red-50 to-orange-100 border border-orange-200 rounded-xl p-6 text-center">
-            <h2 className="text-2xl font-bold text-orange-900 mb-2">🏆 Team Competition: "Beyond the Buffet"</h2>
-            <p className="text-orange-700 mb-4">August 1 - September 15, 2025 • Teams compete for shared rewards</p>
-            <div className="flex justify-center items-center gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <CalendarIcon className="w-4 h-4 text-orange-600" />
-                <span className="text-orange-800 font-medium">6 weeks remaining</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <TrophyIcon className="w-4 h-4 text-orange-600" />
-                <span className="text-orange-800 font-medium">5 teams competing</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Week Selector */}
-          <div className="flex items-center justify-center gap-4">
-            <span className="text-sm font-medium">Select Week:</span>
-            <div className="flex gap-2">
-              {[1, 2, 3, 4, 5, 6, 7].map((week) => (
-                <Button
-                  key={week}
-                  variant={selectedWeek === week ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setSelectedWeek(week)}
-                  className={selectedWeek === week ? "bg-orange-500 hover:bg-orange-600" : ""}
-                >
-                  Week {week}
-                </Button>
-              ))}
-            </div>
-          </div>
 
           {/* Challenge Cards */}
           {challengesLoading ? (
