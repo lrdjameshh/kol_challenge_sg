@@ -1296,6 +1296,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint for new points calculation system
+  app.post("/api/calculate-points-test", async (req, res) => {
+    try {
+      const { views, engagements } = req.body;
+      
+      // Import the calculation functions
+      const { VIEW_POINT_TRANCHES, ENGAGEMENT_POINT_TRANCHES } = await import("./points-calculator");
+      
+      // Calculate view points
+      let viewPoints = 0;
+      for (const tranche of VIEW_POINT_TRANCHES) {
+        if (views >= tranche.min && views <= tranche.max) {
+          viewPoints = tranche.points;
+          break;
+        }
+      }
+      if (viewPoints === 0 && views > 1000000) {
+        viewPoints = VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
+      }
+      
+      // Calculate engagement points
+      let engagementPoints = 0;
+      for (const tranche of ENGAGEMENT_POINT_TRANCHES) {
+        if (engagements >= tranche.min && (tranche.max === Infinity || engagements <= tranche.max)) {
+          engagementPoints = tranche.points;
+          break;
+        }
+      }
+      
+      const basePoints = 50; // Default content type points
+      const total = basePoints + viewPoints + engagementPoints;
+      
+      res.json({
+        views,
+        engagements,
+        basePoints,
+        viewPoints,
+        engagementPoints,
+        totalPoints: total,
+        breakdown: {
+          viewTranche: VIEW_POINT_TRANCHES.find(t => views >= t.min && views <= t.max),
+          engagementTranche: ENGAGEMENT_POINT_TRANCHES.find(t => engagements >= t.min && (t.max === Infinity || engagements <= t.max))
+        }
+      });
+    } catch (error) {
+      console.error("Error testing points calculation:", error);
+      res.status(500).json({ message: "Failed to calculate test points" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

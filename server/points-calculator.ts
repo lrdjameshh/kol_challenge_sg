@@ -2,6 +2,37 @@ import { db } from "./db";
 import { posts, pointsSystem, users, socialAccounts } from "@shared/schema";
 import { eq, sum, count, sql } from "drizzle-orm";
 
+// View-based points system
+export const VIEW_POINT_TRANCHES = [
+  { min: 0, max: 9999, points: 200 },
+  { min: 10000, max: 49999, points: 300 },
+  { min: 50000, max: 99999, points: 480 },
+  { min: 100000, max: 199999, points: 800 },
+  { min: 200000, max: 399999, points: 1400 },
+  { min: 400000, max: 699999, points: 2700 },
+  { min: 700000, max: 1000000, points: 5400 }
+] as const;
+
+// Engagement-based points system
+export const ENGAGEMENT_POINT_TRANCHES = [
+  { min: 0, max: 99, points: 200 },
+  { min: 100, max: 499, points: 300 },
+  { min: 500, max: 999, points: 480 },
+  { min: 1000, max: 1999, points: 750 },
+  { min: 2000, max: 3999, points: 1200 },
+  { min: 4000, max: 6999, points: 1900 },
+  { min: 7000, max: Infinity, points: 4000 }
+] as const;
+
+// Content type base points
+export const CONTENT_TYPE_POINTS = {
+  video: 100,
+  photo: 50,
+  blog: 75,
+  post: 50,
+  review: 50
+} as const;
+
 export interface PostCalculationResult {
   postId: number;
   userId: number;
@@ -22,51 +53,23 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     // Get all posts that need point calculation
     const allPosts = await db.select().from(posts);
     
-    // Get points system configuration
-    const pointsConfig = await db.select().from(pointsSystem).where(eq(pointsSystem.isActive, true));
-    
-    // Create a map for quick lookup of points config by content type
-    const pointsMap = new Map();
-    pointsConfig.forEach(config => {
-      pointsMap.set(config.contentType, config);
-    });
-    
     const results: PostCalculationResult[] = [];
     
     for (const post of allPosts) {
-      const config = pointsMap.get(post.contentType);
-      if (!config) {
-        console.warn(`No points configuration found for content type: ${post.contentType}`);
-        continue;
-      }
-      
-      // Calculate points based on formula: Base Points + (Views × Multiplier) + (Engagements × Multiplier)
-      let basePoints = config.basePoints;
-      const viewPoints = post.views * config.viewMultiplier;
-      const engagementPoints = calculateEngagements(post) * config.engagementMultiplier;
+      // Calculate points using new tranche-based system
+      let basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
+      const viewPoints = calculateViewPoints(post.views || 0);
+      const engagements = calculateEngagements(post);
+      const engagementPoints = calculateEngagementPoints(engagements);
       let bonusPoints = 0;
       let penaltyApplied = false;
       
-      // Apply penalties (e.g., blog posts under 300 words)
-      if (config.penaltyPercentage > 0 && config.minimumRequirement) {
-        // For blog posts, we'd need to check word count - simplified for now
-        if (post.contentType === 'blog' && shouldApplyPenalty(post)) {
-          basePoints = Math.floor(basePoints * (100 - config.penaltyPercentage) / 100);
-          penaltyApplied = true;
-        }
-      }
+      // Calculate total points: Base + View Points + Engagement Points
+      let totalPoints = basePoints + viewPoints + engagementPoints;
       
-      // Apply bonus points
-      if (config.bonusPoints > 0 && shouldApplyBonus(post, config.bonusCondition)) {
-        bonusPoints = config.bonusPoints;
-      }
-      
-      // Calculate total before new account multiplier
-      let totalPoints = basePoints + viewPoints + engagementPoints + bonusPoints;
-      
-      // Apply new account multiplier (stored as percentage, e.g., 150 = 1.5x)
-      const newAccountMultiplier = config.newAccountMultiplier / 100;
-      if (await isNewAccount(post.socialAccountId)) {
+      // Apply new account multiplier (1.5x for new accounts)
+      const newAccountMultiplier = await isNewAccount(post.socialAccountId) ? 1.5 : 1.0;
+      if (newAccountMultiplier > 1.0) {
         totalPoints = Math.floor(totalPoints * newAccountMultiplier);
       }
       
@@ -104,6 +107,26 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     console.error("Error during points calculation:", error);
     throw error;
   }
+}
+
+function calculateViewPoints(views: number): number {
+  for (const tranche of VIEW_POINT_TRANCHES) {
+    if (views >= tranche.min && views <= tranche.max) {
+      return tranche.points;
+    }
+  }
+  // If views exceed the highest tranche, return the highest points
+  return VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
+}
+
+function calculateEngagementPoints(engagements: number): number {
+  for (const tranche of ENGAGEMENT_POINT_TRANCHES) {
+    if (engagements >= tranche.min && (tranche.max === Infinity || engagements <= tranche.max)) {
+      return tranche.points;
+    }
+  }
+  // If engagements exceed the highest tranche, return the highest points
+  return ENGAGEMENT_POINT_TRANCHES[ENGAGEMENT_POINT_TRANCHES.length - 1].points;
 }
 
 function calculateEngagements(post: any): number {
