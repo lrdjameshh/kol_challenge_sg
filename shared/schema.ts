@@ -164,7 +164,7 @@ export const insertPostSchema = createInsertSchema(posts).omit({
   createdAt: true,
 }).extend({
   postUrl: z.string().optional().nullable(), // Make postUrl optional and nullable for reviews
-  photoUrl: z.string().optional(), // Optional photo URL for reviews
+  photoUrl: z.string().optional().nullable(), // Optional photo URL for reviews
 });
 
 export const insertDepartmentSchema = createInsertSchema(departments).omit({
