@@ -511,31 +511,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const postData = insertPostSchema.parse(req.body);
       
-      // Check for duplicate post URL
-      const existingPost = await db
-        .select()
-        .from(posts)
-        .where(eq(posts.postUrl, postData.postUrl))
-        .limit(1);
-      
-      if (existingPost.length > 0) {
-        const postUser = await db
-          .select({ userName: users.fullName, department: users.department })
-          .from(users)
-          .where(eq(users.id, existingPost[0].userId))
+      // Check for duplicate post URL (only if postUrl is provided)
+      if (postData.postUrl) {
+        const existingPost = await db
+          .select()
+          .from(posts)
+          .where(eq(posts.postUrl, postData.postUrl))
           .limit(1);
         
-        res.status(409).json({ 
-          message: "This social media link has already been submitted",
-          duplicatePost: {
-            platform: existingPost[0].platform,
-            challengeName: existingPost[0].challengeName,
-            userName: postUser[0]?.userName || "Unknown",
-            department: postUser[0]?.department || "Unknown",
-            submittedAt: existingPost[0].createdAt
-          }
-        });
-        return;
+        if (existingPost.length > 0) {
+          const postUser = await db
+            .select({ userName: users.fullName, department: users.department })
+            .from(users)
+            .where(eq(users.id, existingPost[0].userId))
+            .limit(1);
+          
+          res.status(409).json({ 
+            message: "This social media link has already been submitted",
+            duplicatePost: {
+              platform: existingPost[0].platform,
+              challengeName: existingPost[0].challengeName,
+              userName: postUser[0]?.userName || "Unknown",
+              department: postUser[0]?.department || "Unknown",
+              submittedAt: existingPost[0].createdAt
+            }
+          });
+          return;
+        }
       }
       
       const post = await storage.createPost(postData);

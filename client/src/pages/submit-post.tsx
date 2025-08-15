@@ -62,15 +62,6 @@ const formSchema = z.object({
   message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
   path: ["postUrl"],
 }).refine((data) => {
-  // Photo file required for review content type
-  if (data.contentType === "review" && !data.photoFile) {
-    return false;
-  }
-  return true;
-}, {
-  message: "Please upload a photo for review posts",
-  path: ["photoFile"],
-}).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
   if (data.challengeType === "preset" && data.challengeId === 4) {
     return data.restaurantName && data.restaurantName.trim().length > 0;
@@ -241,8 +232,8 @@ export default function SubmitPost() {
 
       let photoUrl = null;
       
-      // Upload photo for review content type
-      if (data.contentType === "review" && data.photoFile) {
+      // Upload photo for review content type with "other" platform
+      if (data.contentType === "review" && selectedAccount?.platform === "other" && data.photoFile) {
         setIsUploadingPhoto(true);
         try {
           photoUrl = await uploadPhoto(data.photoFile);
@@ -260,7 +251,7 @@ export default function SubmitPost() {
         challengeName,
         platform: selectedAccount?.platform || "instagram",
         socialAccountId: data.socialAccountId,
-        postUrl: data.contentType === "review" ? null : data.postUrl,
+        postUrl: data.contentType === "review" && selectedAccount?.platform === "other" ? null : data.postUrl,
         photoUrl,
         contentType: data.contentType,
         customDescription: data.customDescription || null,
@@ -722,7 +713,8 @@ export default function SubmitPost() {
               />
 
               {/* Conditional rendering for post URL vs photo upload */}
-              {form.watch("contentType") === "review" ? (
+              {form.watch("contentType") === "review" && 
+               socialAccounts?.find(acc => acc.id === form.watch("socialAccountId"))?.platform === "other" ? (
                 <FormField
                   control={form.control}
                   name="photoFile"
