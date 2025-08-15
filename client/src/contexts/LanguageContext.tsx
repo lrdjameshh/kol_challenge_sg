@@ -147,7 +147,6 @@ const translations = {
     weekChallenges: 'Week {week} Challenges',
     primaryChallenge: 'Primary Challenge',
     bonusChallenge: 'Bonus Challenge',
-    platform: 'Platform',
     hashtags: 'Hashtags',
     requirements: 'Requirements',
     tips: 'Tips',
@@ -185,13 +184,7 @@ const translations = {
     thisWeekChallenge: "This Week's Challenge",
     challengeDescription: 'Share a photo or short video of your favorite restaurant meal, highlighting what makes it special to you.',
     
-    // Resources page tips
-    videoTips: [
-      'Keep videos between 15-60 seconds for optimal engagement',
-      'Add trending music or sounds to increase discoverability', 
-      'Include captions for accessibility and silent viewing',
-      'Show behind-the-scenes content like food preparation'
-    ],
+
     pointsExplanation: [
       'Base Points: Every qualifying post earns base points',
       'Platform Multipliers: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
@@ -210,7 +203,6 @@ const translations = {
     fullName: 'Full Name',
     nickname: 'Nickname',
     team: 'Team',
-    department: 'Department',
     profilePhoto: 'Profile Photo',
     optional: 'Optional',
     uploadImage: 'Upload Image',
@@ -230,29 +222,12 @@ const translations = {
     shareExperience: 'Share your HungryHub experience and help your team win amazing rewards!',
     teamCompetition: 'Team Competition Mode',
     teamCompetitionDesc: 'Every post you submit earns points for your team in the "Beyond the Buffet" competition!',
-    contentType: 'Content Type',
-    socialAccount: 'Social Media Account',
-    postUrl: 'Post URL',
-    challengeType: 'Challenge Type',
-    presetChallenge: 'Preset Challenge',
-    createYourOwn: 'Create Your Own',
-    selectChallenge: 'Select a challenge',
-    taggedHungryHub: 'I tagged @HungryHub in my post',
-    submitPost: 'Submit Post',
-    submittingPost: 'Submitting Post...',
     
     // Leaderboard
     teamLeaderboard: 'Team Leaderboard',
     teamCompetitionNotice: 'TEAM COMPETITION ONLY • August 1 - September 15, 2025 • 11 people across 5 teams',
-    teamRankings: 'Team Rankings & Prize Winners',
     distributedPrizes: 'Distributed Prizes & Winners',
     latestContent: 'Latest Content Posts',
-    viewDetails: 'View Details',
-    teamPosts: 'Team Posts',
-    totalPoints: 'Total Points',
-    totalPosts: 'Total Posts',
-    totalViews: 'Total Views',
-    viewPost: 'View Post',
     
     // Profile page
     teamInformation: 'Team Information',
@@ -261,10 +236,6 @@ const translations = {
     
     // General
     loading: 'Loading...',
-    points: 'points',
-    members: 'members',
-    posts: 'posts',
-    views: 'views',
     recently: 'Recently',
     week: 'Week',
     allChallengesComplete: 'All Current Challenges Complete!',
@@ -437,7 +408,6 @@ const translations = {
     weekChallenges: 'ภารกิจสัปดาห์ที่ {week}',
     primaryChallenge: 'ภารกิจหลัก',
     bonusChallenge: 'ภารกิจโบนัส',
-    platform: 'แพลตฟอร์ม',
     hashtags: 'แฮชแท็ก',
     requirements: 'ข้อกำหนด',
     tips: 'เคล็ดลับ',
@@ -475,13 +445,7 @@ const translations = {
     thisWeekChallenge: 'ความท้าทายสัปดาห์นี้',
     challengeDescription: 'แบ่งปันภาพถ่ายหรือวิดีโอสั้นของอาหารร้านอาหารที่คุณชื่นชอบ โดยเน้นสิ่งที่ทำให้มันพิเศษสำหรับคุณ',
     
-    // Resources page tips
-    videoTips: [
-      'เก็บวิดีโอไว้ระหว่าง 15-60 วินาทีเพื่อการมีส่วนร่วมที่เหมาะสม',
-      'เพิ่มเพลงหรือเสียงที่กำลังเป็นที่นิยมเพื่อเพิ่มการค้นพบ',
-      'รวมคำบรรยายเพื่อการเข้าถึงและการดูแบบไม่มีเสียง',
-      'แสดงเนื้อหาเบื้องหลังเช่นการเตรียมอาหาร'
-    ],
+
     pointsExplanation: [
       'คะแนนพื้นฐาน: ทุกโพสต์ที่มีคุณสมบัติจะได้รับคะแนนพื้นฐาน',
       'ตัวคูณแพลตฟอร์ม: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
@@ -500,7 +464,6 @@ const translations = {
     fullName: 'ชื่อเต็ม',
     nickname: 'ชื่อเล่น',
     team: 'ทีม',
-    department: 'แผนก',
     profilePhoto: 'รูปโปรไฟล์',
     optional: 'ไม่บังคับ',
     uploadImage: 'อัปโหลดรูปภาพ',
@@ -520,45 +483,21 @@ const translations = {
     shareExperience: 'แบ่งปันประสบการณ์ HungryHub ของคุณและช่วยทีมชนะรางวัลที่น่าตื่นตาตื่นใจ!',
     teamCompetition: 'โหมดการแข่งขันทีม',
     teamCompetitionDesc: 'ทุกโพสต์ที่คุณส่งจะได้คะแนนให้ทีมของคุณในการแข่งขัน "Beyond the Buffet"!',
-    contentType: 'ประเภทเนื้อหา',
-    socialAccount: 'บัญชีโซเชียลมีเดีย',
-    postUrl: 'URL โพสต์',
-    challengeType: 'ประเภทภารกิจ',
-    presetChallenge: 'ภารกิจที่กำหนดไว้',
-    createYourOwn: 'สร้างเอง',
-    selectChallenge: 'เลือกภารกิจ',
-    taggedHungryHub: 'ฉันแท็ก @HungryHub ในโพสต์ของฉัน',
-    submitPost: 'ส่งโพสต์',
-    submittingPost: 'กำลังส่งโพสต์...',
     
     // Leaderboard
     teamLeaderboard: 'อันดับทีม',
     teamCompetitionNotice: 'การแข่งขันทีมเท่านั้น • 1 สิงหาคม - 15 กันยายน 2025 • 11 คนใน 5 ทีม',
     teamRankings: 'อันดับทีมและผู้ชนะรางวัล',
-    
     // Profile page
     teamInformation: 'ข้อมูลทีม',
     teamLeader: 'หัวหน้าทีม',
     teamMembers: 'สมาชิกทีม',
-    teamPosts: 'โพสต์ทีม',
-    totalPosts: 'โพสต์ทั้งหมด',
-    totalViews: 'ยอดดูทั้งหมด',
-    totalPoints: 'คะแนนทั้งหมด',
-    distributedPrizes: 'รางวัลที่แจกและผู้ชนะ',
+    distributedPrizes: 'รางวัลที่แจกและผู้ชนะรางวัล',
     latestContent: 'โพสต์เนื้อหาล่าสุด',
-    viewDetails: 'ดูรายละเอียด',
-    teamPosts: 'โพสต์ทีม',
-    totalPoints: 'คะแนนรวม',
-    totalPosts: 'โพสต์รวม',
-    totalViews: 'ยอดดูรวม',
     viewPost: 'ดูโพสต์',
     
     // General
     loading: 'กำลังโหลด...',
-    points: 'คะแนน',
-    members: 'สมาชิก',
-    posts: 'โพสต์',
-    views: 'ยอดดู',
     recently: 'เมื่อเร็วๆ นี้',
     week: 'สัปดาห์',
     allChallengesComplete: 'ภารกิจปัจจุบันเสร็จสิ้นแล้ว!',

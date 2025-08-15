@@ -996,7 +996,7 @@ export default function SubmitPost() {
                        post.platform === 'instagram' ? 'Instagram' :
                        post.platform === 'lemon8' ? 'Lemon8' :
                        post.platform === 'linkedin' ? 'LinkedIn' :
-                       post.platform} • @{post.socialAccountUsername || 'Unknown'} ({post.socialAccountDisplayName || post.userName}) • {
+                       post.platform} • Posted on {
                         new Date(post.createdAt).toLocaleDateString()
                       }
                     </p>
