@@ -24,18 +24,45 @@ import { Plus, CheckCircle, Upload, Search, Clock } from "lucide-react";
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
   department: z.string().min(1, "Department is required"),
-  contentType: z.enum(["video", "photo", "blog", "post"], {
+  contentType: z.enum(["video", "photo", "blog", "post", "review"], {
     required_error: "Please select a content type",
   }),
   socialAccountId: z.number({
     required_error: "Please select a social media account",
   }),
-  postUrl: z.string().url("Please enter a valid URL"),
+  postUrl: z.string().optional(),
+  photoFile: z.any().optional(),
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
   restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
+}).refine((data) => {
+  // URL required for all content types except review
+  if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
+    return false;
+  }
+  // Validate URL format for non-review content
+  if (data.contentType !== "review" && data.postUrl) {
+    try {
+      new URL(data.postUrl);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}, {
+  message: "Please enter a valid URL",
+  path: ["postUrl"],
+}).refine((data) => {
+  // Photo file required for review content type
+  if (data.contentType === "review" && !data.photoFile) {
+    return false;
+  }
+  return true;
+}, {
+  message: "Please upload a photo for review posts",
+  path: ["photoFile"],
 }).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
   if (data.challengeType === "preset" && data.challengeId === 4) {
@@ -72,6 +99,8 @@ export default function SubmitPost() {
     return !localStorage.getItem('hungryhub-submission-guide-seen');
   });
   const [currentStep, setCurrentStep] = useState(1);
+  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
   const totalSteps = 4;
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
@@ -110,6 +139,7 @@ export default function SubmitPost() {
       contentType: undefined,
       socialAccountId: undefined,
       postUrl: "",
+      photoFile: null,
       challengeType: "preset",
       challengeId: undefined,
       customDescription: "",
@@ -168,6 +198,25 @@ export default function SubmitPost() {
     },
   });
 
+  // Photo upload function
+  const uploadPhoto = async (file: File): Promise<string> => {
+    const formData = new FormData();
+    formData.append('photo', file);
+
+    const response = await fetch('/api/upload/review-photo', {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || 'Failed to upload photo');
+    }
+
+    const data = await response.json();
+    return data.photoUrl;
+  };
+
   const submitPostMutation = useMutation({
     mutationFn: async (data: z.infer<typeof formSchema>) => {
       const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
@@ -175,13 +224,29 @@ export default function SubmitPost() {
         ? challenges?.find(c => c.id === data.challengeId)?.name || "Unknown"
         : "Custom Challenge";
 
+      let photoUrl = null;
+      
+      // Upload photo for review content type
+      if (data.contentType === "review" && data.photoFile) {
+        setIsUploadingPhoto(true);
+        try {
+          photoUrl = await uploadPhoto(data.photoFile);
+          setUploadedPhotoUrl(photoUrl);
+        } catch (error) {
+          setIsUploadingPhoto(false);
+          throw new Error("Failed to upload photo: " + (error as Error).message);
+        }
+        setIsUploadingPhoto(false);
+      }
+
       const postData = {
         userId: user?.id || 1,
         challengeId: data.challengeId || null,
         challengeName,
         platform: selectedAccount?.platform || "instagram",
         socialAccountId: data.socialAccountId,
-        postUrl: data.postUrl,
+        postUrl: data.contentType === "review" ? null : data.postUrl,
+        photoUrl,
         contentType: data.contentType,
         customDescription: data.customDescription || null,
       };
@@ -208,6 +273,8 @@ export default function SubmitPost() {
         description: "Your submission is being reviewed.",
       });
       form.reset();
+      setUploadedPhotoUrl(null);
+      setIsUploadingPhoto(false);
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
     },
     onError: (error: any) => {
@@ -451,6 +518,7 @@ export default function SubmitPost() {
                           <SelectItem value="photo">📸 Photo</SelectItem>
                           <SelectItem value="blog">✍️ Blog</SelectItem>
                           <SelectItem value="post">📱 Post (X, LinkedIn, Facebook...)</SelectItem>
+                          <SelectItem value="review">⭐ Review (App Store/Google Play)</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -638,23 +706,98 @@ export default function SubmitPost() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="postUrl"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>🔗 Social Media Link</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="https://tiktok.com/@yourpost or https://instagram.com/p/yourpost" 
-                        {...field} 
-                      />
-                    </FormControl>
-                    <p className="text-sm text-gray-500">Paste the direct link to your TikTok or Instagram post</p>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {/* Conditional rendering for post URL vs photo upload */}
+              {form.watch("contentType") === "review" ? (
+                <FormField
+                  control={form.control}
+                  name="photoFile"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>📸 Upload Review Screenshot</FormLabel>
+                      <FormControl>
+                        <div className="space-y-4">
+                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
+                            <input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                                    toast({
+                                      title: "File too large",
+                                      description: "Please choose a file smaller than 5MB",
+                                      variant: "destructive",
+                                    });
+                                    return;
+                                  }
+                                  field.onChange(file);
+                                }
+                              }}
+                              className="hidden"
+                              id="photo-upload"
+                            />
+                            <label
+                              htmlFor="photo-upload"
+                              className="cursor-pointer flex flex-col items-center justify-center text-center"
+                            >
+                              <Upload className="h-12 w-12 text-gray-400 mb-4" />
+                              <p className="text-lg font-semibold text-gray-700 mb-2">
+                                Click to upload review screenshot
+                              </p>
+                              <p className="text-sm text-gray-500">
+                                PNG, JPG up to 5MB
+                              </p>
+                            </label>
+                          </div>
+                          
+                          {field.value && (
+                            <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
+                              <div className="flex items-center gap-3">
+                                <CheckCircle className="h-5 w-5 text-green-600" />
+                                <span className="text-sm font-medium text-green-800">
+                                  {field.value.name}
+                                </span>
+                              </div>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => field.onChange(null)}
+                                className="text-red-600 hover:text-red-800"
+                              >
+                                Remove
+                              </Button>
+                            </div>
+                          )}
+                        </div>
+                      </FormControl>
+                      <p className="text-sm text-gray-500">
+                        Upload a screenshot of your app store/Google Play review for HungryHub
+                      </p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ) : (
+                <FormField
+                  control={form.control}
+                  name="postUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>🔗 Social Media Link</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="https://tiktok.com/@yourpost or https://instagram.com/p/yourpost" 
+                          {...field} 
+                        />
+                      </FormControl>
+                      <p className="text-sm text-gray-500">Paste the direct link to your TikTok or Instagram post</p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <div className="space-y-3">
                 <Label className="text-sm font-medium text-gray-700">🎯 Challenge Type</Label>

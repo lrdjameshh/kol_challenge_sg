@@ -47,6 +47,50 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Photo upload endpoint for review content type
+  app.post("/api/upload/review-photo", upload.single('photo'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "No photo file provided" });
+      }
+
+      // Create a unique filename for the uploaded photo
+      const timestamp = Date.now();
+      const fileExtension = req.file.originalname.split('.').pop();
+      const fileName = `review-${timestamp}.${fileExtension}`;
+      
+      // Get the private object directory for uploading
+      const objectStorageService = new ObjectStorageService();
+      const privateObjectDir = objectStorageService.getPrivateObjectDir();
+      
+      // Create the full path for the photo
+      const fullPath = `${privateObjectDir}/reviews/${fileName}`;
+      const { bucketName, objectName } = parseObjectPath(fullPath);
+      
+      // Upload to object storage
+      const bucket = objectStorageClient.bucket(bucketName);
+      const file = bucket.file(objectName);
+      
+      await file.save(req.file.buffer, {
+        metadata: {
+          contentType: req.file.mimetype,
+          metadata: {
+            originalName: req.file.originalname,
+            uploadedAt: new Date().toISOString(),
+          },
+        },
+      });
+
+      // Return the photo URL that can be used to access the image
+      const photoUrl = `/objects/reviews/${fileName}`;
+      
+      res.json({ photoUrl });
+    } catch (error) {
+      console.error("Error uploading review photo:", error);
+      res.status(500).json({ message: "Failed to upload photo" });
+    }
+  });
+
   // Authentication routes
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -225,6 +269,99 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Review photo upload endpoint
+  app.post("/api/upload/review-photo", upload.single('photo'), async (req, res) => {
+    try {
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        res.status(401).json({ message: "Authentication required" });
+        return;
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        res.status(401).json({ message: "Invalid or expired token" });
+        return;
+      }
+
+      if (!req.file) {
+        res.status(400).json({ message: "No photo file uploaded" });
+        return;
+      }
+
+      const user = await storage.getUser(session.userId);
+      if (!user) {
+        res.status(404).json({ message: "User not found" });
+        return;
+      }
+
+      try {
+        // Upload to object storage
+        const objectStorage = new ObjectStorageService();
+        const privateDir = objectStorage.getPrivateObjectDir();
+        const filename = `review-photos/${user.id}-${Date.now()}.${req.file.originalname.split('.').pop()}`;
+        const fullPath = `${privateDir}/${filename}`;
+        
+        // Parse the path to get bucket and object name
+        const { bucketName, objectName } = parseObjectPath(fullPath);
+        const bucket = objectStorageClient.bucket(bucketName);
+        const file = bucket.file(objectName);
+        
+        // Upload the file buffer directly
+        await file.save(req.file.buffer, {
+          metadata: {
+            contentType: req.file.mimetype,
+          },
+        });
+        
+        // Create the public URL for the uploaded file
+        const photoUrl = `/objects/${filename}`;
+
+        res.json({ photoUrl });
+      } catch (uploadError) {
+        console.error('Review photo upload error:', uploadError);
+        res.status(500).json({ message: "Failed to upload photo to storage" });
+      }
+    } catch (error) {
+      console.error('Review photo upload error:', error);
+      res.status(500).json({ message: "Failed to upload review photo" });
+    }
+  });
+
+  // Serve photos from object storage
+  app.get("/objects/:path(*)", async (req, res) => {
+    try {
+      const objectPath = req.params.path;
+      const objectStorage = new ObjectStorageService();
+      const privateDir = objectStorage.getPrivateObjectDir();
+      const fullPath = `${privateDir}/${objectPath}`;
+      
+      // Parse the path to get bucket and object name
+      const { bucketName, objectName } = parseObjectPath(fullPath);
+      const bucket = objectStorageClient.bucket(bucketName);
+      const file = bucket.file(objectName);
+      
+      // Check if file exists
+      const [exists] = await file.exists();
+      if (!exists) {
+        res.status(404).json({ message: "Photo not found" });
+        return;
+      }
+      
+      // Stream the file
+      const [metadata] = await file.getMetadata();
+      res.set({
+        'Content-Type': metadata.contentType || 'image/jpeg',
+        'Cache-Control': 'public, max-age=3600'
+      });
+      
+      file.createReadStream().pipe(res);
+    } catch (error) {
+      console.error('Error serving photo:', error);
+      res.status(500).json({ message: "Failed to serve photo" });
+    }
+  });
+
   // Challenges
   app.get("/api/challenges", async (req, res) => {
     try {
@@ -295,6 +432,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           contentType: posts.contentType,
           socialAccountId: posts.socialAccountId,
           postUrl: posts.postUrl,
+          photoUrl: posts.photoUrl,
           status: posts.status,
           views: posts.views,
           engagements: posts.engagements,
@@ -337,6 +475,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           contentType: posts.contentType,
           socialAccountId: posts.socialAccountId,
           postUrl: posts.postUrl,
+          photoUrl: posts.photoUrl,
           status: posts.status,
           views: posts.views,
           engagements: posts.engagements,
@@ -672,6 +811,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           challengeName: posts.challengeName,
           platform: posts.platform,
           postUrl: posts.postUrl,
+          photoUrl: posts.photoUrl,
           contentType: posts.contentType,
           points: posts.points,
           views: posts.views,
@@ -722,6 +862,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           department: users.department,
           platform: posts.platform,
           postUrl: posts.postUrl,
+          photoUrl: posts.photoUrl,
           contentType: posts.contentType,
           points: posts.points,
           views: posts.views,

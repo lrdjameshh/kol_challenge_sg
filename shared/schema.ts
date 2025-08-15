@@ -48,9 +48,10 @@ export const posts = pgTable("posts", {
   challengeId: integer("challenge_id"),
   challengeName: text("challenge_name").notNull(),
   platform: text("platform").notNull(), // 'tiktok' or 'instagram'
-  contentType: text("content_type").notNull().default("video"), // 'video', 'photo', 'blog', 'post'
+  contentType: text("content_type").notNull().default("video"), // 'video', 'photo', 'blog', 'post', 'review'
   socialAccountId: integer("social_account_id").references(() => socialAccounts.id),
-  postUrl: text("post_url").notNull(),
+  postUrl: text("post_url"), // Optional for review content type
+  photoUrl: text("photo_url"), // For review content type photos
   status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
   views: integer("views").notNull().default(0),
   engagements: integer("engagements").notNull().default(0),
@@ -161,6 +162,9 @@ export const insertPostSchema = createInsertSchema(posts).omit({
   points: true,
   rewards: true,
   createdAt: true,
+}).extend({
+  postUrl: z.string().optional(), // Make postUrl optional for reviews
+  photoUrl: z.string().optional(), // Optional photo URL for reviews
 });
 
 export const insertDepartmentSchema = createInsertSchema(departments).omit({
