@@ -64,6 +64,10 @@ export default function SubmitPost() {
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
   const [showSubmissionGuide, setShowSubmissionGuide] = useState(() => {
+    // Always show for Guillaume's account (for testing)
+    if (user?.email === 'guillaume@hungryhub.com') {
+      return true;
+    }
     // Show guide on first visit - check localStorage
     return !localStorage.getItem('hungryhub-submission-guide-seen');
   });
@@ -231,7 +235,10 @@ export default function SubmitPost() {
   };
 
   const handleGuideClose = () => {
-    localStorage.setItem('hungryhub-submission-guide-seen', 'true');
+    // Don't save to localStorage for Guillaume's account (for testing)
+    if (user?.email !== 'guillaume@hungryhub.com') {
+      localStorage.setItem('hungryhub-submission-guide-seen', 'true');
+    }
     setShowSubmissionGuide(false);
     setCurrentStep(1);
   };
@@ -284,7 +291,7 @@ export default function SubmitPost() {
     <>
       {/* Submission Guide Dialog */}
       <Dialog open={showSubmissionGuide} onOpenChange={handleGuideClose}>
-        <DialogContent className="sm:max-w-[700px] p-0">
+        <DialogContent className="sm:max-w-[700px] p-0" aria-describedby="submission-guide-description">
           <div className="bg-gradient-to-br from-orange-50 via-white to-orange-50 rounded-lg">
             <DialogHeader className="p-6 pb-4 border-b border-orange-100">
               <DialogTitle className="text-2xl font-bold text-center text-orange-900 flex items-center justify-center gap-2">
@@ -294,7 +301,7 @@ export default function SubmitPost() {
                 {currentStep === 4 && <Clock className="h-6 w-6 text-purple-600" />}
                 {t(`step${currentStep}Title`)}
               </DialogTitle>
-              <div className="text-center mt-3">
+              <div id="submission-guide-description" className="text-center mt-3">
                 <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
                   {t('stepXOfY').replace('{current}', currentStep.toString()).replace('{total}', totalSteps.toString())}
                 </span>
