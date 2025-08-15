@@ -487,7 +487,6 @@ const translations = {
     // Leaderboard
     teamLeaderboard: 'อันดับทีม',
     teamCompetitionNotice: 'การแข่งขันทีมเท่านั้น • 1 สิงหาคม - 15 กันยายน 2025 • 11 คนใน 5 ทีม',
-    teamRankings: 'อันดับทีมและผู้ชนะรางวัล',
     // Profile page
     teamInformation: 'ข้อมูลทีม',
     teamLeader: 'หัวหน้าทีม',
@@ -548,7 +547,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language]);
 
   const t = (key: string): string => {
-    return translations[language][key as keyof typeof translations.en] || key;
+    const value = translations[language][key as keyof typeof translations.en];
+    return typeof value === 'string' ? value : key;
   };
 
   return (
