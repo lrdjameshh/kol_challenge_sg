@@ -46,21 +46,7 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
     return false;
   }
-  // Validate URL format for non-review content - accept multiple formats
-  if (!isReviewWithOtherPlatform && data.postUrl) {
-    const url = data.postUrl.trim();
-    // Accept https://, http://, www., or plain text for app stores/reviews
-    const validFormats = [
-      /^https?:\/\/.+/i,     // https:// or http://
-      /^www\..+/i,           // www.
-      /^[a-zA-Z0-9\s]+$/     // Plain text (for "Apple App Store", "Google Play", etc.)
-    ];
-    
-    const isValid = validFormats.some(pattern => pattern.test(url));
-    if (!isValid) {
-      return false;
-    }
-  }
+  // URL validation is handled separately below
   return true;
 }, {
   message: "Please select a social media account",
