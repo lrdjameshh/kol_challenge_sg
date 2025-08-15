@@ -1095,10 +1095,100 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Points System API
   app.get("/api/points-system", async (req, res) => {
     try {
-      const { pointsSystem } = await import("@shared/schema");
-      const { eq } = await import("drizzle-orm");
-      const points = await db.select().from(pointsSystem).where(eq(pointsSystem.isActive, true));
-      res.json(points);
+      // Return the current tranche-based points system structure
+      const trancheBasedSystem = [
+        {
+          contentType: "video",
+          displayName: "Video content",
+          basePoints: 100,
+          description: "Posting a video",
+          viewTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 views" },
+            { min: 10, max: 9999, points: 200, description: "10 - 9,999 views" },
+            { min: 10000, max: 49999, points: 300, description: "10k - 49,999 views" },
+            { min: 50000, max: 99999, points: 800, description: "50k - 99,999 views" },
+            { min: 100000, max: 199999, points: 1400, description: "100k - 199,999 views" },
+            { min: 200000, max: 699999, points: 1400, description: "200k - 699,999 views" },
+            { min: 700000, max: Infinity, points: 5400, description: "700k+ views" }
+          ],
+          engagementTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 engagements" },
+            { min: 10, max: 99, points: 200, description: "10 - 99 engagements" },
+            { min: 100, max: 499, points: 300, description: "100 - 499 engagements" },
+            { min: 500, max: 999, points: 480, description: "500 - 999 engagements" },
+            { min: 1000, max: 2499, points: 800, description: "1k - 2,499 engagements" },
+            { min: 2500, max: 6999, points: 1600, description: "2.5k - 6,999 engagements" },
+            { min: 7000, max: Infinity, points: 4000, description: "7k+ engagements" }
+          ],
+          campaignAccountBonus: 1.5,
+          minimumThreshold: "Posts need ≥10 views AND ≥10 engagements to earn tier points"
+        },
+        {
+          contentType: "blog",
+          displayName: "Blog Article (min 300 words)",
+          basePoints: 500,
+          description: "Posting blog Article",
+          viewTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 views" },
+            { min: 10, max: 9999, points: 200, description: "10 - 9,999 views" },
+            { min: 10000, max: 49999, points: 300, description: "10k - 49,999 views" },
+            { min: 50000, max: 99999, points: 800, description: "50k - 99,999 views" },
+            { min: 100000, max: 199999, points: 1400, description: "100k - 199,999 views" },
+            { min: 200000, max: 699999, points: 1400, description: "200k - 699,999 views" },
+            { min: 700000, max: Infinity, points: 5400, description: "700k+ views" }
+          ],
+          engagementTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 engagements" },
+            { min: 10, max: 99, points: 200, description: "10 - 99 engagements" },
+            { min: 100, max: 499, points: 300, description: "100 - 499 engagements" },
+            { min: 500, max: 999, points: 480, description: "500 - 999 engagements" },
+            { min: 1000, max: 2499, points: 800, description: "1k - 2,499 engagements" },
+            { min: 2500, max: 6999, points: 1600, description: "2.5k - 6,999 engagements" },
+            { min: 7000, max: Infinity, points: 4000, description: "7k+ engagements" }
+          ],
+          campaignAccountBonus: 1.5,
+          minimumThreshold: "Posts need ≥10 views AND ≥10 engagements to earn tier points"
+        },
+        {
+          contentType: "photo",
+          displayName: "Photo Post",
+          basePoints: 50,
+          description: "Posting a Photo",
+          viewTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 views" },
+            { min: 10, max: 9999, points: 200, description: "10 - 9,999 views" },
+            { min: 10000, max: 49999, points: 300, description: "10k - 49,999 views" },
+            { min: 50000, max: 99999, points: 800, description: "50k - 99,999 views" },
+            { min: 100000, max: 199999, points: 1400, description: "100k - 199,999 views" },
+            { min: 200000, max: 699999, points: 1400, description: "200k - 699,999 views" },
+            { min: 700000, max: Infinity, points: 5400, description: "700k+ views" }
+          ],
+          engagementTiers: [
+            { min: 0, max: 9, points: 0, description: "< 10 engagements" },
+            { min: 10, max: 99, points: 200, description: "10 - 99 engagements" },
+            { min: 100, max: 499, points: 300, description: "100 - 499 engagements" },
+            { min: 500, max: 999, points: 480, description: "500 - 999 engagements" },
+            { min: 1000, max: 2499, points: 800, description: "1k - 2,499 engagements" },
+            { min: 2500, max: 6999, points: 1600, description: "2.5k - 6,999 engagements" },
+            { min: 7000, max: Infinity, points: 4000, description: "7k+ engagements" }
+          ],
+          campaignAccountBonus: 1.5,
+          minimumThreshold: "Posts need ≥10 views AND ≥10 engagements to earn tier points"
+        },
+        {
+          contentType: "review",
+          displayName: "Reviews",
+          basePoints: 50,
+          description: "Per Review",
+          viewTiers: [],
+          engagementTiers: [],
+          campaignAccountBonus: 1,
+          minimumThreshold: "No view/engagement requirements for reviews",
+          additionalInfo: "Reviews are posted to https://reviewshh.com and don't require social account selection"
+        }
+      ];
+      
+      res.json(trancheBasedSystem);
     } catch (error) {
       console.error("Error fetching points system:", error);
       res.status(500).json({ message: "Failed to fetch points system" });

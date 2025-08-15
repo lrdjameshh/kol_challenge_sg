@@ -228,41 +228,47 @@ export default function Resources() {
       title: isEnglish ? "📊 HungryHub Points System" : "📊 ระบบคะแนน HungryHub",
       isTable: true,
       tableData: isEnglish ? [
-        { category: "Video content", action: "Posting a video", multiplier: "100" },
-        { category: "", action: "Views", multiplier: "1" },
-        { category: "", action: "Total Engagements", multiplier: "1.5" },
-        { category: "Blog Article (min 300 word)", action: "Posting blog Article", multiplier: "1000" },
-        { category: "", action: "Views", multiplier: "4" },
-        { category: "", action: "Total Engagements", multiplier: "6" },
-        { category: "Photo Post", action: "Posting a Photo", multiplier: "75" },
-        { category: "", action: "Total Engagements", multiplier: "3" },
-        { category: "Short Content", action: "", multiplier: "" },
-        { category: "Reviews", action: "Per Review", multiplier: "50" },
-        { category: "Tweets", action: "Per Tweet", multiplier: "50" },
-        { category: "LinkedIn Post", action: "Per LinkedIn", multiplier: "50" },
-        { category: "", action: "Engagements", multiplier: "2" },
-        { category: "", action: "Add photo", multiplier: "100" },
-        { category: "", action: "Get additional 1.5 Boost for new social media (social media accounts created for the campaign)", multiplier: "" },
-        { category: "Affiliate Booking points", action: "Per successful booking", multiplier: "1500" },
-        { category: "", action: "GMV Spent", multiplier: "3" }
+        { category: "Video content", action: "Base Points", multiplier: "100" },
+        { category: "", action: "10 - 9,999 views", multiplier: "200" },
+        { category: "", action: "10k - 49,999 views", multiplier: "300" },
+        { category: "", action: "50k - 99,999 views", multiplier: "800" },
+        { category: "", action: "100k - 199,999 views", multiplier: "1,400" },
+        { category: "", action: "200k - 699,999 views", multiplier: "1,400" },
+        { category: "", action: "700k+ views", multiplier: "5,400" },
+        { category: "", action: "10 - 99 engagements", multiplier: "200" },
+        { category: "", action: "100 - 499 engagements", multiplier: "300" },
+        { category: "", action: "500 - 999 engagements", multiplier: "480" },
+        { category: "", action: "1k - 2,499 engagements", multiplier: "800" },
+        { category: "", action: "2.5k - 6,999 engagements", multiplier: "1,600" },
+        { category: "", action: "7k+ engagements", multiplier: "4,000" },
+        { category: "", action: "Campaign Account Bonus", multiplier: "×1.5" },
+        { category: "Blog Article (min 300 words)", action: "Base Points", multiplier: "500" },
+        { category: "", action: "View & Engagement Tiers", multiplier: "Same as video" },
+        { category: "Photo Post", action: "Base Points", multiplier: "50" },
+        { category: "", action: "View & Engagement Tiers", multiplier: "Same as video" },
+        { category: "Reviews", action: "Base Points Only", multiplier: "50" },
+        { category: "", action: "Minimum Threshold", multiplier: "≥10 views & ≥10 engagements for tier points" }
       ] : [
-        { category: "เนื้อหาวิดีโอ", action: "โพสต์วิดีโอ", multiplier: "100" },
-        { category: "", action: "ยอดดู", multiplier: "1" },
-        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "1.5" },
-        { category: "บทความบล็อก (ขั้นต่ำ 300 คำ)", action: "โพสต์บทความบล็อก", multiplier: "1000" },
-        { category: "", action: "ยอดดู", multiplier: "4" },
-        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "6" },
-        { category: "โพสต์ภาพ", action: "โพสต์ภาพ", multiplier: "75" },
-        { category: "", action: "การมีส่วนร่วมทั้งหมด", multiplier: "3" },
-        { category: "เนื้อหาแบบสั้น", action: "", multiplier: "" },
-        { category: "รีวิว", action: "ต่อรีวิว", multiplier: "50" },
-        { category: "ทวีต", action: "ต่อทวีต", multiplier: "50" },
-        { category: "โพสต์ LinkedIn", action: "ต่อ LinkedIn", multiplier: "50" },
-        { category: "", action: "การมีส่วนร่วม", multiplier: "2" },
-        { category: "", action: "เพิ่มภาพ", multiplier: "100" },
-        { category: "", action: "รับโบนัส 1.5 เท่าสำหรับโซเชียลมีเดียใหม่ (บัญชีที่สร้างสำหรับแคมเปญ)", multiplier: "" },
-        { category: "คะแนนการจองพันธมิตร", action: "ต่อการจองที่สำเร็จ", multiplier: "1500" },
-        { category: "", action: "GMV ที่ใช้", multiplier: "3" }
+        { category: "เนื้อหาวิดีโอ", action: "คะแนนพื้นฐาน", multiplier: "100" },
+        { category: "", action: "10 - 9,999 ยอดดู", multiplier: "200" },
+        { category: "", action: "10k - 49,999 ยอดดู", multiplier: "300" },
+        { category: "", action: "50k - 99,999 ยอดดู", multiplier: "800" },
+        { category: "", action: "100k - 199,999 ยอดดู", multiplier: "1,400" },
+        { category: "", action: "200k - 699,999 ยอดดู", multiplier: "1,400" },
+        { category: "", action: "700k+ ยอดดู", multiplier: "5,400" },
+        { category: "", action: "10 - 99 การมีส่วนร่วม", multiplier: "200" },
+        { category: "", action: "100 - 499 การมีส่วนร่วม", multiplier: "300" },
+        { category: "", action: "500 - 999 การมีส่วนร่วม", multiplier: "480" },
+        { category: "", action: "1k - 2,499 การมีส่วนร่วม", multiplier: "800" },
+        { category: "", action: "2.5k - 6,999 การมีส่วนร่วม", multiplier: "1,600" },
+        { category: "", action: "7k+ การมีส่วนร่วม", multiplier: "4,000" },
+        { category: "", action: "โบนัสบัญชีแคมเปญ", multiplier: "×1.5" },
+        { category: "บทความบล็อก (ขั้นต่ำ 300 คำ)", action: "คะแนนพื้นฐาน", multiplier: "500" },
+        { category: "", action: "ชั้นยอดดูและการมีส่วนร่วม", multiplier: "เหมือนวิดีโอ" },
+        { category: "โพสต์ภาพ", action: "คะแนนพื้นฐาน", multiplier: "50" },
+        { category: "", action: "ชั้นยอดดูและการมีส่วนร่วม", multiplier: "เหมือนวิดีโอ" },
+        { category: "รีวิว", action: "คะแนนพื้นฐานเท่านั้น", multiplier: "50" },
+        { category: "", action: "เกณฑ์ขั้นต่ำ", multiplier: "≥10 ยอดดู และ ≥10 การมีส่วนร่วม สำหรับคะแนนชั้น" }
       ]
     },
   {
@@ -290,7 +296,7 @@ export default function Resources() {
       isEnglish ? "Submit content through the HungryHub staff portal for point tracking" : "ส่งเนื้อหาผ่านพอร์ทัลพนักงาน HungryHub เพื่อติดตามคะแนน",
       isEnglish ? "Team points are awarded based on engagement, creativity, and adherence to guidelines" : "คะแนนทีมจะได้รับจากการมีส่วนร่วม ความคิดสร้างสรรค์ และการปฏิบัติตามแนวทาง",
       isEnglish ? "Individual contributions count toward your team's overall score" : "การมีส่วนร่วมของแต่ละบุคคลนับรวมในคะแนนรวมของทีมคุณ",
-      isEnglish ? "Points calculated using: Base Points + (Views × Multiplier) + (Engagements × Multiplier)" : "คำนวณคะแนนโดยใช้: คะแนนพื้นฐาน + (ยอดดู × ตัวคูณ) + (การมีส่วนร่วม × ตัวคูณ)",
+      isEnglish ? "Points calculated using: Base Points + View Tier Points + Engagement Tier Points (with campaign account ×1.5 bonus)" : "คำนวณคะแนนโดยใช้: คะแนนพื้นฐาน + คะแนนชั้นยอดดู + คะแนนชั้นการมีส่วนร่วม (พร้อมโบนัสบัญชีแคมเปญ ×1.5)",
       isEnglish ? "Campaign runs from August 1 - September 15, 2025" : "แคมเปญดำเนินการตั้งแต่ 1 สิงหาคม - 15 กันยายน 2025"
     ]
   }
@@ -560,7 +566,7 @@ export default function Resources() {
                             {isEnglish ? 'Points system' : 'ระบบคะแนน'}
                           </th>
                           <th className="border border-gray-300 px-4 py-2 text-left font-semibold">
-                            {isEnglish ? 'Multiplier' : 'ตัวคูณ'}
+                            {isEnglish ? 'Points' : 'คะแนน'}
                           </th>
                         </tr>
                       </thead>
