@@ -117,7 +117,10 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   
   // Calculate what the subtotal would be before campaign bonus
   const subtotalBeforeBonus = basePoints + viewPoints + engagementPoints;
-  const campaignBonusPoints = hasNewAccountBonus ? Math.floor(subtotalBeforeBonus * newAccountMultiplier) - subtotalBeforeBonus : 0;
+  // Apply multiplier only to view and engagement points, not base points
+  const tierPoints = viewPoints + engagementPoints;
+  const multipliedTierPoints = hasNewAccountBonus ? Math.floor(tierPoints * newAccountMultiplier) : tierPoints;
+  const campaignBonusPoints = hasNewAccountBonus ? multipliedTierPoints - tierPoints : 0;
   
   return (
     <Dialog>
@@ -175,12 +178,12 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
             <hr className="my-2" />
             <div className="flex justify-between text-lg font-bold text-hungryhub-red">
               <span>Total Points:</span>
-              <span>{post.points} points</span>
+              <span>{hasNewAccountBonus ? basePoints + multipliedTierPoints : post.points} points</span>
             </div>
           </div>
           
           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
-            <strong>New Tranche System:</strong> Base {basePoints} + View Tier {viewPoints} + Engagement Tier {engagementPoints}{hasNewAccountBonus ? ' × 1.5' : ''}
+            <strong>New Formula:</strong> Base {basePoints} + ((View {viewPoints} + Engagement {engagementPoints}){hasNewAccountBonus ? ' × 1.5' : ''})
           </div>
           
           {/* Debug info */}

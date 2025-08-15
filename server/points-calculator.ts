@@ -73,8 +73,11 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
       const isNewAcct = await isNewAccount(post.socialAccountId);
       const newAccountMultiplier = isNewAcct ? 1.5 : 1.0;
       if (newAccountMultiplier > 1.0) {
-        totalPoints = Math.floor(totalPoints * newAccountMultiplier);
-        console.log(`Post ${post.id}: Applied 1.5x multiplier for new account. Final total: ${totalPoints}`);
+        // Apply multiplier only to view and engagement points, not base points
+        const tierPoints = viewPoints + engagementPoints;
+        const multipliedTierPoints = Math.floor(tierPoints * newAccountMultiplier);
+        totalPoints = basePoints + multipliedTierPoints;
+        console.log(`Post ${post.id}: Applied 1.5x multiplier only to tier points (${tierPoints} -> ${multipliedTierPoints}). Final total: ${totalPoints}`);
       }
       
       // Update post with calculated points
