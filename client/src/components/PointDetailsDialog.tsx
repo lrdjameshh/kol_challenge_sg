@@ -54,13 +54,66 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
     );
   }
 
-  // Calculate points based on the actual system
-  const basePoints = pointConfig.basePoints;
-  const viewPoints = Math.floor(post.views * pointConfig.viewMultiplier);
+  // Content type base points - NEW TRANCHE SYSTEM
+  const CONTENT_TYPE_POINTS = {
+    video: 100,
+    photo: 50,
+    blog: 500,
+    post: 50,
+    review: 50
+  } as const;
+
+  // View-based points tranches
+  const VIEW_POINT_TRANCHES = [
+    { min: 10, max: 9999, points: 200 },
+    { min: 10000, max: 49999, points: 300 },
+    { min: 50000, max: 99999, points: 480 },
+    { min: 100000, max: 199999, points: 800 },
+    { min: 200000, max: 399999, points: 1400 },
+    { min: 400000, max: 699999, points: 2700 },
+    { min: 700000, max: 1000000, points: 5400 }
+  ];
+
+  // Engagement-based points tranches
+  const ENGAGEMENT_POINT_TRANCHES = [
+    { min: 10, max: 99, points: 200 },
+    { min: 100, max: 499, points: 300 },
+    { min: 500, max: 999, points: 480 },
+    { min: 1000, max: 1999, points: 750 },
+    { min: 2000, max: 3999, points: 1200 },
+    { min: 4000, max: 6999, points: 1900 },
+    { min: 7000, max: Infinity, points: 4000 }
+  ];
+
+  // Calculate view points using tranche system
+  const calculateViewPoints = (views: number) => {
+    if (views < 10) return 0;
+    for (const tranche of VIEW_POINT_TRANCHES) {
+      if (views >= tranche.min && views <= tranche.max) {
+        return tranche.points;
+      }
+    }
+    return VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
+  };
+
+  // Calculate engagement points using tranche system
+  const calculateEngagementPoints = (engagements: number) => {
+    if (engagements < 10) return 0;
+    for (const tranche of ENGAGEMENT_POINT_TRANCHES) {
+      if (engagements >= tranche.min && (tranche.max === Infinity || engagements <= tranche.max)) {
+        return tranche.points;
+      }
+    }
+    return ENGAGEMENT_POINT_TRANCHES[ENGAGEMENT_POINT_TRANCHES.length - 1].points;
+  };
+
+  // Calculate points based on NEW TRANCHE SYSTEM
+  const basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
+  const viewPoints = calculateViewPoints(post.views);
   const engagements = post.engagements || 0;
-  const engagementPoints = Math.floor(engagements * pointConfig.engagementMultiplier);
+  const engagementPoints = calculateEngagementPoints(engagements);
   const hasNewAccountBonus = post.socialAccountId !== null && post.socialAccountId !== undefined;
-  const newAccountMultiplier = hasNewAccountBonus ? pointConfig.newAccountMultiplier / 100 : 1;
+  const newAccountMultiplier = hasNewAccountBonus ? 1.5 : 1;
   
   // Calculate what the subtotal would be before campaign bonus
   const subtotalBeforeBonus = basePoints + viewPoints + engagementPoints;
@@ -91,11 +144,11 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
               <span className="font-medium">{basePoints} points</span>
             </div>
             <div className="flex justify-between">
-              <span>Views ({post.views.toLocaleString()}) × {pointConfig.viewMultiplier}:</span>
+              <span>Views ({post.views.toLocaleString()}) - {post.views < 10 ? 'Below 10 minimum' : `Tier ${VIEW_POINT_TRANCHES.findIndex(t => post.views >= t.min && post.views <= t.max) + 1}`}:</span>
               <span className="font-medium">{viewPoints} points</span>
             </div>
             <div className="flex justify-between">
-              <span>Engagements ({engagements.toLocaleString()}) × {pointConfig.engagementMultiplier}:</span>
+              <span>Engagements ({engagements.toLocaleString()}) - {engagements < 10 ? 'Below 10 minimum' : `Tier ${ENGAGEMENT_POINT_TRANCHES.findIndex(t => engagements >= t.min && (t.max === Infinity || engagements <= t.max)) + 1}`}:</span>
               <span className="font-medium">{engagementPoints} points</span>
             </div>
             
@@ -107,7 +160,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
             
             {hasNewAccountBonus && (
               <div className="flex justify-between text-green-600">
-                <span>Campaign Account Bonus (×{pointConfig.newAccountMultiplier/100}):</span>
+                <span>Campaign Account Bonus (×1.5):</span>
                 <span className="font-medium">+{campaignBonusPoints} points</span>
               </div>
             )}
@@ -127,7 +180,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
           </div>
           
           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
-            <strong>Calculation:</strong> (Base {basePoints} + Views {post.views} × {pointConfig.viewMultiplier} + Engagements {engagements} × {pointConfig.engagementMultiplier}){hasNewAccountBonus ? ` × ${pointConfig.newAccountMultiplier/100}` : ''}
+            <strong>New Tranche System:</strong> Base {basePoints} + View Tier {viewPoints} + Engagement Tier {engagementPoints}{hasNewAccountBonus ? ' × 1.5' : ''}
           </div>
           
           {/* Debug info */}

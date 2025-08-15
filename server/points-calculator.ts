@@ -28,7 +28,7 @@ export const ENGAGEMENT_POINT_TRANCHES = [
 export const CONTENT_TYPE_POINTS = {
   video: 100,
   photo: 50,
-  blog: 75,
+  blog: 500,
   post: 50,
   review: 50
 } as const;
