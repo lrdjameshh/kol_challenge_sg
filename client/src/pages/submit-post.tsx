@@ -28,9 +28,7 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   contentType: z.enum(["video", "photo", "blog", "post", "review"], {
     required_error: "Please select a content type",
   }),
-  socialAccountId: z.number({
-    required_error: "Please select a social media account",
-  }),
+  socialAccountId: z.number().optional(),
   postUrl: z.string().optional(),
   photoFile: z.any().optional(),
   challengeType: z.enum(["preset", "custom"]),
@@ -39,11 +37,13 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
 }).refine((data) => {
-  const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
-  const isReviewWithOtherPlatform = data.contentType === "review" && selectedAccount?.platform === "other";
+  // For review content type, social account is not required (will be auto-assigned)
+  if (data.contentType !== "review" && !data.socialAccountId) {
+    return false;
+  }
   
-  // URL/link required for all content types except review with "other" platform
-  if (!isReviewWithOtherPlatform && (!data.postUrl || data.postUrl.trim() === "")) {
+  // URL/link required for all content types except review
+  if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
     return false;
   }
   // Validate URL format for non-review content - accept multiple formats
@@ -63,19 +63,31 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   }
   return true;
 }, {
+  message: "Please select a social media account",
+  path: ["socialAccountId"],
+}).refine((data) => {
+  // URL validation for non-review content
+  if (data.contentType !== "review" && data.postUrl) {
+    const url = data.postUrl.trim();
+    const validFormats = [
+      /^https?:\/\/.+/i,
+      /^www\..+/i,
+      /^[a-zA-Z0-9\s]+$/
+    ];
+    return validFormats.some(pattern => pattern.test(url));
+  }
+  return true;
+}, {
   message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
   path: ["postUrl"],
 }).refine((data) => {
-  const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
-  const isReviewWithOtherPlatform = data.contentType === "review" && selectedAccount?.platform === "other";
-  
-  // Photo file required for review content type with "other" platform
-  if (isReviewWithOtherPlatform && !data.photoFile) {
+  // Photo file required for review content type
+  if (data.contentType === "review" && !data.photoFile) {
     return false;
   }
   return true;
 }, {
-  message: "Please upload a photo for review posts when using 'Other' platform",
+  message: "Please upload a photo for review posts",
   path: ["photoFile"],
 }).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
@@ -251,8 +263,8 @@ export default function SubmitPost() {
 
       let photoUrl = null;
       
-      // Upload photo for review content type with "other" platform
-      if (data.contentType === "review" && selectedAccount?.platform === "other" && data.photoFile) {
+      // Upload photo for review content type
+      if (data.contentType === "review" && data.photoFile) {
         setIsUploadingPhoto(true);
         try {
           photoUrl = await uploadPhoto(data.photoFile);
@@ -268,9 +280,9 @@ export default function SubmitPost() {
         userId: user?.id || 1,
         challengeId: data.challengeId || null,
         challengeName,
-        platform: selectedAccount?.platform || "instagram",
-        socialAccountId: data.socialAccountId,
-        postUrl: data.contentType === "review" && selectedAccount?.platform === "other" ? null : data.postUrl,
+        platform: data.contentType === "review" ? "other" : selectedAccount?.platform || "instagram",
+        socialAccountId: data.contentType === "review" ? null : data.socialAccountId, // Will be auto-assigned on server
+        postUrl: data.contentType === "review" ? null : data.postUrl,
         photoUrl,
         contentType: data.contentType,
         customDescription: data.customDescription || null,
@@ -574,33 +586,35 @@ export default function SubmitPost() {
                 />
               </div>
 
-              <FormField
-                control={form.control}
-                name="socialAccountId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>📱 Social Media Account</FormLabel>
-                    <div className="flex gap-2">
-                      <FormControl className="flex-1">
-                        <Select onValueChange={(value) => field.onChange(parseInt(value))} disabled={accountsLoading}>
-                          <SelectTrigger>
-                            <SelectValue placeholder={accountsLoading ? "Loading accounts..." : "Select an account"} />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {socialAccounts?.filter(account => account.id != null && account.id !== undefined).map((account) => (
-                              <SelectItem key={account.id} value={account.id.toString()}>
-                                <div className="flex items-center gap-2">
-                                  <span className="capitalize">{account.platform}</span>
-                                  <span>@{account.username}</span>
-                                  {account.createdForCampaign && (
-                                    <span className="text-xs bg-hungryhub-red text-white px-1 rounded">1.5x</span>
-                                  )}
-                                </div>
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </FormControl>
+{/* Social Media Account - hidden for Review content type */}
+              {form.watch("contentType") !== "review" ? (
+                <FormField
+                  control={form.control}
+                  name="socialAccountId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>📱 Social Media Account</FormLabel>
+                      <div className="flex gap-2">
+                        <FormControl className="flex-1">
+                          <Select onValueChange={(value) => field.onChange(parseInt(value))} disabled={accountsLoading}>
+                            <SelectTrigger>
+                              <SelectValue placeholder={accountsLoading ? "Loading accounts..." : "Select an account"} />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {socialAccounts?.filter(account => account.id != null && account.id !== undefined).map((account) => (
+                                <SelectItem key={account.id} value={account.id.toString()}>
+                                  <div className="flex items-center gap-2">
+                                    <span className="capitalize">{account.platform}</span>
+                                    <span>@{account.username}</span>
+                                    {account.createdForCampaign && (
+                                      <span className="text-xs bg-hungryhub-red text-white px-1 rounded">1.5x</span>
+                                    )}
+                                  </div>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
                       <Dialog open={showAddAccount} onOpenChange={setShowAddAccount}>
                         <DialogTrigger asChild>
                           <Button type="button" variant="outline" size="icon">
@@ -728,14 +742,24 @@ export default function SubmitPost() {
                     <p className="text-sm text-gray-500">
                       {t('selectSocialAccountText')}
                     </p>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ) : (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-lg">🏪</span>
+                    <span className="font-medium text-blue-900">App Store / Google Play Review</span>
+                  </div>
+                  <p className="text-sm text-blue-700">
+                    Reviews will be automatically tracked under our review platform account
+                  </p>
+                </div>
+              )}
 
               {/* Conditional rendering for post URL vs photo upload */}
-              {form.watch("contentType") === "review" && 
-               socialAccounts?.find(acc => acc.id === form.watch("socialAccountId"))?.platform === "other" ? (
+              {form.watch("contentType") === "review" ? (
                 <FormField
                   control={form.control}
                   name="photoFile"

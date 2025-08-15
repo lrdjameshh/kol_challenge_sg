@@ -510,7 +510,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/posts", async (req, res) => {
     try {
       console.log("Received post data:", req.body);
-      const postData = insertPostSchema.parse(req.body);
+      let postData = insertPostSchema.parse(req.body);
+      
+      // Auto-assign default review social account for review content type
+      if (postData.contentType === "review" && !postData.socialAccountId) {
+        // Find or create default review account
+        let reviewAccount = await db
+          .select()
+          .from(socialAccounts)
+          .where(eq(socialAccounts.platform, "other"))
+          .where(eq(socialAccounts.username, "reviewshh"))
+          .limit(1);
+          
+        if (reviewAccount.length === 0) {
+          // Create default review account
+          const [newAccount] = await db
+            .insert(socialAccounts)
+            .values({
+              platform: "other",
+              username: "reviewshh",
+              displayName: "HungryHub Review Platform",
+              profileUrl: "https://reviewshh.com",
+              teamId: 1,
+              teamName: "Marketing team",
+              createdForCampaign: false,
+              isActive: true,
+            })
+            .returning();
+          reviewAccount = [newAccount];
+        }
+        
+        postData.socialAccountId = reviewAccount[0].id;
+      }
       
       // Check for duplicate post URL (only if postUrl is provided)
       if (postData.postUrl) {
