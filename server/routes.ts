@@ -1306,14 +1306,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Calculate view points
       let viewPoints = 0;
-      for (const tranche of VIEW_POINT_TRANCHES) {
-        if (views >= tranche.min && views <= tranche.max) {
-          viewPoints = tranche.points;
-          break;
+      if (views >= 10) {
+        for (const tranche of VIEW_POINT_TRANCHES) {
+          if (views >= tranche.min && views <= tranche.max) {
+            viewPoints = tranche.points;
+            break;
+          }
         }
-      }
-      if (viewPoints === 0 && views > 1000000) {
-        viewPoints = VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
+        if (viewPoints === 0 && views > 1000000) {
+          viewPoints = VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
+        }
       }
       
       // Calculate engagement points
@@ -1336,7 +1338,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         engagementPoints,
         totalPoints: total,
         breakdown: {
-          viewTranche: VIEW_POINT_TRANCHES.find(t => views >= t.min && views <= t.max),
+          viewTranche: views >= 10 ? VIEW_POINT_TRANCHES.find(t => views >= t.min && views <= t.max) : null,
           engagementTranche: ENGAGEMENT_POINT_TRANCHES.find(t => engagements >= t.min && (t.max === Infinity || engagements <= t.max))
         }
       });

@@ -4,7 +4,7 @@ import { eq, sum, count, sql } from "drizzle-orm";
 
 // View-based points system
 export const VIEW_POINT_TRANCHES = [
-  { min: 0, max: 9999, points: 200 },
+  { min: 10, max: 9999, points: 200 },
   { min: 10000, max: 49999, points: 300 },
   { min: 50000, max: 99999, points: 480 },
   { min: 100000, max: 199999, points: 800 },
@@ -114,6 +114,11 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
 }
 
 function calculateViewPoints(views: number): number {
+  // Posts with less than 10 views get 0 points
+  if (views < 10) {
+    return 0;
+  }
+  
   for (const tranche of VIEW_POINT_TRANCHES) {
     if (views >= tranche.min && views <= tranche.max) {
       return tranche.points;
