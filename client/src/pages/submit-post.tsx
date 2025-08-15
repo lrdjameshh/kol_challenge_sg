@@ -19,7 +19,7 @@ import { queryClient } from "@/lib/queryClient";
 import { Challenge, Post, SocialAccount, Department } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Plus } from "lucide-react";
+import { Plus, CheckCircle, Upload, Search, Clock } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -63,6 +63,10 @@ export default function SubmitPost() {
   const { t } = useLanguage();
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
+  const [showSubmissionGuide, setShowSubmissionGuide] = useState(() => {
+    // Show guide on first visit - check localStorage
+    return !localStorage.getItem('hungryhub-submission-guide-seen');
+  });
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
@@ -224,6 +228,11 @@ export default function SubmitPost() {
     submitPostMutation.mutate(data);
   };
 
+  const handleGuideClose = () => {
+    localStorage.setItem('hungryhub-submission-guide-seen', 'true');
+    setShowSubmissionGuide(false);
+  };
+
   if (challengesLoading || postsLoading) {
     return (
       <div className="animate-fade-in">
@@ -255,7 +264,94 @@ export default function SubmitPost() {
   }
 
   return (
-    <div className="animate-fade-in max-w-2xl mx-auto">
+    <>
+      {/* Submission Guide Dialog */}
+      <Dialog open={showSubmissionGuide} onOpenChange={handleGuideClose}>
+        <DialogContent className="sm:max-w-[600px] p-0">
+          <div className="bg-gradient-to-br from-orange-50 via-white to-orange-50 rounded-lg">
+            <DialogHeader className="p-6 pb-4">
+              <DialogTitle className="text-2xl font-bold text-center text-orange-900 flex items-center justify-center gap-2">
+                <Upload className="h-6 w-6 text-orange-600" />
+                {t('submissionGuideTitle')}
+              </DialogTitle>
+              <p className="text-gray-600 text-center mt-2">
+                {t('submissionGuideDesc')}
+              </p>
+            </DialogHeader>
+            
+            <div className="px-6 pb-6 space-y-4">
+              {/* Step 1 */}
+              <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-orange-100 shadow-sm">
+                <div className="bg-orange-100 rounded-full p-2 flex-shrink-0">
+                  <Search className="h-5 w-5 text-orange-600" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-900 mb-1">{t('step1Title')}</h3>
+                  <p className="text-sm text-gray-600">{t('step1Desc')}</p>
+                </div>
+              </div>
+              
+              {/* Step 2 */}
+              <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-orange-100 shadow-sm">
+                <div className="bg-green-100 rounded-full p-2 flex-shrink-0">
+                  <Upload className="h-5 w-5 text-green-600" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-900 mb-1">{t('step2Title')}</h3>
+                  <p className="text-sm text-gray-600">{t('step2Desc')}</p>
+                </div>
+              </div>
+              
+              {/* Step 3 */}
+              <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-orange-100 shadow-sm">
+                <div className="bg-blue-100 rounded-full p-2 flex-shrink-0">
+                  <CheckCircle className="h-5 w-5 text-blue-600" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-900 mb-1">{t('step3Title')}</h3>
+                  <p className="text-sm text-gray-600">{t('step3Desc')}</p>
+                </div>
+              </div>
+              
+              {/* Step 4 */}
+              <div className="flex items-start gap-4 p-4 bg-white rounded-lg border border-orange-100 shadow-sm">
+                <div className="bg-purple-100 rounded-full p-2 flex-shrink-0">
+                  <Clock className="h-5 w-5 text-purple-600" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-900 mb-1">{t('step4Title')}</h3>
+                  <p className="text-sm text-gray-600">{t('step4Desc')}</p>
+                </div>
+              </div>
+              
+              {/* Important Reminder */}
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-yellow-600 text-xl">⚠️</span>
+                  <h4 className="font-semibold text-yellow-800">{t('importantReminder')}</h4>
+                </div>
+                <p className="text-sm text-yellow-700">
+                  {t('language') === 'en' 
+                    ? "Always tag @HungryHub in your social media posts and choose the correct challenge that matches your content to ensure approval!"
+                    : "อย่าลืมแท็ก @HungryHub ในโพสต์โซเชียลมีเดียและเลือกชาเลนจ์ที่ถูกต้องเพื่อให้โพสต์ได้รับการอนุมัติ!"}
+                </p>
+              </div>
+              
+              <div className="flex justify-center pt-4">
+                <Button 
+                  onClick={handleGuideClose}
+                  className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-2 rounded-full font-semibold"
+                >
+                  {t('gotIt')}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Main Content */}
+      <div className="animate-fade-in max-w-2xl mx-auto">
       <div className="mb-8">
         <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">🚀 {t('submitYourContent')}</h2>
         <p className="text-lg text-gray-600">{t('shareYourExperience')}</p>
@@ -735,6 +831,7 @@ export default function SubmitPost() {
           </div>
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </>
   );
 }
