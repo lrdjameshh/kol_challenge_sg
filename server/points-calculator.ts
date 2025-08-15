@@ -57,20 +57,24 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     
     for (const post of allPosts) {
       // Calculate points using new tranche-based system
-      let basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
+      const basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
       const viewPoints = calculateViewPoints(post.views || 0);
       const engagements = calculateEngagements(post);
       const engagementPoints = calculateEngagementPoints(engagements);
       let bonusPoints = 0;
       let penaltyApplied = false;
       
+      console.log(`Post ${post.id}: Base=${basePoints}, Views=${post.views || 0} -> ViewPoints=${viewPoints}, Engagements=${engagements} -> EngagementPoints=${engagementPoints}`);
+      
       // Calculate total points: Base + View Points + Engagement Points
       let totalPoints = basePoints + viewPoints + engagementPoints;
       
       // Apply new account multiplier (1.5x for new accounts)
-      const newAccountMultiplier = await isNewAccount(post.socialAccountId) ? 1.5 : 1.0;
+      const isNewAcct = await isNewAccount(post.socialAccountId);
+      const newAccountMultiplier = isNewAcct ? 1.5 : 1.0;
       if (newAccountMultiplier > 1.0) {
         totalPoints = Math.floor(totalPoints * newAccountMultiplier);
+        console.log(`Post ${post.id}: Applied 1.5x multiplier for new account. Final total: ${totalPoints}`);
       }
       
       // Update post with calculated points
