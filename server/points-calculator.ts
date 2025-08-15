@@ -15,7 +15,7 @@ export const VIEW_POINT_TRANCHES = [
 
 // Engagement-based points system
 export const ENGAGEMENT_POINT_TRANCHES = [
-  { min: 0, max: 99, points: 200 },
+  { min: 10, max: 99, points: 200 },
   { min: 100, max: 499, points: 300 },
   { min: 500, max: 999, points: 480 },
   { min: 1000, max: 1999, points: 750 },
@@ -129,6 +129,11 @@ function calculateViewPoints(views: number): number {
 }
 
 function calculateEngagementPoints(engagements: number): number {
+  // Posts with less than 10 engagements get 0 points
+  if (engagements < 10) {
+    return 0;
+  }
+  
   for (const tranche of ENGAGEMENT_POINT_TRANCHES) {
     if (engagements >= tranche.min && (tranche.max === Infinity || engagements <= tranche.max)) {
       return tranche.points;
