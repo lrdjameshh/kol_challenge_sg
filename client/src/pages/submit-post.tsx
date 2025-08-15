@@ -38,21 +38,28 @@ const formSchema = z.object({
   restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
 }).refine((data) => {
-  // URL required for all content types except review
+  // URL/link required for all content types except review
   if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
     return false;
   }
-  // Validate URL format for non-review content
+  // Validate URL format for non-review content - accept multiple formats
   if (data.contentType !== "review" && data.postUrl) {
-    try {
-      new URL(data.postUrl);
-    } catch {
+    const url = data.postUrl.trim();
+    // Accept https://, http://, www., or plain text for app stores/reviews
+    const validFormats = [
+      /^https?:\/\/.+/i,     // https:// or http://
+      /^www\..+/i,           // www.
+      /^[a-zA-Z0-9\s]+$/     // Plain text (for "Apple App Store", "Google Play", etc.)
+    ];
+    
+    const isValid = validFormats.some(pattern => pattern.test(url));
+    if (!isValid) {
       return false;
     }
   }
   return true;
 }, {
-  message: "Please enter a valid URL",
+  message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
   path: ["postUrl"],
 }).refine((data) => {
   // Photo file required for review content type
@@ -785,14 +792,16 @@ export default function SubmitPost() {
                   name="postUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>🔗 Social Media Link</FormLabel>
+                      <FormLabel>🔗 Content Link or Platform</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="https://tiktok.com/@yourpost or https://instagram.com/p/yourpost" 
+                          placeholder="https://tiktok.com/@yourpost, www.instagram.com/p/yourpost, or 'Apple App Store'" 
                           {...field} 
                         />
                       </FormControl>
-                      <p className="text-sm text-gray-500">Paste the direct link to your TikTok or Instagram post</p>
+                      <p className="text-sm text-gray-500">
+                        Paste the direct link (https://, www.) or enter platform name (e.g., "Apple App Store", "Google Play", "LinkedIn")
+                      </p>
                       <FormMessage />
                     </FormItem>
                   )}
