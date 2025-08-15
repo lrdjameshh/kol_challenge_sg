@@ -196,11 +196,7 @@ export const insertSocialAccountSchema = createInsertSchema(socialAccounts).omit
   updatedAt: true,
 });
 
-export type User = typeof users.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
-export type Challenge = typeof challenges.$inferSelect;
-export type Post = typeof posts.$inferSelect;
-export type Department = typeof departments.$inferSelect;
 export type SocialAccount = typeof socialAccounts.$inferSelect;
 export type InsertSocialAccount = z.infer<typeof insertSocialAccountSchema>;
 
@@ -244,11 +240,9 @@ export const departmentsRelations = relations(departments, ({ one, many }) => ({
   members: many(users),
 }));
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
 export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type RegisterUser = z.infer<typeof registerUserSchema>;
 export type LoginUser = z.infer<typeof loginUserSchema>;
-export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
 export type InsertPost = z.infer<typeof insertPostSchema>;
 export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
 

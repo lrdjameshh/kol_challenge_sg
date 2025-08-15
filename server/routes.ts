@@ -47,49 +47,6 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Photo upload endpoint for review content type
-  app.post("/api/upload/review-photo", upload.single('photo'), async (req, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ message: "No photo file provided" });
-      }
-
-      // Create a unique filename for the uploaded photo
-      const timestamp = Date.now();
-      const fileExtension = req.file.originalname.split('.').pop();
-      const fileName = `review-${timestamp}.${fileExtension}`;
-      
-      // Get the private object directory for uploading
-      const objectStorageService = new ObjectStorageService();
-      const privateObjectDir = objectStorageService.getPrivateObjectDir();
-      
-      // Create the full path for the photo
-      const fullPath = `${privateObjectDir}/reviews/${fileName}`;
-      const { bucketName, objectName } = parseObjectPath(fullPath);
-      
-      // Upload to object storage
-      const bucket = objectStorageClient.bucket(bucketName);
-      const file = bucket.file(objectName);
-      
-      await file.save(req.file.buffer, {
-        metadata: {
-          contentType: req.file.mimetype,
-          metadata: {
-            originalName: req.file.originalname,
-            uploadedAt: new Date().toISOString(),
-          },
-        },
-      });
-
-      // Return the photo URL that can be used to access the image
-      const photoUrl = `/objects/reviews/${fileName}`;
-      
-      res.json({ photoUrl });
-    } catch (error) {
-      console.error("Error uploading review photo:", error);
-      res.status(500).json({ message: "Failed to upload photo" });
-    }
-  });
 
   // Authentication routes
   app.post("/api/auth/register", async (req, res) => {

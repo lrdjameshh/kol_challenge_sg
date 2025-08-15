@@ -210,8 +210,16 @@ export default function SubmitPost() {
     const formData = new FormData();
     formData.append('photo', file);
 
+    // Get auth token from localStorage
+    const token = localStorage.getItem("auth_token");
+    const headers: HeadersInit = {};
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
     const response = await fetch('/api/upload/review-photo', {
       method: 'POST',
+      headers,
       body: formData,
     });
 
