@@ -21,7 +21,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Plus, CheckCircle, Upload, Search, Clock } from "lucide-react";
 
-const formSchema = z.object({
+// Create dynamic form schema that considers social account platform
+const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
   name: z.string().min(1, "Name is required"),
   department: z.string().min(1, "Department is required"),
   contentType: z.enum(["video", "photo", "blog", "post", "review"], {
@@ -38,12 +39,15 @@ const formSchema = z.object({
   restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
 }).refine((data) => {
-  // URL/link required for all content types except review
-  if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
+  const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
+  const isReviewWithOtherPlatform = data.contentType === "review" && selectedAccount?.platform === "other";
+  
+  // URL/link required for all content types except review with "other" platform
+  if (!isReviewWithOtherPlatform && (!data.postUrl || data.postUrl.trim() === "")) {
     return false;
   }
   // Validate URL format for non-review content - accept multiple formats
-  if (data.contentType !== "review" && data.postUrl) {
+  if (!isReviewWithOtherPlatform && data.postUrl) {
     const url = data.postUrl.trim();
     // Accept https://, http://, www., or plain text for app stores/reviews
     const validFormats = [
@@ -61,6 +65,18 @@ const formSchema = z.object({
 }, {
   message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
   path: ["postUrl"],
+}).refine((data) => {
+  const selectedAccount = socialAccounts?.find(acc => acc.id === data.socialAccountId);
+  const isReviewWithOtherPlatform = data.contentType === "review" && selectedAccount?.platform === "other";
+  
+  // Photo file required for review content type with "other" platform
+  if (isReviewWithOtherPlatform && !data.photoFile) {
+    return false;
+  }
+  return true;
+}, {
+  message: "Please upload a photo for review posts when using 'Other' platform",
+  path: ["photoFile"],
 }).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
   if (data.challengeType === "preset" && data.challengeId === 4) {
@@ -129,6 +145,9 @@ export default function SubmitPost() {
     queryKey: ["/api/departments"],
   });
 
+  // Create form schema based on available social accounts
+  const formSchema = createFormSchema(socialAccounts);
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -304,6 +323,8 @@ export default function SubmitPost() {
   });
 
   const onSubmit = (data: z.infer<typeof formSchema>) => {
+    console.log("Form data being submitted:", data);
+    console.log("Form errors:", form.formState.errors);
     submitPostMutation.mutate(data);
   };
 
@@ -739,6 +760,16 @@ export default function SubmitPost() {
                                     return;
                                   }
                                   field.onChange(file);
+                                  // Show image preview immediately
+                                  const reader = new FileReader();
+                                  reader.onload = (e) => {
+                                    const preview = document.getElementById('photo-preview');
+                                    if (preview && e.target?.result) {
+                                      preview.style.display = 'block';
+                                      (preview as HTMLImageElement).src = e.target.result as string;
+                                    }
+                                  };
+                                  reader.readAsDataURL(file);
                                 }
                               }}
                               className="hidden"
@@ -759,22 +790,36 @@ export default function SubmitPost() {
                           </div>
                           
                           {field.value && (
-                            <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
-                              <div className="flex items-center gap-3">
-                                <CheckCircle className="h-5 w-5 text-green-600" />
-                                <span className="text-sm font-medium text-green-800">
-                                  {field.value.name}
-                                </span>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
+                                <div className="flex items-center gap-3">
+                                  <CheckCircle className="h-5 w-5 text-green-600" />
+                                  <span className="text-sm font-medium text-green-800">
+                                    {field.value.name}
+                                  </span>
+                                </div>
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => {
+                                    field.onChange(null);
+                                    const preview = document.getElementById('photo-preview');
+                                    if (preview) {
+                                      preview.style.display = 'none';
+                                    }
+                                  }}
+                                  className="text-red-600 hover:text-red-800"
+                                >
+                                  Remove
+                                </Button>
                               </div>
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => field.onChange(null)}
-                                className="text-red-600 hover:text-red-800"
-                              >
-                                Remove
-                              </Button>
+                              <img 
+                                id="photo-preview" 
+                                className="w-full max-w-md rounded-lg border-2 border-gray-200" 
+                                style={{ display: 'none' }}
+                                alt="Photo preview"
+                              />
                             </div>
                           )}
                         </div>
