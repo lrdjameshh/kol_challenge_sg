@@ -509,6 +509,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/posts", async (req, res) => {
     try {
+      console.log("Received post data:", req.body);
       const postData = insertPostSchema.parse(req.body);
       
       // Check for duplicate post URL (only if postUrl is provided)
@@ -544,8 +545,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(post);
     } catch (error) {
       if (error instanceof z.ZodError) {
+        console.log("Validation errors:", error.errors);
         res.status(400).json({ message: "Invalid post data", errors: error.errors });
       } else {
+        console.error("Post creation error:", error);
         res.status(500).json({ message: "Failed to create post" });
       }
     }
