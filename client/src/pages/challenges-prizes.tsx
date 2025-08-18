@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -50,6 +50,218 @@ interface ChallengeSnapshot {
   topPostUrl?: string;
   topPostPoints?: number;
   snapshotDate: string;
+}
+
+interface CurrentWeekLeaderboardProps {
+  weekChallenges: Challenge[];
+}
+
+function CurrentWeekLeaderboard({ weekChallenges }: CurrentWeekLeaderboardProps) {
+  const [combinedLeaderboard, setCombinedLeaderboard] = useState<{
+    teamRankings: Array<{
+      department: string;
+      totalPosts: number;
+      totalPoints: number;
+      totalViews: number;
+    }>;
+    allPosts: Array<{
+      id: number;
+      userName: string;
+      department: string;
+      platform: string;
+      postUrl: string;
+      contentType: string;
+      points: number;
+      views: number;
+      engagements: number;
+      socialAccountId?: number;
+      status: string;
+      createdAt: string;
+      challengeName: string;
+    }>;
+  }>({ teamRankings: [], allPosts: [] });
+  
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCombinedData = async () => {
+      if (!weekChallenges || weekChallenges.length === 0) return;
+      
+      setLoading(true);
+      try {
+        // Fetch leaderboard data for all challenges in the current week
+        const leaderboardPromises = weekChallenges.map(challenge =>
+          fetch(`/api/challenges/${challenge.id}/leaderboard`).then(res => res.json())
+        );
+        
+        const leaderboards = await Promise.all(leaderboardPromises);
+        
+        // Combine all posts from all challenges
+        const allPosts = leaderboards.flatMap((lb, index) => 
+          lb.posts.map((post: any) => ({
+            ...post,
+            challengeName: weekChallenges[index].name
+          }))
+        );
+        
+        // Calculate combined team rankings
+        const teamStats = new Map<string, {
+          totalPosts: number;
+          totalPoints: number;
+          totalViews: number;
+        }>();
+        
+        allPosts.forEach(post => {
+          if (post.status !== 'rejected' && post.department) {
+            const existing = teamStats.get(post.department) || { totalPosts: 0, totalPoints: 0, totalViews: 0 };
+            teamStats.set(post.department, {
+              totalPosts: existing.totalPosts + 1,
+              totalPoints: existing.totalPoints + (post.points || 0),
+              totalViews: existing.totalViews + (post.views || 0)
+            });
+          }
+        });
+        
+        const teamRankings = Array.from(teamStats.entries())
+          .map(([department, stats]) => ({
+            department,
+            ...stats
+          }))
+          .sort((a, b) => b.totalPoints - a.totalPoints);
+        
+        setCombinedLeaderboard({
+          teamRankings,
+          allPosts: allPosts.sort((a, b) => b.points - a.points)
+        });
+      } catch (error) {
+        console.error('Error fetching combined leaderboard:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchCombinedData();
+  }, [weekChallenges]);
+
+  if (loading) {
+    return <div className="text-center p-8">Loading combined leaderboard data...</div>;
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Combined Team Rankings */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4">Team Rankings (All Challenges)</h3>
+        <div className="space-y-3">
+          {combinedLeaderboard.teamRankings.map((team, index) => (
+            <div key={team.department} className={`flex items-center justify-between p-4 rounded-lg border-2 ${
+              index === 0 ? 'bg-yellow-50 border-yellow-300' :
+              index === 1 ? 'bg-gray-50 border-gray-300' :
+              index === 2 ? 'bg-orange-50 border-orange-300' :
+              'bg-white border-gray-200'
+            }`}>
+              <div className="flex items-center gap-3">
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full font-bold ${
+                  index === 0 ? 'bg-yellow-500 text-white' :
+                  index === 1 ? 'bg-gray-500 text-white' :
+                  index === 2 ? 'bg-orange-500 text-white' :
+                  'bg-gray-200 text-gray-700'
+                }`}>
+                  {index + 1}
+                </div>
+                <span className="font-medium">{team.department}</span>
+              </div>
+              <div className="text-right">
+                <div className="font-bold text-hungryhub-red">
+                  {team.totalPoints || 0} pts
+                </div>
+                <div className="text-sm text-gray-600">
+                  {team.totalPosts} posts • {team.totalViews || 0} views
+                </div>
+              </div>
+            </div>
+          ))}
+          {combinedLeaderboard.teamRankings.length === 0 && (
+            <p className="text-center text-gray-500 py-8">
+              No submissions yet for this week's challenges
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* All Posts from All Challenges */}
+      <div>
+        <h3 className="text-lg font-semibold mb-4">All Posts This Week</h3>
+        <div className="space-y-3 max-h-96 overflow-y-auto">
+          {combinedLeaderboard.allPosts.map((post) => (
+            <div key={`${post.id}-${post.challengeName}`} className="border rounded-lg p-4 hover:bg-gray-50">
+              <div className="flex justify-between items-start">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
+                    <Badge variant="outline" className="text-xs">
+                      {post.challengeName}
+                    </Badge>
+                    <Badge variant="outline" className="capitalize">
+                      {post.platform}
+                    </Badge>
+                    <Badge variant="secondary">
+                      {post.contentType}
+                    </Badge>
+                    <Badge 
+                      variant={post.status === 'approved' ? 'default' : 
+                             post.status === 'rejected' ? 'destructive' : 'secondary'}
+                    >
+                      {post.status}
+                    </Badge>
+                  </div>
+                  <h4 className="font-medium text-hungryhub-dark">
+                    {post.userName} ({post.department})
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {new Date(post.createdAt).toLocaleDateString()}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <div className="text-lg font-bold text-hungryhub-red">
+                    {post.points} pts
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    {post.views} views • {post.engagements || 0} engagements
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <a 
+                      href={post.postUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                    >
+                      <ExternalLink className="h-3 w-3" />
+                      View Post
+                    </a>
+                    <PointDetailsDialog 
+                      post={{
+                        id: post.id,
+                        contentType: post.contentType,
+                        views: post.views,
+                        engagements: post.engagements,
+                        points: post.points,
+                        socialAccountId: post.socialAccountId
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+          {combinedLeaderboard.allPosts.length === 0 && (
+            <p className="text-center text-gray-500 py-8">
+              No posts submitted yet for this week's challenges
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 
@@ -340,10 +552,10 @@ export default function ChallengesPrizes() {
             </div>
           </div>
 
-          {/* Week Selector */}
-          <div className="flex items-center justify-center gap-4">
+          {/* Week Selector with Current Challenge Leaderboard Button */}
+          <div className="flex items-center justify-center gap-4 flex-wrap">
             <span className="text-sm font-medium">Select Week:</span>
-            <div className="flex gap-2">
+            <div className="flex gap-2 flex-wrap">
               {[1, 2, 3, 4, 5, 6, 7].map((week) => (
                 <Button
                   key={week}
@@ -356,6 +568,30 @@ export default function ChallengesPrizes() {
                 </Button>
               ))}
             </div>
+            
+            {/* Current Challenge Leaderboard Button - only show for current week */}
+            {getWeekStatus(selectedWeek) === 'current' && weekChallenges && weekChallenges.length > 0 && (
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button 
+                    variant="default" 
+                    className="bg-hungryhub-red hover:bg-hungryhub-red/90 text-white"
+                  >
+                    <Trophy className="h-4 w-4 mr-2" />
+                    Current Week Leaderboard
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-hungryhub-red" />
+                      Week {selectedWeek} - Combined Challenge Leaderboard
+                    </DialogTitle>
+                  </DialogHeader>
+                  <CurrentWeekLeaderboard weekChallenges={weekChallenges} />
+                </DialogContent>
+              </Dialog>
+            )}
           </div>
 
           {/* Champion Celebration Banner for Completed Week 1 */}
