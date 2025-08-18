@@ -12,6 +12,13 @@ interface Post {
   socialAccountId?: number;
 }
 
+interface SocialAccount {
+  id: number;
+  platform: string;
+  username: string;
+  createdForCampaign: boolean;
+}
+
 interface PointsSystem {
   id: number;
   contentType: string;
@@ -30,6 +37,11 @@ interface PointDetailsDialogProps {
 export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   const { data: pointsSystem } = useQuery<PointsSystem[]>({
     queryKey: ["/api/points-system"],
+  });
+
+  const { data: socialAccount } = useQuery<SocialAccount>({
+    queryKey: ["/api/social-accounts", post.socialAccountId],
+    enabled: !!post.socialAccountId,
   });
 
   const pointConfig = pointsSystem?.find(ps => ps.contentType === post.contentType);
@@ -112,7 +124,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   const viewPoints = calculateViewPoints(post.views);
   const engagements = post.engagements || 0;
   const engagementPoints = calculateEngagementPoints(engagements);
-  const hasNewAccountBonus = post.socialAccountId !== null && post.socialAccountId !== undefined;
+  const hasNewAccountBonus = socialAccount?.createdForCampaign === true;
   const newAccountMultiplier = hasNewAccountBonus ? 1.5 : 1;
   
   // Calculate what the subtotal would be before campaign bonus
@@ -188,7 +200,7 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
           
           {/* Debug info */}
           <div className="text-xs text-gray-400 mt-2 p-2 bg-gray-50 rounded">
-            Debug: post.engagements={post.engagements}, calculated engagements={engagements}, socialAccountId={post.socialAccountId}, hasBonus={hasNewAccountBonus}
+            Debug: post.engagements={post.engagements}, calculated engagements={engagements}, socialAccountId={post.socialAccountId}, isCampaignAccount={socialAccount?.createdForCampaign}, hasBonus={hasNewAccountBonus}
           </div>
           
           {pointConfig.bonusCondition && (

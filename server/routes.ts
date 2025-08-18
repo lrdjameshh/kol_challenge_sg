@@ -1267,6 +1267,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/social-accounts/:id", async (req, res) => {
+    try {
+      const accountId = parseInt(req.params.id);
+      if (isNaN(accountId)) {
+        res.status(400).json({ message: "Invalid account ID" });
+        return;
+      }
+      
+      const [account] = await db
+        .select()
+        .from(socialAccounts)
+        .where(eq(socialAccounts.id, accountId))
+        .limit(1);
+        
+      if (!account) {
+        res.status(404).json({ message: "Social account not found" });
+        return;
+      }
+      
+      res.json(account);
+    } catch (error) {
+      console.error("Error fetching social account:", error);
+      res.status(500).json({ message: "Failed to fetch social account" });
+    }
+  });
+
   app.get("/api/social-accounts/team/:teamName", async (req, res) => {
     try {
       const { and } = await import("drizzle-orm");
