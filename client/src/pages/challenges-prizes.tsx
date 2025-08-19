@@ -28,6 +28,9 @@ interface ChallengeLeaderboard {
     socialAccountId?: number;
     status: string;
     createdAt: string;
+    customDescription?: string;
+    restaurantName?: string;
+    photoUrl?: string;
   }>;
   leaderboard: Array<{
     department: string;
@@ -78,10 +81,14 @@ function CurrentWeekLeaderboard({ weekChallenges }: CurrentWeekLeaderboardProps)
       status: string;
       createdAt: string;
       challengeName: string;
+      customDescription?: string;
+      restaurantName?: string;
+      photoUrl?: string;
     }>;
   }>({ teamRankings: [], allPosts: [] });
   
   const [loading, setLoading] = useState(true);
+  const [showPhotosOnly, setShowPhotosOnly] = useState(false);
 
   useEffect(() => {
     const fetchCombinedData = async () => {
@@ -191,11 +198,25 @@ function CurrentWeekLeaderboard({ weekChallenges }: CurrentWeekLeaderboardProps)
 
       {/* All Posts from All Challenges */}
       <div>
-        <h3 className="text-lg font-semibold mb-4">All Posts This Week</h3>
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold">All Posts This Week</h3>
+          <div className="flex items-center gap-2">
+            <Button
+              variant={showPhotosOnly ? "default" : "outline"}
+              size="sm"
+              onClick={() => setShowPhotosOnly(!showPhotosOnly)}
+              className={showPhotosOnly ? "bg-hungryhub-red hover:bg-hungryhub-red/90" : ""}
+            >
+              📷 Photos Only
+            </Button>
+          </div>
+        </div>
         <div className="space-y-3 max-h-96 overflow-y-auto">
-          {combinedLeaderboard.allPosts.map((post) => (
+          {combinedLeaderboard.allPosts
+            .filter(post => showPhotosOnly ? (post.contentType === 'photo' || post.photoUrl) : true)
+            .map((post) => (
             <div key={`${post.id}-${post.challengeName}`} className="border rounded-lg p-4 hover:bg-gray-50">
-              <div className="flex justify-between items-start">
+              <div className="flex justify-between items-start gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2 flex-wrap">
                     <Badge variant="outline" className="text-xs">
@@ -217,11 +238,34 @@ function CurrentWeekLeaderboard({ weekChallenges }: CurrentWeekLeaderboardProps)
                   <h4 className="font-medium text-hungryhub-dark">
                     {post.userName} ({post.department})
                   </h4>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-gray-600 mb-2">
                     {new Date(post.createdAt).toLocaleDateString()}
                   </p>
+                  {post.customDescription && (
+                    <p className="text-sm text-gray-700 mb-2 italic">
+                      "{post.customDescription}"
+                    </p>
+                  )}
+                  {post.restaurantName && (
+                    <p className="text-sm text-hungryhub-red font-medium">
+                      📍 {post.restaurantName}
+                    </p>
+                  )}
                 </div>
-                <div className="text-right">
+                
+                {/* Photo thumbnail for photo posts or posts with photoUrl */}
+                {(post.contentType === 'photo' || post.photoUrl) && post.photoUrl && (
+                  <div className="flex-shrink-0">
+                    <img 
+                      src={post.photoUrl} 
+                      alt="Post photo" 
+                      className="w-20 h-20 object-cover rounded-lg border cursor-pointer hover:opacity-80 transition-opacity"
+                      onClick={() => window.open(post.photoUrl, '_blank')}
+                    />
+                  </div>
+                )}
+                
+                <div className="text-right flex-shrink-0">
                   <div className="text-lg font-bold text-hungryhub-red">
                     {post.points} pts
                   </div>
@@ -229,15 +273,17 @@ function CurrentWeekLeaderboard({ weekChallenges }: CurrentWeekLeaderboardProps)
                     {post.views} views • {post.engagements || 0} engagements
                   </div>
                   <div className="flex flex-col gap-1">
-                    <a 
-                      href={post.postUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
-                    >
-                      <ExternalLink className="h-3 w-3" />
-                      View Post
-                    </a>
+                    {post.postUrl && (
+                      <a 
+                        href={post.postUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                        View Post
+                      </a>
+                    )}
                     <PointDetailsDialog 
                       post={{
                         id: post.id,
@@ -872,7 +918,7 @@ export default function ChallengesPrizes() {
                                       <div className="space-y-3 max-h-96 overflow-y-auto">
                                         {challengeLeaderboard.posts.map((post) => (
                                           <div key={post.id} className="border rounded-lg p-4 hover:bg-gray-50">
-                                            <div className="flex justify-between items-start">
+                                            <div className="flex justify-between items-start gap-4">
                                               <div className="flex-1">
                                                 <div className="flex items-center gap-2 mb-2">
                                                   <Badge variant="outline" className="capitalize">
@@ -891,11 +937,34 @@ export default function ChallengesPrizes() {
                                                 <h4 className="font-medium text-hungryhub-dark">
                                                   {post.userName} ({post.department})
                                                 </h4>
-                                                <p className="text-sm text-gray-600">
+                                                <p className="text-sm text-gray-600 mb-2">
                                                   {new Date(post.createdAt).toLocaleDateString()}
                                                 </p>
+                                                {post.customDescription && (
+                                                  <p className="text-sm text-gray-700 mb-2 italic">
+                                                    "{post.customDescription}"
+                                                  </p>
+                                                )}
+                                                {post.restaurantName && (
+                                                  <p className="text-sm text-hungryhub-red font-medium">
+                                                    📍 {post.restaurantName}
+                                                  </p>
+                                                )}
                                               </div>
-                                              <div className="text-right">
+                                              
+                                              {/* Photo thumbnail for photo posts or posts with photoUrl */}
+                                              {(post.contentType === 'photo' || post.photoUrl) && post.photoUrl && (
+                                                <div className="flex-shrink-0">
+                                                  <img 
+                                                    src={post.photoUrl} 
+                                                    alt="Post photo" 
+                                                    className="w-20 h-20 object-cover rounded-lg border cursor-pointer hover:opacity-80 transition-opacity"
+                                                    onClick={() => window.open(post.photoUrl, '_blank')}
+                                                  />
+                                                </div>
+                                              )}
+                                              
+                                              <div className="text-right flex-shrink-0">
                                                 <div className="text-lg font-bold text-hungryhub-red">
                                                   {post.points} pts
                                                 </div>
@@ -903,15 +972,17 @@ export default function ChallengesPrizes() {
                                                   {post.views} views
                                                 </div>
                                                 <div className="flex flex-col gap-1">
-                                                  <a 
-                                                    href={post.postUrl} 
-                                                    target="_blank" 
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
-                                                  >
-                                                    <ExternalLink className="h-3 w-3" />
-                                                    View Post
-                                                  </a>
+                                                  {post.postUrl && (
+                                                    <a 
+                                                      href={post.postUrl} 
+                                                      target="_blank" 
+                                                      rel="noopener noreferrer"
+                                                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                                                    >
+                                                      <ExternalLink className="h-3 w-3" />
+                                                      View Post
+                                                    </a>
+                                                  )}
                                                   <PointDetailsDialog post={post} />
                                                 </div>
                                               </div>
