@@ -7,9 +7,8 @@ export const VIEW_POINT_TRANCHES = [
   { min: 10, max: 9999, points: 200 },
   { min: 10000, max: 49999, points: 300 },
   { min: 50000, max: 99999, points: 480 },
-  { min: 100000, max: 199999, points: 800 },
-  { min: 200000, max: 399999, points: 1400 },
-  { min: 400000, max: 699999, points: 2700 },
+  { min: 100000, max: 199999, points: 1400 },
+  { min: 200000, max: 699999, points: 2700 },
   { min: 700000, max: 1000000, points: 5400 }
 ] as const;
 
