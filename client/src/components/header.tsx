@@ -7,6 +7,7 @@ import ProfilePopup from "@/components/profile-popup";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import hungryhubLogo from "@/assets/hungryhub-logo.png";
 
 // Navigation will be generated dynamically with translations
 
@@ -39,7 +40,11 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-hungryhub-red">🍽️ HungryHub</h1>
+              <img 
+                src={hungryhubLogo} 
+                alt="HungryHub" 
+                className="h-8 w-auto"
+              />
             </Link>
           </div>
           
@@ -71,7 +76,7 @@ export default function Header() {
               variant="ghost"
               size="icon"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-hungryhub-red hover:text-hungryhub-dark"
+              className="text-hungryhub-primary hover:text-hungryhub-black"
             >
               {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>

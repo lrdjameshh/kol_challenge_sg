@@ -8,6 +8,25 @@ This responsive web application for HungryHub's internal staff advocacy program 
 
 Preferred communication style: Simple, everyday language.
 
+## HungryHub Branding Guidelines (Updated August 20, 2025)
+
+### Brand Colors
+- **Primary Red**: #DE272A (HSL: 354, 77%, 51%) - Pantone 1788 C
+- **Secondary Dark Red**: #9E1D21 (HSL: 354, 68%, 37%)
+- **Secondary Light Gray**: #CDCFCF (HSL: 0, 0%, 82%)
+- **White**: #FFFFFF
+- **Black**: #000000
+
+### Typography Guidelines
+- **Thai Text**: DB Ozone X (Bold for headlines, Medium for body text)
+- **English Text**: Futura PT (Bold/Demi for headlines, Medium for body text)
+- **Fallback Fonts**: Prompt for Thai, Helvetica Neue/Arial for English
+
+### Logo Usage
+- Primary logo with red diamond icon and "HungryHub" text
+- Used in navigation header with h-8 sizing
+- Maintains brand consistency across all pages
+
 ## System Architecture
 
 ### Frontend Architecture
