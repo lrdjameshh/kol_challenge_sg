@@ -664,14 +664,16 @@ export default function ChallengesPrizes() {
             )}
           </div>
 
-          {/* Champion Celebration Banner for Completed Week 1 */}
-          {selectedWeek === 1 && getWeekStatus(1) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+          {/* Champion Celebration Banner for Completed Weeks */}
+          {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
               <div className="flex items-center justify-center gap-4 mb-4">
                 <Trophy className="h-10 w-10 text-yellow-200" />
                 <div className="text-center">
                   <h2 className="text-3xl font-bold mb-2">🏆 Challenge Champions! 🏆</h2>
-                  <p className="text-lg opacity-90">Week 1 - Repost Remix Relay Winners</p>
+                  <p className="text-lg opacity-90">
+                    Week {selectedWeek} - {selectedWeek === 1 ? 'Repost Remix Relay Winners' : 'Storytellers & Underdog Challenge Winners'}
+                  </p>
                 </div>
                 <Trophy className="h-10 w-10 text-yellow-200" />
               </div>
@@ -702,18 +704,30 @@ export default function ChallengesPrizes() {
               
               <div className="text-center mt-4">
                 <p className="text-lg font-semibold">
-                  Congratulations to <span className="text-yellow-200 font-bold">Sit team</span> for winning Week 1 
-                  with an incredible <span className="font-bold">880,460 points</span>!
+                  {selectedWeek === 1 ? (
+                    <>
+                      Congratulations to <span className="text-yellow-200 font-bold">Sit team</span> for winning Week 1 
+                      with an incredible <span className="font-bold">880,460 points</span>!
+                    </>
+                  ) : (
+                    <>
+                      Congratulations to <span className="text-yellow-200 font-bold">Sales Team</span> for dominating Week 2 
+                      with an outstanding <span className="font-bold">4,700 total points</span>!
+                    </>
+                  )}
                 </p>
                 <p className="text-sm opacity-90 mt-1">
-                  Amazing teamwork from everyone who participated in our first challenge! 🎉
+                  {selectedWeek === 1 ? 
+                    'Amazing teamwork from everyone who participated in our first challenge! 🎉' :
+                    'Exceptional performance across both Storytellers and Underdog challenges! 🎉'
+                  }
                 </p>
               </div>
             </div>
           )}
 
           {/* Secondary Challenge Winner - Most Active Team */}
-          {selectedWeek === 1 && getWeekStatus(1) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+          {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
               <div className="flex items-center justify-center gap-3 mb-3">
                 <TargetIcon className="h-8 w-8 text-blue-200" />
@@ -727,20 +741,25 @@ export default function ChallengesPrizes() {
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
                   <div className="text-lg mb-1">📊</div>
-                  <h4 className="font-bold text-lg">Marketing team</h4>
+                  <h4 className="font-bold text-lg">
+                    {selectedWeek === 1 ? 'Marketing team' : 'Ops Team'}
+                  </h4>
                   <p className="text-sm opacity-90">
-                    13 posts submitted (until Aug 12)
+                    {selectedWeek === 1 ? '13 posts submitted (until Aug 12)' : '9 posts submitted (until Aug 20)'}
                   </p>
                   <p className="text-xs opacity-75">
-                    Most content created • {challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13} members
+                    Most content created • {selectedWeek === 1 ? 
+                      (challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13) :
+                      (challengeSnapshots.find(s => s.teamName === 'Ops Team')?.memberCount || 6)
+                    } members
                   </p>
                 </div>
               </div>
               
               <div className="text-center mt-3">
                 <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for being our most active participants 
-                  with <span className="font-bold">13 posts</span> submitted across all challenges!
+                  Congratulations to <span className="text-blue-200 font-bold">{selectedWeek === 1 ? 'Marketing team' : 'Ops Team'}</span> for being our most active participants 
+                  with <span className="font-bold">{selectedWeek === 1 ? '13 posts' : '9 posts'}</span> submitted across all challenges!
                 </p>
               </div>
             </div>
