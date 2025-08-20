@@ -787,9 +787,9 @@ export default function ChallengesPrizes() {
                         />
                       </div>
                       <h4 className="font-bold text-lg">Isariya Trakulhoon (Dew)</h4>
-                      <p className="text-sm opacity-90">PPT Team • Outstanding Content Creator</p>
+                      <p className="text-sm opacity-90">PPT Team • Video Content Champion</p>
                       <p className="text-xs opacity-75">
-                        Rising star with exceptional engagement • 5,200 points earned
+                        Most videos posted: 12 total • 5,200 points earned
                       </p>
                     </>
                   )}
@@ -806,7 +806,7 @@ export default function ChallengesPrizes() {
                   ) : (
                     <>
                       Congratulations to <span className="text-blue-200 font-bold">Isariya Trakulhoon (Dew)</span> for earning the Rising Star Award 
-                      with <span className="font-bold">exceptional content quality and engagement</span> across both challenges!
+                      by posting the <span className="font-bold">most videos (12 total)</span> across both challenges!
                     </>
                   )}
                 </p>
