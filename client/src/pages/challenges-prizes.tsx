@@ -359,21 +359,34 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const now = new Date();
   const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
   
-  // Week 1 starts on Wednesday August 7, 2025 (challenges revealed Tuesday night)
-  const firstWednesday = new Date('2025-08-07T00:00:00+07:00');
+  // Define actual week end dates based on challenge schedules
+  const weekEndDates = {
+    1: new Date('2025-08-07T23:59:59+07:00'), // Week 1 ended Aug 7
+    2: new Date('2025-08-19T23:59:59+07:00'), // Week 2 ends Aug 19
+    3: new Date('2025-08-26T23:59:59+07:00'), // Week 3 ends Aug 26 (estimate)
+    4: new Date('2025-09-02T23:59:59+07:00'), // Week 4 ends Sep 2 (estimate)
+    5: new Date('2025-09-09T23:59:59+07:00'), // Week 5 ends Sep 9 (estimate)
+    6: new Date('2025-09-16T23:59:59+07:00'), // Week 6 ends Sep 16 (estimate)
+    7: new Date('2025-09-23T23:59:59+07:00'), // Week 7 ends Sep 23 (estimate)
+  };
   
-  // Calculate start and end of the requested week
-  const weekStart = new Date(firstWednesday);
-  weekStart.setDate(weekStart.getDate() + (week - 1) * 7);
+  const weekStartDates = {
+    1: new Date('2025-08-01T00:00:00+07:00'), // Week 1 started Aug 1
+    2: new Date('2025-08-08T00:00:00+07:00'), // Week 2 started Aug 8
+    3: new Date('2025-08-20T00:00:00+07:00'), // Week 3 starts Aug 20
+    4: new Date('2025-08-27T00:00:00+07:00'), // Week 4 starts Aug 27 (estimate)
+    5: new Date('2025-09-03T00:00:00+07:00'), // Week 5 starts Sep 3 (estimate)
+    6: new Date('2025-09-10T00:00:00+07:00'), // Week 6 starts Sep 10 (estimate)
+    7: new Date('2025-09-17T00:00:00+07:00'), // Week 7 starts Sep 17 (estimate)
+  };
   
-  const weekEnd = new Date(weekStart);
-  weekEnd.setDate(weekEnd.getDate() + 7); // Next Wednesday
+  const weekStart = weekStartDates[week];
+  const weekEnd = weekEndDates[week];
   
-  // Special handling: Week 2 is considered past since prizes have been distributed
-  if (week === 2) return 'past';
+  if (!weekStart || !weekEnd) return 'future';
   
   if (bangkokTime < weekStart) return 'future';
-  if (bangkokTime >= weekEnd) return 'past';
+  if (bangkokTime > weekEnd) return 'past';
   return 'current';
 }
 
