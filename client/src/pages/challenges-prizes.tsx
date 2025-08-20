@@ -369,6 +369,9 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const weekEnd = new Date(weekStart);
   weekEnd.setDate(weekEnd.getDate() + 7); // Next Wednesday
   
+  // Special handling: Week 2 is considered past since prizes have been distributed
+  if (week === 2) return 'past';
+  
   if (bangkokTime < weekStart) return 'future';
   if (bangkokTime >= weekEnd) return 'past';
   return 'current';
