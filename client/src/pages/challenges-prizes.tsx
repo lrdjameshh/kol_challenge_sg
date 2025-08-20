@@ -8,6 +8,30 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { CalendarIcon, TrophyIcon, TargetIcon, Calendar, Trophy, Gift, Users, Clock, CheckCircle, XCircle, ExternalLink, Eye, ArrowLeft } from "lucide-react";
+
+// Utility function to render text with clickable links
+const renderTextWithLinks = (text: string) => {
+  const urlRegex = /(https?:\/\/[^\s]+)/g;
+  const parts = text.split(urlRegex);
+  
+  return parts.map((part, index) => {
+    if (part.match(urlRegex)) {
+      return (
+        <a
+          key={index}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-600 hover:text-blue-800 underline inline-flex items-center gap-1"
+        >
+          {part}
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      );
+    }
+    return part;
+  });
+};
 import { Prize, User, Department, Post, Challenge } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -787,7 +811,7 @@ export default function ChallengesPrizes() {
                                         <div key={ideaIndex} className="bg-gray-50 p-3 rounded-lg border-l-4 border-hungryhub-red">
                                           <h5 className="font-medium text-hungryhub-dark">{title.trim()}</h5>
                                           {rest.length > 0 && (
-                                            <p className="text-sm text-gray-600 mt-1">{rest.join(':').trim()}</p>
+                                            <p className="text-sm text-gray-600 mt-1">{renderTextWithLinks(rest.join(':').trim())}</p>
                                           )}
                                         </div>
                                       );
@@ -797,7 +821,7 @@ export default function ChallengesPrizes() {
                                 </div>
                               </div>
                             ) : (
-                              <p className="leading-relaxed">{paragraph}</p>
+                              <p className="leading-relaxed">{renderTextWithLinks(paragraph)}</p>
                             )}
                           </div>
                         ))}
