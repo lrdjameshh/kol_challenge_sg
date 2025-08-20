@@ -360,7 +360,7 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
   const bangkokTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Bangkok"}));
   
   // Define actual week end dates based on challenge schedules
-  const weekEndDates = {
+  const weekEndDates: Record<number, Date> = {
     1: new Date('2025-08-07T23:59:59+07:00'), // Week 1 ended Aug 7
     2: new Date('2025-08-19T23:59:59+07:00'), // Week 2 ends Aug 19
     3: new Date('2025-08-26T23:59:59+07:00'), // Week 3 ends Aug 26 (estimate)
@@ -370,7 +370,7 @@ function getWeekStatus(week: number): 'past' | 'current' | 'future' {
     7: new Date('2025-09-23T23:59:59+07:00'), // Week 7 ends Sep 23 (estimate)
   };
   
-  const weekStartDates = {
+  const weekStartDates: Record<number, Date> = {
     1: new Date('2025-08-01T00:00:00+07:00'), // Week 1 started Aug 1
     2: new Date('2025-08-08T00:00:00+07:00'), // Week 2 started Aug 8
     3: new Date('2025-08-20T00:00:00+07:00'), // Week 3 starts Aug 20
@@ -746,36 +746,55 @@ export default function ChallengesPrizes() {
           {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
               <div className="flex items-center justify-center gap-3 mb-3">
-                <TargetIcon className="h-8 w-8 text-blue-200" />
+                {selectedWeek === 1 ? (
+                  <TargetIcon className="h-8 w-8 text-blue-200" />
+                ) : (
+                  <div className="text-2xl">⭐</div>
+                )}
                 <div className="text-center">
-                  <h3 className="text-xl font-bold mb-1">🎯 Most Active Team Award!</h3>
+                  <h3 className="text-xl font-bold mb-1">
+                    {selectedWeek === 1 ? '🎯 Most Active Team Award!' : '⭐ Rising Star Award!'}
+                  </h3>
                   <p className="text-sm opacity-90">Secondary Challenge Winner</p>
                 </div>
-                <TargetIcon className="h-8 w-8 text-blue-200" />
+                {selectedWeek === 1 ? (
+                  <TargetIcon className="h-8 w-8 text-blue-200" />
+                ) : (
+                  <div className="text-2xl">⭐</div>
+                )}
               </div>
               
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
                   <div className="text-lg mb-1">📊</div>
                   <h4 className="font-bold text-lg">
-                    {selectedWeek === 1 ? 'Marketing team' : 'Ops Team'}
+                    {selectedWeek === 1 ? 'Marketing team' : 'Tech Team'}
                   </h4>
                   <p className="text-sm opacity-90">
-                    {selectedWeek === 1 ? '13 posts submitted (until Aug 12)' : '9 posts submitted (until Aug 20)'}
+                    {selectedWeek === 1 ? '13 posts submitted (until Aug 12)' : 'Rising star with consistent quality content'}
                   </p>
                   <p className="text-xs opacity-75">
-                    Most content created • {selectedWeek === 1 ? 
-                      (challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13) :
-                      (challengeSnapshots.find(s => s.teamName === 'Ops Team')?.memberCount || 6)
-                    } members
+                    {selectedWeek === 1 ? 
+                      `Most content created • ${challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13} members` :
+                      `Excellence in content quality • ${challengeSnapshots.find(s => s.teamName === 'Tech Team')?.memberCount || 3} members`
+                    }
                   </p>
                 </div>
               </div>
               
               <div className="text-center mt-3">
                 <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">{selectedWeek === 1 ? 'Marketing team' : 'Ops Team'}</span> for being our most active participants 
-                  with <span className="font-bold">{selectedWeek === 1 ? '13 posts' : '9 posts'}</span> submitted across all challenges!
+                  {selectedWeek === 1 ? (
+                    <>
+                      Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for being our most active participants 
+                      with <span className="font-bold">13 posts</span> submitted across all challenges!
+                    </>
+                  ) : (
+                    <>
+                      Congratulations to <span className="text-blue-200 font-bold">Tech Team</span> for earning the Rising Star Award 
+                      with <span className="font-bold">consistent quality content</span> across both challenges!
+                    </>
+                  )}
                 </p>
               </div>
             </div>
