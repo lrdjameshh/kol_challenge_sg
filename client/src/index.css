@@ -1,6 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
-/* HungryHub Brand Fonts */
-@import url('https://use.typekit.net/abc1234.css'); /* This would be the Adobe Fonts link for Futura PT and DB Ozone X */
 
 @tailwind base;
 @tailwind components;
@@ -9,61 +7,53 @@
 :root {
   --background: hsl(0, 0%, 100%);
   --foreground: hsl(0, 0%, 16%);
-  --muted: hsl(0, 0%, 96%);
-  --muted-foreground: hsl(0, 0%, 45%);
+  --muted: hsl(36, 100%, 95%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(0, 0%, 16%);
   --card: hsl(0, 0%, 100%);
   --card-foreground: hsl(0, 0%, 16%);
-  --border: hsl(0, 0%, 90%);
-  --input: hsl(0, 0%, 90%);
-  --primary: hsl(354, 77%, 51%); /* HungryHub Primary Red #DE272A */
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 96%); /* Light gray from secondary colors */
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(0, 89%, 46%);
+  --primary-foreground: hsl(36, 100%, 95%);
+  --secondary: hsl(36, 100%, 95%);
   --secondary-foreground: hsl(0, 0%, 16%);
-  --accent: hsl(0, 0%, 96%);
+  --accent: hsl(36, 100%, 95%);
   --accent-foreground: hsl(0, 0%, 16%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(354, 77%, 51%);
+  --ring: hsl(0, 89%, 46%);
   --radius: 0.5rem;
-  
-  /* HungryHub Brand Colors */
-  --hungryhub-primary: hsl(354, 77%, 51%); /* #DE272A - Pantone 1788 C */
-  --hungryhub-secondary-dark: hsl(354, 68%, 37%); /* #9E1D21 - Secondary Red */
-  --hungryhub-secondary-light: hsl(0, 0%, 82%); /* #CDCFCF - Light Gray */
-  --hungryhub-white: hsl(0, 0%, 100%); /* #FFFFFF - White */
-  --hungryhub-black: hsl(0, 0%, 0%); /* #000000 - Black */
+  --hungryhub-red: hsl(0, 89%, 46%);
+  --hungryhub-beige: hsl(36, 100%, 95%);
+  --hungryhub-dark: hsl(0, 0%, 16%);
 }
 
 .dark {
-  --background: hsl(0, 0%, 0%); /* Use HungryHub black for dark mode */
+  --background: hsl(240, 10%, 3.9%);
   --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(0, 0%, 15%);
-  --muted-foreground: hsl(0, 0%, 65%);
-  --popover: hsl(0, 0%, 0%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
   --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(0, 0%, 0%);
+  --card: hsl(240, 10%, 3.9%);
   --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(0, 0%, 20%);
-  --input: hsl(0, 0%, 20%);
-  --primary: hsl(354, 77%, 51%); /* Keep HungryHub red consistent */
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 15%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(0, 89%, 46%);
+  --primary-foreground: hsl(36, 100%, 95%);
+  --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(0, 0%, 15%);
+  --accent: hsl(240, 3.7%, 15.9%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(354, 77%, 51%);
+  --ring: hsl(240, 4.9%, 83.9%);
   --radius: 0.5rem;
-  
-  /* HungryHub Brand Colors remain the same in dark mode */
-  --hungryhub-primary: hsl(354, 77%, 51%);
-  --hungryhub-secondary-dark: hsl(354, 68%, 37%);
-  --hungryhub-secondary-light: hsl(0, 0%, 82%);
-  --hungryhub-white: hsl(0, 0%, 100%);
-  --hungryhub-black: hsl(0, 0%, 0%);
+  --hungryhub-red: hsl(0, 89%, 46%);
+  --hungryhub-beige: hsl(36, 100%, 95%);
+  --hungryhub-dark: hsl(0, 0%, 16%);
 }
 
 @layer base {
@@ -77,91 +67,48 @@
 }
 
 @layer utilities {
-  /* HungryHub Brand Color Utilities */
-  .text-hungryhub-primary {
-    color: var(--hungryhub-primary);
+  .text-hungryhub-red {
+    color: var(--hungryhub-red);
   }
   
-  .bg-hungryhub-primary {
-    background-color: var(--hungryhub-primary);
+  .bg-hungryhub-red {
+    background-color: var(--hungryhub-red);
   }
   
-  .text-hungryhub-secondary-dark {
-    color: var(--hungryhub-secondary-dark);
+  .text-hungryhub-beige {
+    color: var(--hungryhub-beige);
   }
   
-  .bg-hungryhub-secondary-dark {
-    background-color: var(--hungryhub-secondary-dark);
+  .bg-hungryhub-beige {
+    background-color: var(--hungryhub-beige);
   }
   
-  .text-hungryhub-secondary-light {
-    color: var(--hungryhub-secondary-light);
+  .text-hungryhub-dark {
+    color: var(--hungryhub-dark);
   }
   
-  .bg-hungryhub-secondary-light {
-    background-color: var(--hungryhub-secondary-light);
+  .bg-hungryhub-dark {
+    background-color: var(--hungryhub-dark);
   }
   
-  .text-hungryhub-white {
-    color: var(--hungryhub-white);
+  .border-hungryhub-red {
+    border-color: var(--hungryhub-red);
   }
   
-  .bg-hungryhub-white {
-    background-color: var(--hungryhub-white);
+  .hover\:bg-hungryhub-red:hover {
+    background-color: var(--hungryhub-red);
   }
   
-  .text-hungryhub-black {
-    color: var(--hungryhub-black);
+  .hover\:text-hungryhub-red:hover {
+    color: var(--hungryhub-red);
   }
   
-  .bg-hungryhub-black {
-    background-color: var(--hungryhub-black);
+  .focus\:ring-hungryhub-red:focus {
+    --tw-ring-color: var(--hungryhub-red);
   }
   
-  .border-hungryhub-primary {
-    border-color: var(--hungryhub-primary);
-  }
-  
-  .hover\:bg-hungryhub-primary:hover {
-    background-color: var(--hungryhub-primary);
-  }
-  
-  .hover\:text-hungryhub-primary:hover {
-    color: var(--hungryhub-primary);
-  }
-  
-  .focus\:ring-hungryhub-primary:focus {
-    --tw-ring-color: var(--hungryhub-primary);
-  }
-  
-  .focus\:border-hungryhub-primary:focus {
-    border-color: var(--hungryhub-primary);
-  }
-
-  /* HungryHub Brand Typography */
-  .font-hungryhub-thai-bold {
-    font-family: 'DB Ozone X', 'Prompt', sans-serif;
-    font-weight: bold;
-  }
-  
-  .font-hungryhub-thai-medium {
-    font-family: 'DB Ozone X', 'Prompt', sans-serif;
-    font-weight: 500;
-  }
-  
-  .font-hungryhub-english-bold {
-    font-family: 'Futura PT', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: bold;
-  }
-  
-  .font-hungryhub-english-demi {
-    font-family: 'Futura PT', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 600;
-  }
-  
-  .font-hungryhub-english-medium {
-    font-family: 'Futura PT', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 500;
+  .focus\:border-hungryhub-red:focus {
+    border-color: var(--hungryhub-red);
   }
 }
 
@@ -181,25 +128,25 @@
 }
 
 .nav-link {
-  @apply text-gray-700 hover:text-hungryhub-primary px-3 py-2 rounded-md text-sm font-medium transition-colors;
+  @apply text-gray-700 hover:text-hungryhub-red px-3 py-2 rounded-md text-sm font-medium transition-colors;
 }
 
 .nav-link.active {
-  @apply text-hungryhub-primary bg-hungryhub-secondary-light;
+  @apply text-hungryhub-red bg-hungryhub-beige;
 }
 
 .mobile-nav-link {
-  @apply text-gray-700 hover:text-hungryhub-primary block px-3 py-2 rounded-md text-base font-medium transition-colors;
+  @apply text-gray-700 hover:text-hungryhub-red block px-3 py-2 rounded-md text-base font-medium transition-colors;
 }
 
 .mobile-nav-link.active {
-  @apply text-hungryhub-primary bg-hungryhub-secondary-light;
+  @apply text-hungryhub-red bg-hungryhub-beige;
 }
 
 .leaderboard-tab {
-  @apply text-gray-600 hover:text-hungryhub-black transition-colors;
+  @apply text-gray-600 hover:text-hungryhub-dark transition-colors;
 }
 
 .leaderboard-tab.active {
-  @apply bg-white text-hungryhub-primary shadow-sm;
+  @apply bg-white text-hungryhub-red shadow-sm;
 }
