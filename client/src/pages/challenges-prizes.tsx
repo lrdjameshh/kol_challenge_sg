@@ -742,7 +742,7 @@ export default function ChallengesPrizes() {
             </div>
           )}
 
-          {/* Secondary Challenge Winner - Most Active Team */}
+          {/* Secondary Challenge Winner - Most Active Team / Rising Star Award */}
           {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
               <div className="flex items-center justify-center gap-3 mb-3">
@@ -755,7 +755,9 @@ export default function ChallengesPrizes() {
                   <h3 className="text-xl font-bold mb-1">
                     {selectedWeek === 1 ? '🎯 Most Active Team Award!' : '⭐ Rising Star Award!'}
                   </h3>
-                  <p className="text-sm opacity-90">Secondary Challenge Winner</p>
+                  <p className="text-sm opacity-90">
+                    {selectedWeek === 1 ? 'Secondary Challenge Winner' : 'Individual Excellence Award'}
+                  </p>
                 </div>
                 {selectedWeek === 1 ? (
                   <TargetIcon className="h-8 w-8 text-blue-200" />
@@ -766,19 +768,31 @@ export default function ChallengesPrizes() {
               
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
-                  <div className="text-lg mb-1">📊</div>
-                  <h4 className="font-bold text-lg">
-                    {selectedWeek === 1 ? 'Marketing team' : 'Tech Team'}
-                  </h4>
-                  <p className="text-sm opacity-90">
-                    {selectedWeek === 1 ? '13 posts submitted (until Aug 12)' : 'Rising star with consistent quality content'}
-                  </p>
-                  <p className="text-xs opacity-75">
-                    {selectedWeek === 1 ? 
-                      `Most content created • ${challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13} members` :
-                      `Excellence in content quality • ${challengeSnapshots.find(s => s.teamName === 'Tech Team')?.memberCount || 3} members`
-                    }
-                  </p>
+                  {selectedWeek === 1 ? (
+                    <>
+                      <div className="text-lg mb-1">📊</div>
+                      <h4 className="font-bold text-lg">Marketing team</h4>
+                      <p className="text-sm opacity-90">13 posts submitted (until Aug 12)</p>
+                      <p className="text-xs opacity-75">
+                        Most content created • {challengeSnapshots.find(s => s.teamName === 'Marketing team')?.memberCount || 13} members
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden border-2 border-white/30">
+                        <img 
+                          src="/objects/uploads/17a65954-040a-4847-aea7-8aaeb59cb963" 
+                          alt="Isariya Trakulhoon (Dew)"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <h4 className="font-bold text-lg">Isariya Trakulhoon (Dew)</h4>
+                      <p className="text-sm opacity-90">PPT Team • Outstanding Content Creator</p>
+                      <p className="text-xs opacity-75">
+                        Rising star with exceptional engagement • 5,200 points earned
+                      </p>
+                    </>
+                  )}
                 </div>
               </div>
               
@@ -791,8 +805,8 @@ export default function ChallengesPrizes() {
                     </>
                   ) : (
                     <>
-                      Congratulations to <span className="text-blue-200 font-bold">Tech Team</span> for earning the Rising Star Award 
-                      with <span className="font-bold">consistent quality content</span> across both challenges!
+                      Congratulations to <span className="text-blue-200 font-bold">Isariya Trakulhoon (Dew)</span> for earning the Rising Star Award 
+                      with <span className="font-bold">exceptional content quality and engagement</span> across both challenges!
                     </>
                   )}
                 </p>
