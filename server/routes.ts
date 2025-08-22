@@ -847,7 +847,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const challengeId = parseInt(req.params.challengeId);
       
-      // Get challenge posts with user details
+      // Get challenge posts with user details (only approved posts)
       const challengePosts = await db
         .select({
           id: posts.id,
@@ -866,7 +866,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(eq(posts.challengeId, challengeId))
+        .where(sql`${posts.challengeId} = ${challengeId} AND ${posts.status} = 'approved'`)
         .orderBy(desc(posts.points));
 
       // Calculate leaderboard by department for this challenge (only approved posts)
