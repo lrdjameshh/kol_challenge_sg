@@ -55,7 +55,32 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     const results: PostCalculationResult[] = [];
     
     for (const post of allPosts) {
-      // Calculate points using new tranche-based system
+      // CRITICAL: Refused posts get 0 points
+      if (post.status === 'refused') {
+        console.log(`Post ${post.id}: Status=refused -> Setting points to 0`);
+        
+        const result: PostCalculationResult = {
+          postId: post.id,
+          userId: post.userId,
+          contentType: post.contentType,
+          basePoints: 0,
+          viewPoints: 0,
+          engagementPoints: 0,
+          bonusPoints: 0,
+          newAccountMultiplier: 1.0,
+          totalPoints: 0,
+          penaltyApplied: false
+        };
+        
+        results.push(result);
+        
+        // Update the post with 0 points
+        await db.update(posts).set({ points: 0 }).where(eq(posts.id, post.id));
+        console.log(`Updated post ${post.id}: 0 points (refused)`);
+        continue;
+      }
+      
+      // Calculate points using new tranche-based system for approved/pending posts
       const basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
       const viewPoints = calculateViewPoints(post.views || 0);
       const engagements = calculateEngagements(post);
