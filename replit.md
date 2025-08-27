@@ -41,9 +41,9 @@ The core entities are Users, Challenges, Posts, and Departments, structured rela
 - Week 2: Status unknown
 - Week 3: Sit team (Winner of Weekly Challenge)
 
-**Second Prize System:**
-- Criteria: Team with most Challenge & Bonus Challenge wins (ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด)
-- Prize: Spa ½ Day / สปาครึ่งวัน
+**Prize Distribution System:**
+- Weekly Challenge Winner: Spa ½ Day / สปาครึ่งวัน (Week 3: Sit team)
+- Challenge & Bonus Challenge Winner: Team Reward (ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด)
 - Evaluation: Based on combined main challenge and bonus challenge performance
 
 ### API Endpoints
