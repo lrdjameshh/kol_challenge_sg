@@ -698,27 +698,27 @@ export default function ChallengesPrizes() {
                 <div className="p-4 rounded-lg bg-yellow-600/30 border-2 border-yellow-300">
                   <div className="text-2xl mb-2">🥇</div>
                   <h3 className="font-bold text-lg">Marketing team</h3>
-                  <p className="text-sm opacity-90 mb-1">8,550 points</p>
-                  <p className="text-xs opacity-75">7 posts • 4 members</p>
+                  <p className="text-sm opacity-90 mb-1">11,500 points</p>
+                  <p className="text-xs opacity-75">1 post • 4 members</p>
                 </div>
                 <div className="p-4 rounded-lg bg-white/20 border border-white/30">
                   <div className="text-2xl mb-2">🥈</div>
                   <h3 className="font-bold text-lg">Sit team</h3>
-                  <p className="text-sm opacity-90 mb-1">7,680 points</p>
+                  <p className="text-sm opacity-90 mb-1">9,280 points</p>
                   <p className="text-xs opacity-75">2 posts • 2 members</p>
                 </div>
                 <div className="p-4 rounded-lg bg-orange-600/30 border border-orange-300">
                   <div className="text-2xl mb-2">🥉</div>
-                  <h3 className="font-bold text-lg">Tech Team</h3>
-                  <p className="text-sm opacity-90 mb-1">2,700 points</p>
-                  <p className="text-xs opacity-75">6 posts • 1 member</p>
+                  <h3 className="font-bold text-lg">Sales Team</h3>
+                  <p className="text-sm opacity-90 mb-1">3,150 points</p>
+                  <p className="text-xs opacity-75">3 posts • 3 members</p>
                 </div>
               </div>
               
               <div className="text-center mt-4">
                 <p className="text-lg font-semibold">
                   Congratulations to <span className="text-yellow-200 font-bold">Marketing team</span> for winning Week 3 
-                  with an incredible <span className="font-bold">8,550 points</span>!
+                  with an incredible <span className="font-bold">11,500 points</span>!
                 </p>
                 <p className="text-sm opacity-90 mt-1">
                   Outstanding performance across both All you can eat and Let's Go Viral challenges! 🎉

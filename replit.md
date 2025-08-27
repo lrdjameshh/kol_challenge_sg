@@ -42,7 +42,7 @@ The core entities are Users, Challenges, Posts, and Departments, structured rela
 - Week 3: Sit team (Winner of Weekly Challenge)
 
 **Prize Distribution System:**
-- Weekly Challenge Winner: Spa ½ Day / สปาครึ่งวัน (Week 3: Marketing team with 8,550 points for "All you can eat" + "Let's Go Viral" challenges)
+- Weekly Challenge Winner: Spa ½ Day / สปาครึ่งวัน (Week 3: Marketing team with 11,500 points for "All you can eat" + "Let's Go Viral" challenges)
 - Challenge & Bonus Challenge Winner: Team Reward (ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด)
 - Evaluation: Based on combined main challenge and bonus challenge performance
 
