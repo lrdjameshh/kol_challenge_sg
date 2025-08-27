@@ -789,33 +789,33 @@ export default function ChallengesPrizes() {
             </div>
           )}
 
-          {/* Team Excellence Award for Week 3 */}
+          {/* Challenge & Bonus Challenge Winner for Week 3 */}
           {selectedWeek === 3 && (
             <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
               <div className="flex items-center justify-center gap-3 mb-3">
-                <Trophy className="h-8 w-8 text-blue-200" />
+                <div className="text-2xl">🍽️</div>
                 <div className="text-center">
-                  <h3 className="text-xl font-bold mb-1">🏆 Team Excellence Award!</h3>
-                  <p className="text-sm opacity-90">Secondary Challenge Winner</p>
+                  <h3 className="text-xl font-bold mb-1">🍽️ Lunch on HH Winner!</h3>
+                  <p className="text-sm opacity-90">Challenge & Bonus Challenge Winner</p>
                 </div>
-                <Trophy className="h-8 w-8 text-blue-200" />
+                <div className="text-2xl">🍽️</div>
               </div>
               
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
-                  <div className="text-4xl mb-2">🏅</div>
+                  <div className="text-4xl mb-2">🏆</div>
                   <h4 className="font-bold text-lg">Marketing team</h4>
-                  <p className="text-sm opacity-90">Team Reward Winner</p>
+                  <p className="text-sm opacity-90">Lunch on HH / สนับสนุนมื้อกลางวันโดย Hungry Hub</p>
                   <p className="text-xs opacity-75">
-                    Outstanding combined performance • 11,500 total points
+                    ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด
                   </p>
                 </div>
               </div>
               
               <div className="text-center mt-3">
                 <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for earning the Team Excellence Award 
-                  with their <span className="font-bold">exceptional combined challenge performance</span>!
+                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for winning 
+                  <span className="font-bold"> Lunch on HH</span> as the team with most Challenge & Bonus challenge wins!
                 </p>
               </div>
             </div>
