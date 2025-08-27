@@ -789,35 +789,33 @@ export default function ChallengesPrizes() {
             </div>
           )}
 
-          {/* Individual Excellence Award for Week 3 */}
+          {/* Team Excellence Award for Week 3 */}
           {selectedWeek === 3 && (
             <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
               <div className="flex items-center justify-center gap-3 mb-3">
-                <div className="text-2xl">⭐</div>
+                <Trophy className="h-8 w-8 text-blue-200" />
                 <div className="text-center">
-                  <h3 className="text-xl font-bold mb-1">⭐ Rising Star Award!</h3>
-                  <p className="text-sm opacity-90">Individual Excellence Award</p>
+                  <h3 className="text-xl font-bold mb-1">🏆 Team Excellence Award!</h3>
+                  <p className="text-sm opacity-90">Secondary Challenge Winner</p>
                 </div>
-                <div className="text-2xl">⭐</div>
+                <Trophy className="h-8 w-8 text-blue-200" />
               </div>
               
               <div className="text-center">
                 <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
-                  <div className="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden border-2 border-white/30 bg-gray-300 flex items-center justify-center">
-                    <div className="text-2xl">👨‍💼</div>
-                  </div>
-                  <h4 className="font-bold text-lg">Phanudet Tepa</h4>
-                  <p className="text-sm opacity-90">Marketing team • Viral Content Champion</p>
+                  <div className="text-4xl mb-2">🏅</div>
+                  <h4 className="font-bold text-lg">Marketing team</h4>
+                  <p className="text-sm opacity-90">Team Reward Winner</p>
                   <p className="text-xs opacity-75">
-                    Highest single post: 4,000 points • 120.7K views
+                    Outstanding combined performance • 11,500 total points
                   </p>
                 </div>
               </div>
               
               <div className="text-center mt-3">
                 <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">Phanudet Tepa</span> for earning the Rising Star Award 
-                  with the <span className="font-bold">highest-performing single post (4,000 points)</span> this week!
+                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for earning the Team Excellence Award 
+                  with their <span className="font-bold">exceptional combined challenge performance</span>!
                 </p>
               </div>
             </div>
