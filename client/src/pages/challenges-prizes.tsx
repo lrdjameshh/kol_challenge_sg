@@ -680,6 +680,53 @@ export default function ChallengesPrizes() {
             )}
           </div>
 
+          {/* Champion Celebration Banner for Week 3 */}
+          {selectedWeek === 3 && (
+            <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
+              <div className="flex items-center justify-center gap-4 mb-4">
+                <Trophy className="h-10 w-10 text-yellow-200" />
+                <div className="text-center">
+                  <h2 className="text-3xl font-bold mb-2">🏆 Challenge Champions! 🏆</h2>
+                  <p className="text-lg opacity-90">
+                    Week 3 - All you can eat & Let's Go Viral Winners
+                  </p>
+                </div>
+                <Trophy className="h-10 w-10 text-yellow-200" />
+              </div>
+              
+              <div className="grid md:grid-cols-3 gap-4 text-center">
+                <div className="p-4 rounded-lg bg-yellow-600/30 border-2 border-yellow-300">
+                  <div className="text-2xl mb-2">🥇</div>
+                  <h3 className="font-bold text-lg">Marketing team</h3>
+                  <p className="text-sm opacity-90 mb-1">8,550 points</p>
+                  <p className="text-xs opacity-75">7 posts • 4 members</p>
+                </div>
+                <div className="p-4 rounded-lg bg-white/20 border border-white/30">
+                  <div className="text-2xl mb-2">🥈</div>
+                  <h3 className="font-bold text-lg">Sit team</h3>
+                  <p className="text-sm opacity-90 mb-1">7,680 points</p>
+                  <p className="text-xs opacity-75">2 posts • 2 members</p>
+                </div>
+                <div className="p-4 rounded-lg bg-orange-600/30 border border-orange-300">
+                  <div className="text-2xl mb-2">🥉</div>
+                  <h3 className="font-bold text-lg">Tech Team</h3>
+                  <p className="text-sm opacity-90 mb-1">2,700 points</p>
+                  <p className="text-xs opacity-75">6 posts • 1 member</p>
+                </div>
+              </div>
+              
+              <div className="text-center mt-4">
+                <p className="text-lg font-semibold">
+                  Congratulations to <span className="text-yellow-200 font-bold">Marketing team</span> for winning Week 3 
+                  with an incredible <span className="font-bold">8,550 points</span>!
+                </p>
+                <p className="text-sm opacity-90 mt-1">
+                  Outstanding performance across both All you can eat and Let's Go Viral challenges! 🎉
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Champion Celebration Banner for Completed Weeks */}
           {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
@@ -737,6 +784,40 @@ export default function ChallengesPrizes() {
                     'Amazing teamwork from everyone who participated in our first challenge! 🎉' :
                     'Exceptional performance across both Storytellers and Underdog challenges! 🎉'
                   }
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Individual Excellence Award for Week 3 */}
+          {selectedWeek === 3 && (
+            <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <div className="text-2xl">⭐</div>
+                <div className="text-center">
+                  <h3 className="text-xl font-bold mb-1">⭐ Rising Star Award!</h3>
+                  <p className="text-sm opacity-90">Individual Excellence Award</p>
+                </div>
+                <div className="text-2xl">⭐</div>
+              </div>
+              
+              <div className="text-center">
+                <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
+                  <div className="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden border-2 border-white/30 bg-gray-300 flex items-center justify-center">
+                    <div className="text-2xl">👨‍💼</div>
+                  </div>
+                  <h4 className="font-bold text-lg">Phanudet Tepa</h4>
+                  <p className="text-sm opacity-90">Marketing team • Viral Content Champion</p>
+                  <p className="text-xs opacity-75">
+                    Highest single post: 4,000 points • 120.7K views
+                  </p>
+                </div>
+              </div>
+              
+              <div className="text-center mt-3">
+                <p className="text-sm font-medium">
+                  Congratulations to <span className="text-blue-200 font-bold">Phanudet Tepa</span> for earning the Rising Star Award 
+                  with the <span className="font-bold">highest-performing single post (4,000 points)</span> this week!
                 </p>
               </div>
             </div>
