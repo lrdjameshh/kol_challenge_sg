@@ -34,6 +34,18 @@ The backend is developed with Node.js and Express.js in TypeScript, following a 
 
 The core entities are Users, Challenges, Posts, and Departments, structured relationally to support complex management workflows.
 
+### Prize Distribution System
+
+**Weekly Challenge Winners (Team-based):**
+- Week 1: Marketing team (Winner of Weekly Challenge)
+- Week 2: Status unknown
+- Week 3: Sit team (Winner of Weekly Challenge)
+
+**Second Prize System:**
+- Criteria: Team with most Challenge & Bonus Challenge wins (ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด)
+- Prize: Spa ½ Day / สปาครึ่งวัน
+- Evaluation: Based on combined main challenge and bonus challenge performance
+
 ### API Endpoints
 
 Standard RESTful API endpoints for managing users, challenges, posts, and leaderboards (individual and team).
