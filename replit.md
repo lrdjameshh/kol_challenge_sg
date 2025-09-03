@@ -22,7 +22,7 @@ The backend is developed with Node.js and Express.js in TypeScript, following a 
 
 -   **Bilingual Implementation**: Full English/Thai translation with dynamic language toggle and real-time switching without page refresh.
 -   **Team-Based Competition**: Focus on team-only competition for rewards, eliminating individual leaderboards and cash rewards.
--   **Dynamic Challenges**: Database-driven weekly challenges with varying requirements, tips, and judging criteria, revealed based on Bangkok timezone. Includes bonus challenges like "Reply to Comment" for interactive content creation.
+-   **Dynamic Challenges**: Database-driven weekly challenges with varying requirements, tips, and judging criteria, revealed based on Bangkok timezone. Includes bonus challenges like "Reply to Comment" for interactive content creation and main challenges like "Hook Me Up" focusing on scroll-stopping hooks.
 -   **Comprehensive Points System**: New tranche-based points calculation system with view ranges (10-9,999: 200pts to 700k-1M: 5,400pts) and engagement ranges (10-99: 200pts to 7k+: 4,000pts), plus content type base points and new account bonuses. Posts with less than 10 views or 10 engagements receive 0 points for those metrics.
 -   **Prize Distribution System**: Admin interface for managing and distributing prizes based on team standings, with smart challenge filtering.
 -   **Social Media Accounts Management**: Team-based system for tracking social accounts with platform selection and bonus multipliers.
