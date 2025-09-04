@@ -1,6 +1,6 @@
 import { users, challenges, posts, departments, sessions, prizes, prizeDistributions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, sql } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export interface IStorage {
@@ -188,10 +188,15 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getActiveChallenges(): Promise<Challenge[]> {
+    const now = new Date();
     return await db
       .select()
       .from(challenges)
-      .where(and(eq(challenges.isActive, 1)));
+      .where(and(
+        eq(challenges.isActive, 1),
+        sql`${challenges.startDate} <= ${now}`,
+        sql`${challenges.endDate} >= ${now}`
+      ));
   }
 
   async getChallengesByWeek(week: number): Promise<Challenge[]> {
