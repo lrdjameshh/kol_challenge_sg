@@ -680,52 +680,6 @@ export default function ChallengesPrizes() {
             )}
           </div>
 
-          {/* Champion Celebration Banner for Week 3 */}
-          {selectedWeek === 3 && (
-            <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <Trophy className="h-10 w-10 text-yellow-200" />
-                <div className="text-center">
-                  <h2 className="text-3xl font-bold mb-2">🏆 Challenge Champions! 🏆</h2>
-                  <p className="text-lg opacity-90">
-                    Week 3 - All you can eat & Let's Go Viral Winners
-                  </p>
-                </div>
-                <Trophy className="h-10 w-10 text-yellow-200" />
-              </div>
-              
-              <div className="grid md:grid-cols-3 gap-4 text-center">
-                <div className="p-4 rounded-lg bg-yellow-600/30 border-2 border-yellow-300">
-                  <div className="text-2xl mb-2">🥇</div>
-                  <h3 className="font-bold text-lg">Marketing team</h3>
-                  <p className="text-sm opacity-90 mb-1">11,500 points</p>
-                  <p className="text-xs opacity-75">10 posts • 6 members</p>
-                </div>
-                <div className="p-4 rounded-lg bg-white/20 border border-white/30">
-                  <div className="text-2xl mb-2">🥈</div>
-                  <h3 className="font-bold text-lg">Sit team</h3>
-                  <p className="text-sm opacity-90 mb-1">9,280 points</p>
-                  <p className="text-xs opacity-75">3 posts • 1 member</p>
-                </div>
-                <div className="p-4 rounded-lg bg-orange-600/30 border border-orange-300">
-                  <div className="text-2xl mb-2">🥉</div>
-                  <h3 className="font-bold text-lg">Sales Team</h3>
-                  <p className="text-sm opacity-90 mb-1">3,150 points</p>
-                  <p className="text-xs opacity-75">5 posts • 2 members</p>
-                </div>
-              </div>
-              
-              <div className="text-center mt-4">
-                <p className="text-lg font-semibold">
-                  Congratulations to <span className="text-yellow-200 font-bold">Marketing team</span> for winning Week 3 
-                  with an incredible <span className="font-bold">11,500 points</span>!
-                </p>
-                <p className="text-sm opacity-90 mt-1">
-                  Outstanding performance across both All you can eat and Let's Go Viral challenges! 🎉
-                </p>
-              </div>
-            </div>
-          )}
 
           {/* Champion Celebration Banner for Completed Weeks */}
           {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
@@ -789,37 +743,6 @@ export default function ChallengesPrizes() {
             </div>
           )}
 
-          {/* Challenge & Bonus Challenge Winner for Week 3 */}
-          {selectedWeek === 3 && (
-            <div className="bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-600 rounded-xl p-4 text-white shadow-lg border-2 border-blue-400">
-              <div className="flex items-center justify-center gap-3 mb-3">
-                <div className="text-2xl">🍽️</div>
-                <div className="text-center">
-                  <h3 className="text-xl font-bold mb-1">🍽️ Lunch on HH Winner!</h3>
-                  <p className="text-sm opacity-90">Challenge & Bonus Challenge Winner</p>
-                </div>
-                <div className="text-2xl">🍽️</div>
-              </div>
-              
-              <div className="text-center">
-                <div className="inline-block bg-white/20 rounded-lg p-3 border border-white/30">
-                  <div className="text-4xl mb-2">🏆</div>
-                  <h4 className="font-bold text-lg">Marketing team</h4>
-                  <p className="text-sm opacity-90">Lunch on HH / สนับสนุนมื้อกลางวันโดย Hungry Hub</p>
-                  <p className="text-xs opacity-75">
-                    ทีมที่ชนะทั้งชาเลนจ์หลักและชาเลนจ์โบนัสมากที่สุด
-                  </p>
-                </div>
-              </div>
-              
-              <div className="text-center mt-3">
-                <p className="text-sm font-medium">
-                  Congratulations to <span className="text-blue-200 font-bold">Marketing team</span> for winning 
-                  <span className="font-bold"> Lunch on HH</span> as the team with most Challenge & Bonus challenge wins!
-                </p>
-              </div>
-            </div>
-          )}
 
           {/* Secondary Challenge Winner - Most Active Team / Rising Star Award */}
           {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
