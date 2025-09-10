@@ -16,10 +16,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
-import { Challenge, Post, SocialAccount, Department } from "@shared/schema";
+import { Challenge, Post, SocialAccount, Department, extractAudioSchema } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Plus, CheckCircle, Upload, Search, Clock } from "lucide-react";
+import { Plus, CheckCircle, Upload, Search, Clock, Download, Music, AlertCircle } from "lucide-react";
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
@@ -31,6 +31,7 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   socialAccountId: z.number().optional(),
   postUrl: z.string().optional(),
   photoFile: z.any().optional(),
+  tiktokUrl: z.string().optional(),
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
@@ -113,6 +114,12 @@ export default function SubmitPost() {
   const [currentStep, setCurrentStep] = useState(1);
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const [audioExtractionData, setAudioExtractionData] = useState<{
+    audioUrl: string;
+    format: string;
+    extractionId: number;
+  } | null>(null);
+  const [isExtractingAudio, setIsExtractingAudio] = useState(false);
   const totalSteps = 4;
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
@@ -155,6 +162,7 @@ export default function SubmitPost() {
       socialAccountId: undefined,
       postUrl: "",
       photoFile: null,
+      tiktokUrl: "",
       challengeType: "preset",
       challengeId: undefined,
       customDescription: "",
@@ -212,6 +220,73 @@ export default function SubmitPost() {
       });
     },
   });
+
+  // Audio extraction function
+  const extractAudioMutation = useMutation({
+    mutationFn: async (tiktokUrl: string) => {
+      const token = localStorage.getItem("auth_token");
+      const response = await fetch("/api/extract-audio", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+        body: JSON.stringify({ url: tiktokUrl, format: 'wav' }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to extract audio");
+      }
+
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setAudioExtractionData(data);
+      toast({
+        title: "🎵 Audio Extracted Successfully!",
+        description: "Your TikTok audio has been processed and is ready for download.",
+      });
+    },
+    onError: (error: any) => {
+      console.error("Audio extraction error:", error);
+      toast({
+        title: "Audio Extraction Failed",
+        description: error.message || "Failed to extract audio from TikTok URL. Please check the URL and try again.",
+        variant: "destructive",
+      });
+    },
+    onSettled: () => {
+      setIsExtractingAudio(false);
+    },
+  });
+
+  const handleExtractAudio = () => {
+    const tiktokUrl = form.getValues("tiktokUrl");
+    if (!tiktokUrl || !tiktokUrl.trim()) {
+      toast({
+        title: "TikTok URL Required",
+        description: "Please enter a valid TikTok URL first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Validate TikTok URL
+    try {
+      extractAudioSchema.parse({ url: tiktokUrl });
+    } catch (error) {
+      toast({
+        title: "Invalid TikTok URL",
+        description: "Please enter a valid TikTok URL (tiktok.com domain).",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsExtractingAudio(true);
+    extractAudioMutation.mutate(tiktokUrl);
+  };
 
   // Photo upload function
   const uploadPhoto = async (file: File): Promise<string> => {
@@ -298,6 +373,8 @@ export default function SubmitPost() {
       form.reset();
       setUploadedPhotoUrl(null);
       setIsUploadingPhoto(false);
+      setAudioExtractionData(null);
+      setIsExtractingAudio(false);
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
     },
     onError: (error: any) => {
@@ -861,6 +938,109 @@ export default function SubmitPost() {
                     </FormItem>
                   )}
                 />
+              )}
+
+              {/* TikTok Audio Extraction - Show only for video content from TikTok */}
+              {form.watch("contentType") === "video" && (
+                <div className="space-y-4">
+                  <div className="bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 rounded-lg p-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <Music className="h-5 w-5 text-pink-600" />
+                      <h4 className="font-semibold text-pink-900">🎵 TikTok Audio Extraction</h4>
+                    </div>
+                    <p className="text-sm text-pink-700 mb-4">
+                      Extract audio from your TikTok video for transcription and analysis. This feature helps with content optimization and accessibility.
+                    </p>
+                    
+                    <FormField
+                      control={form.control}
+                      name="tiktokUrl"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>🔗 TikTok Video URL</FormLabel>
+                          <div className="flex gap-2">
+                            <FormControl className="flex-1">
+                              <Input 
+                                placeholder="https://www.tiktok.com/@username/video/..." 
+                                {...field} 
+                              />
+                            </FormControl>
+                            <Button
+                              type="button"
+                              onClick={handleExtractAudio}
+                              disabled={isExtractingAudio || !field.value}
+                              className="bg-pink-600 hover:bg-pink-700 text-white"
+                            >
+                              {isExtractingAudio ? (
+                                <>
+                                  <Clock className="h-4 w-4 mr-2 animate-spin" />
+                                  Extracting...
+                                </>
+                              ) : (
+                                <>
+                                  <Music className="h-4 w-4 mr-2" />
+                                  Extract Audio
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                          <p className="text-sm text-gray-500">
+                            Enter a valid TikTok URL to extract the audio as a WAV file for transcription
+                          </p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    {/* Audio Extraction Results */}
+                    {audioExtractionData && (
+                      <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
+                        <div className="flex items-center gap-2 mb-3">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <h5 className="font-semibold text-green-900">Audio Extracted Successfully!</h5>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <div className="text-sm text-green-700">
+                            <p className="font-medium">Format: {audioExtractionData.format.toUpperCase()}</p>
+                            <p>Ready for download and transcription</p>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => window.open(audioExtractionData.audioUrl, '_blank')}
+                              className="text-green-600 border-green-600 hover:bg-green-50"
+                            >
+                              <Download className="h-4 w-4 mr-2" />
+                              Download Audio
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              className="bg-blue-600 hover:bg-blue-700 text-white"
+                            >
+                              Proceed to Transcribe
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Extraction Error */}
+                    {extractAudioMutation.isError && (
+                      <div className="mt-4 bg-red-50 border border-red-200 rounded-lg p-4">
+                        <div className="flex items-center gap-2">
+                          <AlertCircle className="h-5 w-5 text-red-600" />
+                          <h5 className="font-semibold text-red-900">Audio Extraction Failed</h5>
+                        </div>
+                        <p className="text-sm text-red-700 mt-2">
+                          {extractAudioMutation.error?.message || "Failed to extract audio. Please check the URL and try again."}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
               )}
 
               <div className="space-y-3">
