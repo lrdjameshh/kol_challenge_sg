@@ -682,14 +682,14 @@ export default function ChallengesPrizes() {
 
 
           {/* Champion Celebration Banner for Completed Weeks */}
-          {(selectedWeek === 1 || selectedWeek === 2) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
+          {(selectedWeek === 1 || selectedWeek === 2 || selectedWeek === 5) && getWeekStatus(selectedWeek) === 'past' && challengeSnapshots && challengeSnapshots.length > 0 && (
             <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-orange-500 rounded-xl p-6 text-white shadow-lg border-2 border-yellow-600">
               <div className="flex items-center justify-center gap-4 mb-4">
                 <Trophy className="h-10 w-10 text-yellow-200" />
                 <div className="text-center">
                   <h2 className="text-3xl font-bold mb-2">🏆 Challenge Champions! 🏆</h2>
                   <p className="text-lg opacity-90">
-                    Week {selectedWeek} - {selectedWeek === 1 ? 'Repost Remix Relay Winners' : 'Storytellers & Underdog Challenge Winners'}
+                    Week {selectedWeek} - {selectedWeek === 1 ? 'Repost Remix Relay Winners' : selectedWeek === 2 ? 'Storytellers & Underdog Challenge Winners' : 'Hook Me Up & Reply to Comment Challenge Winners'}
                   </p>
                 </div>
                 <Trophy className="h-10 w-10 text-yellow-200" />
@@ -726,17 +726,24 @@ export default function ChallengesPrizes() {
                       Congratulations to <span className="text-yellow-200 font-bold">Sit team</span> for winning Week 1 
                       with an incredible <span className="font-bold">880,460 points</span>!
                     </>
-                  ) : (
+                  ) : selectedWeek === 2 ? (
                     <>
                       Congratulations to <span className="text-yellow-200 font-bold">Sales Team</span> for dominating Week 2 
                       with an outstanding <span className="font-bold">4,700 total points</span>!
+                    </>
+                  ) : (
+                    <>
+                      Congratulations to <span className="text-yellow-200 font-bold">Marketing team</span> for dominating Week 5 
+                      with an outstanding <span className="font-bold">29,420 total points</span>!
                     </>
                   )}
                 </p>
                 <p className="text-sm opacity-90 mt-1">
                   {selectedWeek === 1 ? 
                     'Amazing teamwork from everyone who participated in our first challenge! 🎉' :
-                    'Exceptional performance across both Storytellers and Underdog challenges! 🎉'
+                    selectedWeek === 2 ?
+                    'Exceptional performance across both Storytellers and Underdog challenges! 🎉' :
+                    'Exceptional performance across both Hook Me Up and Reply to Comment challenges! 🎉'
                   }
                 </p>
               </div>
