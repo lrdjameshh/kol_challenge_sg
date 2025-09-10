@@ -1,13 +1,19 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, prizes, socialAccounts, users, posts, departments, challengeSnapshots } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, extractAudioSchema, audioExtractions, prizes, socialAccounts, users, posts, departments, challengeSnapshots } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
 import { ObjectStorageService, ObjectNotFoundError, objectStorageClient } from "./objectStorage";
 import multer from "multer";
+import rateLimit from "express-rate-limit";
+import { spawn } from "child_process";
+import { promises as fs } from "fs";
+import path from "path";
+import os from "os";
+import crypto from "crypto";
 
 // Helper function to parse object path
 function parseObjectPath(path: string): {
@@ -45,6 +51,57 @@ const upload = multer({
     }
   },
 });
+
+// Rate limiter for audio extraction
+const audioExtractionLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 10, // 10 requests per minute per IP
+  message: { error: "Too many audio extraction requests, please try again later" },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Temporary directory for audio processing
+const TMP_DIR = path.join(os.tmpdir(), 'tiktok-audio');
+
+// In-memory TTL index for cleanup management
+const ttlIndex = new Map<string, string>(); // token -> filepath
+
+// Utility functions for audio extraction
+function isTikTokUrl(url: string): boolean {
+  try {
+    const urlObj = new URL(url);
+    return ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vt.tiktok.com'].includes(urlObj.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function runCommand(cmd: string, args: string[]): Promise<{ stdout: string; stderr: string }> {
+  return new Promise((resolve, reject) => {
+    const process = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '', stderr = '';
+    
+    process.stdout.on('data', (data) => stdout += data.toString());
+    process.stderr.on('data', (data) => stderr += data.toString());
+    
+    process.on('close', (code) => {
+      if (code === 0) {
+        resolve({ stdout, stderr });
+      } else {
+        reject(new Error(stderr || `Process exited with code ${code}`));
+      }
+    });
+  });
+}
+
+async function ensureTmpDir(): Promise<void> {
+  try {
+    await fs.access(TMP_DIR);
+  } catch {
+    await fs.mkdir(TMP_DIR, { recursive: true });
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
 
@@ -582,6 +639,173 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error("Post creation error:", error);
         res.status(500).json({ message: "Failed to create post" });
       }
+    }
+  });
+
+  // Audio extraction routes
+  app.post("/api/extract-audio", audioExtractionLimiter, async (req, res) => {
+    try {
+      // Check authentication
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        return res.status(401).json({ error: "Invalid or expired token" });
+      }
+
+      const requestData = extractAudioSchema.parse(req.body);
+      const { url, format } = requestData;
+
+      // Ensure temp directory exists
+      await ensureTmpDir();
+
+      // Create unique work directory
+      const workId = crypto.randomBytes(8).toString('hex');
+      const workDir = path.join(TMP_DIR, workId);
+      await fs.mkdir(workDir, { recursive: true });
+
+      try {
+        // 1) Download audio using yt-dlp
+        const dlOutput = path.join(workDir, '%(id)s.%(ext)s');
+        await runCommand('yt-dlp', [
+          '-f', 'bestaudio/best',
+          '--extract-audio', '--audio-format', 'wav',
+          '--audio-quality', '0',
+          '-o', dlOutput,
+          url
+        ]);
+
+        // 2) Find the downloaded WAV file
+        const files = await fs.readdir(workDir);
+        const wavFile = files.find(f => f.endsWith('.wav'));
+        if (!wavFile) {
+          throw new Error('No WAV file produced by yt-dlp');
+        }
+
+        const wavPath = path.join(workDir, wavFile);
+
+        // 3) Convert to desired format using ffmpeg
+        const finalFilename = `tiktok_audio.${format}`;
+        const finalPath = path.join(workDir, finalFilename);
+
+        const ffmpegArgs = ['-y', '-i', wavPath];
+        if (format === 'wav') {
+          ffmpegArgs.push('-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le');
+        } else if (format === 'mp3') {
+          ffmpegArgs.push('-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame');
+        } else if (format === 'm4a') {
+          ffmpegArgs.push('-ac', '1', '-ar', '16000', '-c:a', 'aac', '-b:a', '128k');
+        }
+        ffmpegArgs.push(finalPath);
+
+        await runCommand('ffmpeg', ffmpegArgs);
+
+        // 4) Create download token and store in database
+        const downloadToken = `${workId}-${crypto.randomBytes(6).toString('hex')}`;
+        const expiresAt = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes TTL
+
+        const audioExtraction = await storage.createAudioExtraction({
+          userId: session.userId,
+          tiktokUrl: url,
+          downloadToken,
+          audioFormat: format,
+          status: 'completed',
+          filePath: finalPath,
+          expiresAt,
+        });
+
+        // 5) Set up TTL cleanup
+        ttlIndex.set(downloadToken, workDir);
+        setTimeout(async () => {
+          try {
+            await fs.rm(workDir, { recursive: true, force: true });
+          } catch {}
+          ttlIndex.delete(downloadToken);
+        }, 15 * 60 * 1000);
+
+        res.json({
+          ok: true,
+          audioUrl: `/api/download-audio/${downloadToken}`,
+          format,
+          extractionId: audioExtraction.id,
+        });
+
+      } catch (error) {
+        // Cleanup on failure
+        try {
+          await fs.rm(workDir, { recursive: true, force: true });
+        } catch {}
+
+        const errorMessage = String(error);
+        const isBlocked = /private|403|copyright|sign in/i.test(errorMessage);
+        
+        // Update database with error status
+        try {
+          await storage.createAudioExtraction({
+            userId: session.userId,
+            tiktokUrl: url,
+            downloadToken: `error-${crypto.randomBytes(4).toString('hex')}`,
+            audioFormat: format,
+            status: 'failed',
+            errorMessage: isBlocked ? 'Unable to fetch media. Video may be private/region-locked.' : 'Audio extraction failed.',
+            expiresAt: new Date(Date.now() + 60 * 1000), // Short expiry for error records
+          });
+        } catch {}
+
+        return res.status(isBlocked ? 422 : 500).json({
+          ok: false,
+          error: isBlocked ? 'Unable to fetch media. Video may be private/region-locked.' : 'Audio extraction failed.'
+        });
+      }
+
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ ok: false, error: "Invalid request data", details: error.errors });
+      }
+      console.error("Audio extraction error:", error);
+      return res.status(500).json({ ok: false, error: "Internal server error" });
+    }
+  });
+
+  // Download audio file
+  app.get("/api/download-audio/:token", async (req, res) => {
+    try {
+      const token = req.params.token;
+      const extraction = await storage.getAudioExtractionByToken(token);
+      
+      if (!extraction || !extraction.filePath) {
+        return res.status(404).json({ error: "Audio file not found or expired" });
+      }
+
+      if (extraction.status !== 'completed') {
+        return res.status(404).json({ error: "Audio extraction not completed" });
+      }
+
+      // Check if file still exists
+      try {
+        await fs.access(extraction.filePath);
+      } catch {
+        return res.status(404).json({ error: "Audio file no longer available" });
+      }
+
+      // Set appropriate headers
+      const format = extraction.audioFormat;
+      const contentType = format === 'wav' ? 'audio/wav' : 
+                         format === 'mp3' ? 'audio/mpeg' : 'audio/mp4';
+      
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Content-Disposition', `attachment; filename="tiktok_audio.${format}"`);
+      
+      // Stream the file
+      const fileBuffer = await fs.readFile(extraction.filePath);
+      res.send(fileBuffer);
+
+    } catch (error) {
+      console.error("Audio download error:", error);
+      res.status(500).json({ error: "Failed to download audio file" });
     }
   });
 
