@@ -1,6 +1,6 @@
-import { users, challenges, posts, departments, sessions, prizes, prizeDistributions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution } from "@shared/schema";
+import { users, challenges, posts, departments, sessions, prizes, prizeDistributions, audioExtractions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Department, type InsertDepartment, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type AudioExtraction, type InsertAudioExtraction } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, sql } from "drizzle-orm";
+import { eq, desc, and, sql, lt } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export interface IStorage {
@@ -60,6 +60,12 @@ export interface IStorage {
   // Leaderboard
   getIndividualLeaderboard(): Promise<User[]>;
   getTeamLeaderboard(): Promise<Department[]>;
+
+  // Audio Extractions
+  createAudioExtraction(extraction: InsertAudioExtraction): Promise<AudioExtraction>;
+  getAudioExtractionByToken(token: string): Promise<AudioExtraction | undefined>;
+  updateAudioExtraction(id: number, updates: Partial<AudioExtraction>): Promise<AudioExtraction>;
+  deleteExpiredAudioExtractions(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -450,6 +456,42 @@ export class DatabaseStorage implements IStorage {
       throw new Error(`Prize distribution with id ${id} not found`);
     }
     return distribution;
+  }
+
+  // Audio Extractions
+  async createAudioExtraction(insertion: InsertAudioExtraction): Promise<AudioExtraction> {
+    const [extraction] = await db
+      .insert(audioExtractions)
+      .values(insertion)
+      .returning();
+    return extraction;
+  }
+
+  async getAudioExtractionByToken(token: string): Promise<AudioExtraction | undefined> {
+    const [extraction] = await db
+      .select()
+      .from(audioExtractions)
+      .where(eq(audioExtractions.downloadToken, token));
+    return extraction || undefined;
+  }
+
+  async updateAudioExtraction(id: number, updates: Partial<AudioExtraction>): Promise<AudioExtraction> {
+    const [extraction] = await db
+      .update(audioExtractions)
+      .set(updates)
+      .where(eq(audioExtractions.id, id))
+      .returning();
+    
+    if (!extraction) {
+      throw new Error(`Audio extraction with id ${id} not found`);
+    }
+    return extraction;
+  }
+
+  async deleteExpiredAudioExtractions(): Promise<void> {
+    await db
+      .delete(audioExtractions)
+      .where(lt(audioExtractions.expiresAt, new Date()));
   }
 }
 

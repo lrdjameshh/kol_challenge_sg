@@ -292,3 +292,49 @@ export const insertPointsSystemSchema = createInsertSchema(pointsSystem).omit({
 
 export type PointsSystem = typeof pointsSystem.$inferSelect;
 export type InsertPointsSystem = z.infer<typeof insertPointsSystemSchema>;
+
+// Audio extractions table for TikTok audio processing
+export const audioExtractions = pgTable("audio_extractions", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  tiktokUrl: text("tiktok_url").notNull(),
+  downloadToken: text("download_token").notNull().unique(),
+  audioFormat: text("audio_format").notNull().default("wav"), // 'wav', 'mp3', 'm4a'
+  status: text("status").notNull().default("processing"), // 'processing', 'completed', 'failed'
+  duration: integer("duration"), // Duration in seconds if available
+  filePath: text("file_path"), // Temporary file path
+  errorMessage: text("error_message"), // If extraction failed
+  expiresAt: timestamp("expires_at").notNull(), // TTL for cleanup
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertAudioExtractionSchema = createInsertSchema(audioExtractions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type AudioExtraction = typeof audioExtractions.$inferSelect;
+export type InsertAudioExtraction = z.infer<typeof insertAudioExtractionSchema>;
+
+// Request/Response schemas for API
+export const extractAudioSchema = z.object({
+  url: z.string().url("Must be a valid URL").refine((url) => {
+    try {
+      const urlObj = new URL(url);
+      return ['tiktok.com', 'www.tiktok.com', 'm.tiktok.com', 'vt.tiktok.com'].includes(urlObj.hostname);
+    } catch {
+      return false;
+    }
+  }, { message: "Must be a valid TikTok URL" }),
+  format: z.enum(['wav', 'mp3', 'm4a']).default('wav'),
+});
+
+export type ExtractAudioRequest = z.infer<typeof extractAudioSchema>;
+
+// Audio extraction relations
+export const audioExtractionsRelations = relations(audioExtractions, ({ one }) => ({
+  user: one(users, {
+    fields: [audioExtractions.userId],
+    references: [users.id],
+  }),
+}));
