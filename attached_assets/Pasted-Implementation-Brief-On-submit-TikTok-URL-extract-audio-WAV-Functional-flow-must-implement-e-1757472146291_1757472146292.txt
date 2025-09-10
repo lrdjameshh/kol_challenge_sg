@@ -1,0 +1,290 @@
+Implementation Brief: “On submit TikTok URL → extract audio (WAV)”
+Functional flow (must implement exactly)
+
+User submits TikTok URL via your existing form (e.g., /submit-post).
+
+Backend validates URL (must be a TikTok domain).
+
+Backend extracts audio using yt-dlp + ffmpeg → creates a 16 kHz mono WAV (pcm_s16le) file, ideal for transcription.
+
+Backend responds with:
+
+audioUrl (temporary route to download the .wav), and
+
+metadata (duration if available).
+
+Frontend shows success UI (download link + “Proceed to Transcribe” button if you’ll add STT next).
+
+Clean up temp files after download or after a short TTL (e.g., 15 minutes).
+
+Acceptance criteria
+
+Submitting a valid TikTok URL returns a playable WAV under typical clip size, < ~20s processing.
+
+Invalid or blocked URLs return a clear 4xx/5xx JSON error.
+
+No orphan temp files left on the server.
+
+Rate-limited (e.g., 10 req/min/IP).
+
+CORS enabled if your frontend domain is separate.
+
+System prerequisites (Replit)
+
+Add ffmpeg and yt-dlp at the OS level.
+
+replit.nix
+
+{ pkgs }: {
+  deps = [
+    pkgs.ffmpeg
+    pkgs.python311
+    pkgs.python311Packages.pip
+    pkgs.yt-dlp
+  ];
+}
+
+Option A — Node.js (Express) patch
+1) Install packages
+npm i express cors express-rate-limit tempy pino
+
+2) Add routes (server.js or app.js)
+const express = require('express');
+const cors = require('cors');
+const rateLimit = require('express-rate-limit');
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+
+const limiter = rateLimit({ windowMs: 60 * 1000, max: 10 });
+app.use('/extract-audio', limiter);
+
+const TMP_DIR = path.join(os.tmpdir(), 'tiktok-audio');
+if (!fs.existsSync(TMP_DIR)) fs.mkdirSync(TMP_DIR, { recursive: true });
+
+// In-memory map to schedule cleanup
+const ttlIndex = new Map(); // key -> filepath
+
+function isTikTok(url) {
+  try {
+    const u = new URL(url);
+    return ['tiktok.com','www.tiktok.com','m.tiktok.com','vt.tiktok.com'].includes(u.hostname);
+  } catch { return false; }
+}
+
+function run(cmd, args) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(cmd, args, { stdio: ['ignore','pipe','pipe'] });
+    let out = '', err = '';
+    p.stdout.on('data', d => out += d.toString());
+    p.stderr.on('data', d => err += d.toString());
+    p.on('close', code => code === 0 ? resolve({ out, err }) : reject(new Error(err || `exit ${code}`)));
+  });
+}
+
+app.post('/extract-audio', async (req, res) => {
+  const { url, format = 'wav' } = req.body || {};
+  if (!url || !isTikTok(url)) {
+    return res.status(400).json({ ok: false, error: 'Invalid or missing TikTok URL' });
+  }
+  if (!['wav','mp3','m4a'].includes(format)) {
+    return res.status(400).json({ ok: false, error: 'Unsupported format' });
+  }
+
+  const id = crypto.randomBytes(8).toString('hex');
+  const workDir = path.join(TMP_DIR, id);
+  fs.mkdirSync(workDir, { recursive: true });
+
+  try {
+    // 1) Download best audio as wav using yt-dlp + ffmpeg
+    const dlOut = path.join(workDir, '%(id)s.%(ext)s');
+    await run('yt-dlp', [
+      '-f','bestaudio/best',
+      '--extract-audio','--audio-format','wav',
+      '--audio-quality','0',
+      '-o', dlOut,
+      url
+    ]);
+
+    // 2) Pick the first wav
+    const wavName = fs.readdirSync(workDir).find(f => f.endsWith('.wav'));
+    if (!wavName) throw new Error('No WAV produced');
+    const wavPath = path.join(workDir, wavName);
+
+    // 3) Convert to desired format (and normalize to 16k mono if WAV)
+    let finalPath = path.join(workDir, `tiktok_audio.${format}`);
+    const ffArgs = ['-y','-i', wavPath];
+    if (format === 'wav') ffArgs.push('-ac','1','-ar','16000','-c:a','pcm_s16le');
+    if (format === 'mp3') ffArgs.push('-ac','1','-ar','16000','-c:a','libmp3lame');
+    if (format === 'm4a') ffArgs.push('-ac','1','-ar','16000','-c:a','aac','-b:a','128k');
+    ffArgs.push(finalPath);
+    await run('ffmpeg', ffArgs);
+
+    // 4) Expose a temporary download route
+    const token = `${id}-${crypto.randomBytes(6).toString('hex')}`;
+    const route = `/download-audio/${token}`;
+    ttlIndex.set(token, finalPath);
+
+    // TTL cleanup (15 minutes)
+    setTimeout(() => {
+      const fp = ttlIndex.get(token);
+      if (fp && fs.existsSync(workDir)) {
+        try { fs.rmSync(workDir, { recursive: true, force: true }); } catch {}
+      }
+      ttlIndex.delete(token);
+    }, 15 * 60 * 1000);
+
+    return res.json({
+      ok: true,
+      audioUrl: route,
+      format,
+      // If you want duration: run ffprobe or parse yt-dlp --print duration
+    });
+  } catch (e) {
+    // Cleanup on failure
+    try { fs.rmSync(workDir, { recursive: true, force: true }); } catch {}
+    const msg = String(e.message || e);
+    const isBlocked = /private|403|copyright|Sign in/i.test(msg);
+    return res.status(isBlocked ? 422 : 500).json({
+      ok: false,
+      error: isBlocked ? 'Unable to fetch media. Video may be private/region-locked.' : 'Audio extraction failed.'
+    });
+  }
+});
+
+// Temporary download route
+app.get('/download-audio/:token', (req, res) => {
+  const token = req.params.token;
+  const fp = ttlIndex.get(token);
+  if (!fp || !fs.existsSync(fp)) return res.status(404).send('Not found');
+  res.setHeader('Content-Type',
+    fp.endsWith('.wav') ? 'audio/wav' :
+    fp.endsWith('.mp3') ? 'audio/mpeg' : 'audio/mp4');
+  res.setHeader('Content-Disposition', `attachment; filename="${path.basename(fp)}"`);
+  fs.createReadStream(fp).pipe(res);
+});
+
+app.head('/healthz', (_req, res) => res.sendStatus(200));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log('Server started on', PORT));
+
+3) Frontend hook (submit handler)
+
+Call this in your existing submit flow after you validate the URL:
+
+async function onSubmitTikTok(url) {
+  const r = await fetch('/extract-audio', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, format: 'wav' })
+  });
+  const data = await r.json();
+  if (!r.ok || !data.ok) throw new Error(data.error || 'Extraction failed');
+  // Show link or chain to transcription
+  // e.g., document.querySelector('#download').href = data.audioUrl;
+  return data; // { ok:true, audioUrl:"/download-audio/...", format:"wav" }
+}
+
+Option B — Python (FastAPI) patch
+1) Install packages
+pip install fastapi uvicorn[standard] python-multipart
+
+2) Add routes (main.py)
+import os, shutil, tempfile, uuid, re, subprocess
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, PlainTextResponse
+from pydantic import BaseModel
+
+app = FastAPI()
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+TMP_DIR = os.path.join(tempfile.gettempdir(), "tiktok-audio")
+os.makedirs(TMP_DIR, exist_ok=True)
+
+def is_tiktok(url: str) -> bool:
+    try:
+        return re.search(r'https?://(www\.|m\.)?tiktok\.com|https?://vt\.tiktok\.com', url) is not None
+    except:
+        return False
+
+def run(cmd: list):
+    subprocess.run(cmd, check=True, capture_output=True)
+
+class Req(BaseModel):
+    url: str
+    format: str | None = "wav"
+
+tokens = {}  # token -> file path
+
+@app.post("/extract-audio")
+def extract_audio(body: Req):
+    if not body.url or not is_tiktok(body.url):
+        raise HTTPException(400, "Invalid or missing TikTok URL")
+    if body.format not in {"wav","mp3","m4a"}:
+        raise HTTPException(400, "Unsupported format")
+
+    work = os.path.join(TMP_DIR, uuid.uuid4().hex)
+    os.makedirs(work, exist_ok=True)
+    try:
+        out_tmpl = os.path.join(work, "%(id)s.%(ext)s")
+        run(["yt-dlp","-f","bestaudio/best","--extract-audio","--audio-format","wav","--audio-quality","0","-o",out_tmpl, body.url])
+        wav = next((f for f in os.listdir(work) if f.endswith(".wav")), None)
+        if not wav:
+            raise HTTPException(500, "No WAV produced")
+        wav_path = os.path.join(work, wav)
+
+        final_path = os.path.join(work, f"tiktok_audio.{body.format}")
+        args = ["-y","-i", wav_path]
+        if body.format == "wav":
+            args += ["-ac","1","-ar","16000","-c:a","pcm_s16le"]
+        elif body.format == "mp3":
+            args += ["-ac","1","-ar","16000","-c:a","libmp3lame"]
+        else:
+            args += ["-ac","1","-ar","16000","-c:a","aac","-b:a","128k"]
+        run(["ffmpeg", *args, final_path])
+
+        token = f"{uuid.uuid4().hex[:16]}"
+        tokens[token] = (final_path, work)
+
+        return {"ok": True, "audioUrl": f"/download-audio/{token}", "format": body.format}
+    except subprocess.CalledProcessError as e:
+        msg = e.stderr.decode() if e.stderr else str(e)
+        if re.search(r'private|403|copyright|Sign in', msg, re.I):
+            raise HTTPException(422, "Unable to fetch media. Video may be private/region-locked.")
+        raise HTTPException(500, "Audio extraction failed.")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(500, "Unexpected error.")
+    # Cleanup handled on download or TTL
+
+@app.get("/download-audio/{token}")
+def download_audio(token: str):
+    if token not in tokens:
+        raise HTTPException(404, "Not found")
+    fp, work = tokens.pop(token)
+    if not os.path.exists(fp):
+        raise HTTPException(404, "Not found")
+    # schedule folder cleanup
+    try: shutil.rmtree(work, ignore_errors=True)
+    except: pass
+    media = "audio/wav" if fp.endswith(".wav") else ("audio/mpeg" if fp.endswith(".mp3") else "audio/mp4")
+    return FileResponse(fp, media_type=media, filename=os.path.basename(fp))
+
+@app.head("/healthz")
+def healthz():
+    return PlainTextResponse("", status_code=200)
+
+3) Frontend hook
+
+Same as in Node option; call POST /extract-audio on submit and use the returned audioUrl.
+
+Do you need API keys or accounts?
