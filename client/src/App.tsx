@@ -11,7 +11,6 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Leaderboard from "@/pages/leaderboard";
 import SubmitPost from "@/pages/submit-post";
-import Resources from "@/pages/resources";
 import Rewards from "@/pages/rewards";
 import Prizes from "@/pages/prizes";
 import ChallengesPrizes from "@/pages/challenges-prizes";
@@ -108,18 +107,6 @@ function Router() {
         )}
       </Route>
       
-      <Route path="/resources">
-        {() => (
-          <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
-              <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <Resources />
-              </main>
-            </div>
-          </ProtectedRoute>
-        )}
-      </Route>
       
       <Route path="/challenges">
         {() => (
