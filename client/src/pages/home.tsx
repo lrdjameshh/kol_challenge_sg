@@ -14,13 +14,6 @@ export default function Home() {
     queryKey: ["/api/users"],
   });
 
-  const { data: teams } = useQuery({
-    queryKey: ["/api/leaderboard/team"],
-  });
-
-  const { data: challenges } = useQuery({
-    queryKey: ["/api/challenges"],
-  });
 
   return (
     <div className="min-h-screen bg-background">
@@ -52,9 +45,6 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button asChild size="lg" className="text-lg px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white">
-              <Link href="/challenges">{t('viewCurrentChallenges')}</Link>
-            </Button>
             <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 bg-white/10 border-white/30 text-white hover:bg-white/20">
               <Link href="/leaderboard">{t('checkLeaderboard')}</Link>
             </Button>
@@ -264,13 +254,9 @@ export default function Home() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">{t('numberOfTeams')}</span>
-                  <span className="text-hungryhub-dark font-semibold">6 Teams</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
                   <span className="text-gray-600 font-medium">Expected Participants</span>
                   <span className="text-hungryhub-dark font-semibold">
-                    {users?.length || 50}+ Employees
+                    {Array.isArray(users) ? users.length : 50}+ Employees
                   </span>
                 </div>
                 <div className="flex justify-between items-center py-3 border-b border-gray-100">
@@ -289,16 +275,16 @@ export default function Home() {
           <div className="mt-8 bg-gradient-to-r from-hungryhub-red to-orange-500 rounded-xl p-6 text-white">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div className="text-2xl font-bold">{challenges?.length || 14}</div>
-                <div className="text-sm opacity-90">Total Challenges</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{teams?.length || 5}</div>
-                <div className="text-sm opacity-90">Competing Teams</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">{users?.length || 11}</div>
+                <div className="text-2xl font-bold">{Array.isArray(users) ? users.length : 11}</div>
                 <div className="text-sm opacity-90">Active Participants</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold">∞</div>
+                <div className="text-sm opacity-90">Individual Competition</div>
+              </div>
+              <div>
+                <div className="text-2xl font-bold">24/7</div>
+                <div className="text-sm opacity-90">Ongoing Posts</div>
               </div>
               <div>
                 <div className="text-2xl font-bold">45</div>

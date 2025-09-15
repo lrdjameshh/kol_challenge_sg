@@ -13,7 +13,6 @@ import Leaderboard from "@/pages/leaderboard";
 import SubmitPost from "@/pages/submit-post";
 import Rewards from "@/pages/rewards";
 import Prizes from "@/pages/prizes";
-import ChallengesPrizes from "@/pages/challenges-prizes";
 import AdminDatabase from "@/pages/admin-database";
 import AdminGuard from "@/components/admin-guard";
 import Login from "@/pages/login";
@@ -108,18 +107,6 @@ function Router() {
       </Route>
       
       
-      <Route path="/challenges">
-        {() => (
-          <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
-              <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <ChallengesPrizes />
-              </main>
-            </div>
-          </ProtectedRoute>
-        )}
-      </Route>
 
       <Route path="/videos">
         {() => (
