@@ -17,27 +17,29 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Background Image with Dark Overlay */}
-      <div className="absolute inset-0">
-        {/* Background Image */}
-        <img
-          src={backgroundImage}
-          alt="Thailand temples and Singapore skyline"
-          className="w-full h-full object-cover"
-        />
-        {/* Dark Filter Overlay */}
-        <div className="absolute inset-0 bg-black/70"></div>
+    <div className="min-h-screen">
+      {/* Hero Section with Background */}
+      <div className="relative overflow-hidden">
+        {/* Background Image with Dark Overlay */}
+        <div className="absolute inset-0">
+          {/* Background Image */}
+          <img
+            src={backgroundImage}
+            alt="Thailand temples and Singapore skyline"
+            className="w-full h-full object-cover"
+          />
+          {/* Dark Filter Overlay */}
+          <div className="absolute inset-0 bg-black/70"></div>
 
-        {/* Floating Orbs */}
-        <div className="absolute top-20 left-20 w-32 h-32 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute top-40 right-32 w-24 h-24 bg-orange-500/30 rounded-full blur-2xl animate-pulse delay-1000"></div>
-        <div className="absolute bottom-32 left-40 w-40 h-40 bg-yellow-500/15 rounded-full blur-3xl animate-pulse delay-2000"></div>
-        <div className="absolute bottom-20 right-20 w-28 h-28 bg-red-500/20 rounded-full blur-2xl animate-pulse delay-500"></div>
-        <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1500"></div>
-      </div>
-      {/* Main Content */}
-      <div className="relative z-10 w-full">
+          {/* Floating Orbs */}
+          <div className="absolute top-20 left-20 w-32 h-32 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute top-40 right-32 w-24 h-24 bg-orange-500/30 rounded-full blur-2xl animate-pulse delay-1000"></div>
+          <div className="absolute bottom-32 left-40 w-40 h-40 bg-yellow-500/15 rounded-full blur-3xl animate-pulse delay-2000"></div>
+          <div className="absolute bottom-20 right-20 w-28 h-28 bg-red-500/20 rounded-full blur-2xl animate-pulse delay-500"></div>
+          <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1500"></div>
+        </div>
+        {/* Hero Content */}
+        <div className="relative z-10 w-full">
         {/* Header Section */}
         <div className="text-center pt-16 pb-8">
           <div className="flex items-center justify-center gap-3 mb-6">
@@ -216,6 +218,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Content Sections with Regular Background */}
@@ -224,34 +227,34 @@ export default function Home() {
         <div className="px-4 pb-20">
           <div className="max-w-4xl mx-auto">
             <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
-              <h2 className="text-3xl font-bold text-white mb-8 text-center">
+              <h2 className="text-2xl font-bold text-white mb-6 text-center">
                 ❓ Frequently Asked Questions (FAQ)
               </h2>
               
               <Accordion type="multiple" className="w-full">
                 <AccordionItem value="q2" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q2: Can I repost old content?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     Yes. Reposts are allowed as long as they are published during October 2025 with the correct hashtag and tag, and the restaurant/menu featured is still relevant and available on HungryHub.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q3" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q3: Do I have to book through HungryHub?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     No. You can visit a HungryHub partner restaurant independently and post. That content will still count.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q4" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q4: How can I join the challenge?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     <p className="mb-2">To join, you'll need to submit your posts through the Submit page on the website.</p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
                       <li>Add your social media handle(s).</li>
@@ -262,64 +265,64 @@ export default function Home() {
                 </AccordionItem>
 
                 <AccordionItem value="q5" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q5: How many posts can I submit?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     As many as you like, but only your Top 3 posts (by views) will be considered for the leaderboard.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q6" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q6: What's used for tie-breaks?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     If two participants have the same total views, the one with the higher total engagements (likes + comments + shares + saves) across their Top 3 posts will be ranked higher.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q7" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q7: Do Stories count?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     No. Only TikTok videos or Instagram Reels are eligible.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q8" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q8: What if I have both TikTok and Instagram posts?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     Yes — posts from both platforms are valid. We will count your Top 3 posts across both platforms combined.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q9" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q9: Can private accounts participate?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     No. Your account must be public during the competition period for your entries to be captured.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q10" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q10: When will winners be announced?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     By 6 November 2025, on HungryHub SG's social media channels and via direct contact.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q11" className="border-gray-600">
-                  <AccordionTrigger className="text-white hover:text-gray-300 text-left">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q11: Is there a fee to join?
                   </AccordionTrigger>
-                  <AccordionContent className="text-gray-300">
+                  <AccordionContent className="text-gray-300 text-sm">
                     No — participation is free.
                   </AccordionContent>
                 </AccordionItem>
