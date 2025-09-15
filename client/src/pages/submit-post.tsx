@@ -461,7 +461,7 @@ export default function SubmitPost() {
                   <span className="text-2xl">📱</span>
                   Content Submission Portal
                 </h2>
-                <p className="text-gray-400">Fill out the form below to submit your content</p>
+                <p className="text-white-400">Fill out the form below to submit your content</p>
               </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -471,7 +471,7 @@ export default function SubmitPost() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-300">👤 {t('yourName')}</FormLabel>
+                      <FormLabel className="text-white-300">👤 {t('yourName')}</FormLabel>
                       <FormControl>
                         <Input 
                           {...field} 
@@ -568,14 +568,8 @@ export default function SubmitPost() {
                                         <SelectContent>
                                           <SelectItem value="tiktok">TikTok</SelectItem>
                                           <SelectItem value="instagram">Instagram</SelectItem>
-                                          <SelectItem value="linkedin">LinkedIn</SelectItem>
                                           <SelectItem value="facebook">Facebook</SelectItem>
-                                          <SelectItem value="x">X (Twitter)</SelectItem>
-                                          <SelectItem value="lemon8">Lemon8</SelectItem>
-                                          <SelectItem value="pantip">Pantip</SelectItem>
                                           <SelectItem value="youtube">YouTube</SelectItem>
-                                          <SelectItem value="threads">Threads</SelectItem>
-                                          <SelectItem value="discord">Discord</SelectItem>
                                           <SelectItem value="other">Other</SelectItem>
                                         </SelectContent>
                                       </Select>
