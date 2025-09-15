@@ -210,6 +210,114 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* FAQ Section */}
+        <div className="px-4 pb-20">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+              <h2 className="text-3xl font-bold text-white mb-8 text-center">
+                ❓ Frequently Asked Questions (FAQ)
+              </h2>
+              
+              <div className="space-y-6">
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q2: Can I repost old content?
+                  </h3>
+                  <p className="text-gray-300">
+                    Yes. Reposts are allowed as long as they are published during October 2025 with the correct hashtag and tag, and the restaurant/menu featured is still relevant and available on HungryHub.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q3: Do I have to book through HungryHub?
+                  </h3>
+                  <p className="text-gray-300">
+                    No. You can visit a HungryHub partner restaurant independently and post. That content will still count.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q4: How can I join the challenge?
+                  </h3>
+                  <div className="text-gray-300">
+                    <p className="mb-2">To join, you'll need to submit your posts through the Submit page on the website.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-4">
+                      <li>Add your social media handle(s).</li>
+                      <li>Paste the link to your TikTok or Instagram Reel.</li>
+                      <li>Click Submit Post.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q5: How many posts can I submit?
+                  </h3>
+                  <p className="text-gray-300">
+                    As many as you like, but only your Top 3 posts (by views) will be considered for the leaderboard.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q6: What's used for tie-breaks?
+                  </h3>
+                  <p className="text-gray-300">
+                    If two participants have the same total views, the one with the higher total engagements (likes + comments + shares + saves) across their Top 3 posts will be ranked higher.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q7: Do Stories count?
+                  </h3>
+                  <p className="text-gray-300">
+                    No. Only TikTok videos or Instagram Reels are eligible.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q8: What if I have both TikTok and Instagram posts?
+                  </h3>
+                  <p className="text-gray-300">
+                    Yes — posts from both platforms are valid. We will count your Top 3 posts across both platforms combined.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q9: Can private accounts participate?
+                  </h3>
+                  <p className="text-gray-300">
+                    No. Your account must be public during the competition period for your entries to be captured.
+                  </p>
+                </div>
+
+                <div className="border-b border-gray-600 pb-6">
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q10: When will winners be announced?
+                  </h3>
+                  <p className="text-gray-300">
+                    By 6 November 2025, on HungryHub SG's social media channels and via direct contact.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-3">
+                    Q11: Is there a fee to join?
+                  </h3>
+                  <p className="text-gray-300">
+                    No — participation is free.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
