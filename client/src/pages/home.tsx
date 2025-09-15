@@ -216,7 +216,10 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </div>
 
+      {/* Content Sections with Regular Background */}
+      <div className="bg-gray-900 min-h-screen">
         {/* FAQ Section */}
         <div className="px-4 pb-20">
           <div className="max-w-4xl mx-auto">
