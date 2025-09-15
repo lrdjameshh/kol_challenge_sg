@@ -120,7 +120,7 @@ export default function Home() {
                     View Leaderboard
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="border-black text-white hover:bg-black hover:text-black text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
+                <Button asChild variant="outline" className="border-black text-black hover:bg-white hover:text-black text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
                   <Link href="/terms">
                     <Trophy className="w-5 h-5 mr-2" />
                     Challenge Rules

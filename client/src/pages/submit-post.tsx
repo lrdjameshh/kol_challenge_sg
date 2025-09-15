@@ -471,7 +471,7 @@ export default function SubmitPost() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white-300">👤 {t('yourName')}</FormLabel>
+                      <FormLabel className="text-white">👤 {t('yourName')}</FormLabel>
                       <FormControl>
                         <Input 
                           {...field} 
@@ -491,7 +491,7 @@ export default function SubmitPost() {
                   name="contentType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-gray-300">📝 Type of Content</FormLabel>
+                      <FormLabel className="text-white">📝 Type of Content</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger className="bg-white/10 border-white/20 text-white focus:ring-2 focus:ring-green-500/40">
@@ -520,7 +520,7 @@ export default function SubmitPost() {
                   name="socialAccountId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>📱 Social Media Account</FormLabel>
+                      <FormLabel className="text-white">📱 Social Media Account</FormLabel>
                       <div className="flex gap-2">
                         <FormControl className="flex-1">
                           <Select onValueChange={(value) => field.onChange(parseInt(value))} disabled={accountsLoading}>
@@ -556,10 +556,10 @@ export default function SubmitPost() {
                                 name="platform"
                                 render={({ field }) => (
                                   <FormItem>
-                                    <FormLabel>Platform</FormLabel>
+                                    <FormLabel className="text-white">Platform</FormLabel>
                                     <FormControl>
                                       <Select onValueChange={field.onChange}>
-                                        <SelectTrigger>
+                                        <SelectTrigger className="bg-white/10 border-white/20 text-white">
                                           <SelectValue placeholder="Select platform" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -582,9 +582,9 @@ export default function SubmitPost() {
                                   name="username"
                                   render={({ field }) => (
                                     <FormItem>
-                                      <FormLabel>Username</FormLabel>
+                                      <FormLabel className="text-white">Username</FormLabel>
                                       <FormControl>
-                                        <Input placeholder="@username" {...field} />
+                                        <Input placeholder="@username" {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -596,9 +596,9 @@ export default function SubmitPost() {
                                   name="displayName"
                                   render={({ field }) => (
                                     <FormItem>
-                                      <FormLabel>Display Name</FormLabel>
+                                      <FormLabel className="text-white">Display Name</FormLabel>
                                       <FormControl>
-                                        <Input placeholder="Your Name" {...field} />
+                                        <Input placeholder="Your Name" {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -611,9 +611,9 @@ export default function SubmitPost() {
                                 name="profileUrl"
                                 render={({ field }) => (
                                   <FormItem>
-                                    <FormLabel>Profile URL</FormLabel>
+                                    <FormLabel className="text-white">Profile URL</FormLabel>
                                     <FormControl>
-                                      <Input placeholder="https://..." {...field} />
+                                      <Input placeholder="https://..." {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
                                     </FormControl>
                                     <FormMessage />
                                   </FormItem>
@@ -634,7 +634,7 @@ export default function SubmitPost() {
                         </DialogContent>
                       </Dialog>
                     </div>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-white/70">
                       {t('selectSocialAccountText')}
                     </p>
                       <FormMessage />
@@ -660,7 +660,7 @@ export default function SubmitPost() {
                   name="photoFile"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>📸 Upload Review Screenshot</FormLabel>
+                      <FormLabel className="text-white">📸 Upload Review Screenshot</FormLabel>
                       <FormControl>
                         <div className="space-y-4">
                           <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
@@ -699,10 +699,10 @@ export default function SubmitPost() {
                               className="cursor-pointer flex flex-col items-center justify-center text-center"
                             >
                               <Upload className="h-12 w-12 text-gray-400 mb-4" />
-                              <p className="text-lg font-semibold text-gray-700 mb-2">
+                              <p className="text-lg font-semibold text-white mb-2">
                                 Click to upload review screenshot
                               </p>
-                              <p className="text-sm text-gray-500">
+                              <p className="text-sm text-white/70">
                                 PNG, JPG up to 5MB
                               </p>
                             </label>
@@ -743,7 +743,7 @@ export default function SubmitPost() {
                           )}
                         </div>
                       </FormControl>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-white/70">
                         Upload a screenshot of your app store/Google Play review for HungryHub
                       </p>
                       <FormMessage />
@@ -756,14 +756,15 @@ export default function SubmitPost() {
                   name="postUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>🔗 Content Link or Platform</FormLabel>
+                      <FormLabel className="text-white">🔗 Content Link or Platform</FormLabel>
                       <FormControl>
                         <Input 
                           placeholder="https://tiktok.com/@yourpost, www.instagram.com/p/yourpost, or 'Apple App Store'" 
-                          {...field} 
+                          {...field}
+                          className="bg-white/10 border-white/20 text-white placeholder-white/50"
                         />
                       </FormControl>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-white/70">
                         Paste the direct link (https://, www.) or enter platform name (e.g., "Apple App Store", "Google Play", "LinkedIn")
                       </p>
                       <FormMessage />
@@ -789,12 +790,13 @@ export default function SubmitPost() {
                       name="tiktokUrl"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>🔗 TikTok Video URL</FormLabel>
+                          <FormLabel className="text-white">🔗 TikTok Video URL</FormLabel>
                           <div className="flex gap-2">
                             <FormControl className="flex-1">
                               <Input 
                                 placeholder="https://www.tiktok.com/@username/video/..." 
-                                {...field} 
+                                {...field}
+                                className="bg-white/10 border-white/20 text-white placeholder-white/50"
                               />
                             </FormControl>
                             <Button
@@ -816,7 +818,7 @@ export default function SubmitPost() {
                               )}
                             </Button>
                           </div>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-white/70">
                             Enter a valid TikTok URL to extract the audio as a WAV file for transcription
                           </p>
                           <FormMessage />
@@ -1004,7 +1006,7 @@ export default function SubmitPost() {
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                          <FormLabel className="text-sm text-gray-300">I tagged @HungryHub in my post</FormLabel>
+                          <FormLabel className="text-sm text-white">I tagged @HungryHub in my post</FormLabel>
                         </div>
                       </FormItem>
                     )}
