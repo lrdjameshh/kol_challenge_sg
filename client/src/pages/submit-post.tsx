@@ -875,7 +875,8 @@ export default function SubmitPost() {
                 </div>
               )}
 
-              <div className="space-y-3">
+{/* Challenge Type Section - Commented Out */}
+              {/* <div className="space-y-3">
                 <Label className="text-sm font-medium text-gray-700">🎯 Challenge Type</Label>
                 <RadioGroup 
                   value={challengeType} 
@@ -914,7 +915,7 @@ export default function SubmitPost() {
                         )}
                       />
                       {/* Restaurant Name Field for Challenge ID 4 */}
-                      {form.watch("challengeId") === 4 && (
+                      {/* {form.watch("challengeId") === 4 && (
                         <div className="mt-4">
                           <FormField
                             control={form.control}
@@ -957,8 +958,8 @@ export default function SubmitPost() {
                             )}
                           />
                         </div>
-                      )}
-                    </div>
+                      )} */}
+                    {/* </div>
                   )}
                   
                   <div className="flex items-center space-x-2">
@@ -986,7 +987,7 @@ export default function SubmitPost() {
                     </div>
                   )}
                 </RadioGroup>
-              </div>
+              </div> */}
 
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                 <h4 className="font-semibold text-white mb-3">✅ Confirmation Checklist</h4>
