@@ -455,7 +455,7 @@ export default function SubmitPost() {
             </div>
 
             {/* Submission Form */}
-            <div className="bg-white/55 backdrop-blur-sm rounded-2xl border border-white/10 p-8 shadow-2xl">
+            <div className="bg-black/25 backdrop-blur-sm rounded-2xl border border-white/30 p-8 shadow-2xl">
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-3">
                   <span className="text-2xl">📱</span>
