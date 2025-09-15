@@ -68,7 +68,7 @@ export default function Home() {
                 <h1 className="text-5xl md:text-7xl font-bold mb-6">
                   <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Thailand</span>
                   <br />
-                  <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Challenge 2024</span>
+                  <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Challenge 2025</span>
                 </h1>
                 
                 <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
@@ -132,10 +132,10 @@ export default function Home() {
               <div className="max-w-2xl mx-auto mb-12">
                 <div className="p-6 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-500 border border-orange-400/40 shadow-2xl hover:shadow-3xl transition-all duration-500">
                   <h3 className="text-xl font-bold text-black mb-2">
-                    🏆 Grand Prize Worth $1,00 SGD
+                    🏆 Grand Prize Worth $1,800 SGD
                   </h3>
                   <p className="text-black/90">
-                    Luxury accommodation • Flights included • Food tours • Cultural experiences
+                    Luxury accommodation, Flights included and Cultural experiences for 2 people
                   </p>
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function Home() {
               {/* Competition Status */}
               <div className="flex items-center justify-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-sm font-medium text-green-400">Challenge Live Now</span>
+                <span className="text-sm font-medium text-green-400">Challenge Live </span>
               </div>
             </div>
           </div>
