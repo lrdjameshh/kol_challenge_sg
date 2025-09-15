@@ -105,7 +105,7 @@ export default function Leaderboard() {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          🏆 Individual Leaderboard
+          🏆 Leaderboard
         </h1>
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <p className="text-red-800 font-medium">
@@ -120,7 +120,7 @@ export default function Leaderboard() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-yellow-500" />
-Individual Rankings & Prize Winners
+Rankings & Prize Winners
             </CardTitle>
           </CardHeader>
           <CardContent>
