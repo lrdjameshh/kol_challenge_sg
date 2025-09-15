@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Calendar, Camera, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
 export default function Home() {
   const { data: users } = useQuery({
@@ -10,11 +11,17 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-900 relative overflow-hidden">
-      {/* Animated Background */}
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Background Image with Dark Overlay */}
       <div className="absolute inset-0">
-        {/* Gradient Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black"></div>
+        {/* Background Image */}
+        <img 
+          src={backgroundImage} 
+          alt="Thailand temples and Singapore skyline" 
+          className="w-full h-full object-cover"
+        />
+        {/* Dark Filter Overlay */}
+        <div className="absolute inset-0 bg-black/70"></div>
         
         {/* Floating Orbs */}
         <div className="absolute top-20 left-20 w-32 h-32 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
