@@ -132,7 +132,7 @@ export default function Home() {
               <div className="max-w-2xl mx-auto mb-12">
                 <div className="p-6 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-500 border border-orange-400/40 shadow-2xl hover:shadow-3xl transition-all duration-500">
                   <h3 className="text-xl font-bold text-black mb-2">
-                    🏆 Grand Prize Worth $1,000 SGD
+                    🏆 Grand Prize Worth $1,00 SGD
                   </h3>
                   <p className="text-black/90">
                     Luxury accommodation • Flights included • Food tours • Cultural experiences

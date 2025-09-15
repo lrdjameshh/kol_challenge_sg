@@ -19,7 +19,8 @@ import { queryClient } from "@/lib/queryClient";
 import { Challenge, Post, SocialAccount, Department, extractAudioSchema } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Plus, CheckCircle, Upload, Search, Clock, Download, Music, AlertCircle } from "lucide-react";
+import { Plus, Download, Music, AlertCircle } from "lucide-react";
+import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
@@ -103,15 +104,6 @@ export default function SubmitPost() {
   const { t } = useLanguage();
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
-  const [showSubmissionGuide, setShowSubmissionGuide] = useState(() => {
-    // Always show for Guillaume's account (for testing)
-    if (user?.email === 'guillaume@hungryhub.com') {
-      return true;
-    }
-    // Show guide on first visit - check localStorage
-    return !localStorage.getItem('hungryhub-submission-guide-seen');
-  });
-  const [currentStep, setCurrentStep] = useState(1);
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
   const [audioExtractionData, setAudioExtractionData] = useState<{
@@ -120,7 +112,6 @@ export default function SubmitPost() {
     extractionId: number;
   } | null>(null);
   const [isExtractingAudio, setIsExtractingAudio] = useState(false);
-  const totalSteps = 4;
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
@@ -403,28 +394,6 @@ export default function SubmitPost() {
     submitPostMutation.mutate(data);
   };
 
-  const handleGuideClose = () => {
-    // Don't save to localStorage for Guillaume's account (for testing)
-    if (user?.email !== 'guillaume@hungryhub.com') {
-      localStorage.setItem('hungryhub-submission-guide-seen', 'true');
-    }
-    setShowSubmissionGuide(false);
-    setCurrentStep(1);
-  };
-
-  const handleNextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1);
-    } else {
-      handleGuideClose();
-    }
-  };
-
-  const handlePrevStep = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1);
-    }
-  };
 
   if (challengesLoading || postsLoading) {
     return (
@@ -458,128 +427,53 @@ export default function SubmitPost() {
 
   return (
     <>
-      {/* Submission Guide Dialog */}
-      <Dialog open={showSubmissionGuide} onOpenChange={handleGuideClose}>
-        <DialogContent className="sm:max-w-[700px] p-0" aria-describedby="submission-guide-description">
-          <div className="bg-gradient-to-br from-orange-50 via-white to-orange-50 rounded-lg">
-            <DialogHeader className="p-6 pb-4 border-b border-orange-100">
-              <DialogTitle className="text-2xl font-bold text-center text-orange-900 flex items-center justify-center gap-2">
-                {currentStep === 1 && <Search className="h-6 w-6 text-orange-600" />}
-                {currentStep === 2 && <Upload className="h-6 w-6 text-green-600" />}
-                {currentStep === 3 && <CheckCircle className="h-6 w-6 text-blue-600" />}
-                {currentStep === 4 && <Clock className="h-6 w-6 text-purple-600" />}
-                {t(`step${currentStep}Title`)}
-              </DialogTitle>
-              <div id="submission-guide-description" className="text-center mt-3">
-                <span className="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                  {t('stepXOfY').replace('{current}', currentStep.toString()).replace('{total}', totalSteps.toString())}
-                </span>
-              </div>
-            </DialogHeader>
-            
-            <div className="px-6 py-6">
-              {/* Current Step Content */}
-              <div className="min-h-[300px] flex flex-col">
-                <div className="flex-1">
-                  <div className="text-center mb-6">
-                    <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 ${
-                      currentStep === 1 ? 'bg-orange-100' :
-                      currentStep === 2 ? 'bg-green-100' :
-                      currentStep === 3 ? 'bg-blue-100' : 'bg-purple-100'
-                    }`}>
-                      {currentStep === 1 && <Search className="h-8 w-8 text-orange-600" />}
-                      {currentStep === 2 && <Upload className="h-8 w-8 text-green-600" />}
-                      {currentStep === 3 && <CheckCircle className="h-8 w-8 text-blue-600" />}
-                      {currentStep === 4 && <Clock className="h-8 w-8 text-purple-600" />}
-                    </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">
-                      {t(`step${currentStep}Title`)}
-                    </h3>
-                    <p className="text-gray-600 text-base leading-relaxed mb-4">
-                      {t(`step${currentStep}Desc`)}
-                    </p>
-                  </div>
-                  
-                  {/* Detailed explanation */}
-                  <div className="bg-white rounded-lg border border-gray-200 p-4">
-                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                      <span className="text-lg">💡</span>
-                      {t('language') === 'en' ? 'Pro Tips' : 'เคล็ดลับโปร'}
-                    </h4>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {t(`step${currentStep}DetailedDesc`)}
-                    </p>
-                  </div>
-                </div>
-                
-                {/* Progress dots */}
-                <div className="flex justify-center gap-2 mt-6 mb-4">
-                  {[1, 2, 3, 4].map((step) => (
-                    <div
-                      key={step}
-                      className={`w-3 h-3 rounded-full transition-colors ${
-                        step === currentStep 
-                          ? 'bg-orange-600' 
-                          : step < currentStep 
-                            ? 'bg-green-500' 
-                            : 'bg-gray-300'
-                      }`}
-                    />
-                  ))}
-                </div>
-                
-                {/* Navigation buttons */}
-                <div className="flex justify-between items-center">
-                  <Button 
-                    onClick={handlePrevStep}
-                    variant="outline"
-                    disabled={currentStep === 1}
-                    className={`px-6 ${currentStep === 1 ? 'invisible' : ''}`}
-                  >
-                    {t('back')}
-                  </Button>
-                  
-                  <Button 
-                    onClick={handleNextStep}
-                    className={`px-6 ${
-                      currentStep === totalSteps 
-                        ? 'bg-green-600 hover:bg-green-700' 
-                        : 'bg-orange-600 hover:bg-orange-700'
-                    } text-white rounded-full font-semibold`}
-                  >
-                    {currentStep === totalSteps ? t('gotIt') : t('next')}
-                  </Button>
-                </div>
+      {/* Hero Background Section */}
+      <div className="relative min-h-screen overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src={backgroundImage} 
+            alt="Thailand temples and Singapore skyline" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-black/60 to-black/80" />
+          
+          {/* Floating Background Orbs */}
+          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-orange-500/20 rounded-full blur-xl animate-pulse" />
+          <div className="absolute bottom-1/3 right-1/4 w-40 h-40 bg-green-500/20 rounded-full blur-xl animate-pulse" />
+          <div className="absolute top-1/2 right-1/3 w-24 h-24 bg-blue-500/20 rounded-full blur-xl animate-pulse" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 container mx-auto px-4 py-20">
+          <div className="max-w-4xl mx-auto">
+            {/* Hero Header */}
+            <div className="text-center mb-12">
+              <h1 className="text-5xl md:text-6xl font-bold mb-6">
+                <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Submit</span>
+                <br />
+                <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Your Content</span>
+              </h1>
+              <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                Share your culinary adventures and compete for amazing prizes
+              </p>
+              
+              {/* Competition Badge */}
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/20 to-yellow-500/20 backdrop-blur-sm border border-orange-400/30 rounded-full px-6 py-3">
+                <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="text-green-400 font-medium">Individual Competition Live</span>
               </div>
             </div>
-          </div>
-        </DialogContent>
-      </Dialog>
 
-      {/* Main Content */}
-      <div className="animate-fade-in max-w-2xl mx-auto">
-      <div className="mb-8">
-        <h2 className="text-4xl font-bold text-hungryhub-dark mb-2 animate-bounce">🚀 {t('submitYourContent')}</h2>
-        <p className="text-lg text-gray-600">{t('shareYourExperience')}</p>
-        <div className="mt-4 p-6 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl border-2 border-yellow-300 shadow-lg">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="text-3xl animate-pulse">🔥</span>
-            <h3 className="text-xl font-bold text-orange-800">{t('teamCompetitionMode')}</h3>
-          </div>
-          <p className="text-orange-700 font-medium">
-            Every post you submit earns points for your team in the "Beyond the Buffet" competition!
-          </p>
-        </div>
-      </div>
-
-      <Card className="shadow-xl border-2 border-hungryhub-red">
-        <CardHeader className="bg-gradient-to-r from-hungryhub-red to-red-600 text-white rounded-t-lg">
-          <CardTitle className="text-xl flex items-center gap-3">
-            <span className="text-2xl">📱</span>
-{t('contentSubmissionPortal')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+            {/* Submission Form */}
+            <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-8 shadow-2xl">
+              <div className="mb-8">
+                <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-3">
+                  <span className="text-2xl">📱</span>
+                  Content Submission Portal
+                </h2>
+                <p className="text-gray-400">Fill out the form below to submit your content</p>
+              </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -588,13 +482,13 @@ export default function SubmitPost() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>👤 {t('yourName')}</FormLabel>
+                      <FormLabel className="text-gray-300">👤 {t('yourName')}</FormLabel>
                       <FormControl>
                         <Input 
                           {...field} 
                           readOnly 
                           disabled
-                          className="bg-gray-50 cursor-not-allowed"
+                          className="bg-white/10 border-white/20 text-gray-300 cursor-not-allowed placeholder-gray-500"
                           placeholder="Your name will be auto-filled" 
                         />
                       </FormControl>
@@ -608,10 +502,10 @@ export default function SubmitPost() {
                   name="contentType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>📝 Type of Content</FormLabel>
+                      <FormLabel className="text-gray-300">📝 Type of Content</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="bg-white/10 border-white/20 text-white focus:ring-2 focus:ring-green-500/40">
                             <SelectValue placeholder="Select content type" />
                           </SelectTrigger>
                         </FormControl>
@@ -1156,8 +1050,8 @@ export default function SubmitPost() {
                 </RadioGroup>
               </div>
 
-              <div className="bg-hungryhub-beige rounded-lg p-4">
-                <h4 className="font-semibold text-hungryhub-dark mb-3">✅ Confirmation Checklist</h4>
+              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                <h4 className="font-semibold text-white mb-3">✅ Confirmation Checklist</h4>
                 <div className="space-y-2">
                   <FormField
                     control={form.control}
@@ -1171,7 +1065,7 @@ export default function SubmitPost() {
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                          <FormLabel className="text-sm">I tagged @HungryHub in my post</FormLabel>
+                          <FormLabel className="text-sm text-gray-300">I tagged @HungryHub in my post</FormLabel>
                         </div>
                       </FormItem>
                     )}
@@ -1182,7 +1076,7 @@ export default function SubmitPost() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-gradient-to-r from-hungryhub-red to-red-600 text-white hover:from-red-600 hover:to-red-700 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300"
+                className="w-full bg-gradient-to-r from-green-600 to-blue-600 text-white hover:from-green-700 hover:to-blue-700 py-4 text-lg font-bold shadow-lg transform hover:scale-105 transition-all duration-300"
                 disabled={submitPostMutation.isPending}
               >
                 {submitPostMutation.isPending ? (
@@ -1198,25 +1092,23 @@ export default function SubmitPost() {
               </Button>
             </form>
           </Form>
-        </CardContent>
-      </Card>
+            </div>
 
-      {/* Recent Submissions */}
-      <Card className="shadow-lg mt-8">
-        <CardHeader>
-          <CardTitle>📋 Recent Submissions</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
+            {/* Recent Submissions */}
+            <div className="mt-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-6">
+              <div className="mb-4">
+                <h3 className="text-white text-xl font-semibold">📋 Recent Submissions</h3>
+              </div>
+              <div className="space-y-4">
             {recentPosts?.slice(0, 3).map((post) => (
               <div 
                 key={post.id}
                 className={`flex items-center justify-between p-4 rounded-lg border ${
                   post.status === 'approved' || post.status === 'validated'
-                    ? 'bg-green-50 border-green-200' 
+                    ? 'bg-green-500/10 border-green-400/30 text-white' 
                     : post.status === 'rejected'
-                    ? 'bg-red-50 border-red-200'
-                    : 'bg-yellow-50 border-yellow-200'
+                    ? 'bg-red-500/10 border-red-400/30 text-white'
+                    : 'bg-yellow-500/10 border-yellow-400/30 text-white'
                 }`}
               >
                 <div className="flex items-center">
@@ -1225,8 +1117,8 @@ export default function SubmitPost() {
                      post.status === 'rejected' ? '❌' : '⏳'}
                   </span>
                   <div>
-                    <p className="font-semibold">{post.challengeName}</p>
-                    <p className="text-sm text-gray-600">
+                    <p className="font-semibold text-white">{post.challengeName}</p>
+                    <p className="text-sm text-gray-300">
                       {post.platform === 'tiktok' ? 'TikTok' : 
                        post.platform === 'instagram' ? 'Instagram' :
                        post.platform === 'lemon8' ? 'Lemon8' :
@@ -1239,22 +1131,23 @@ export default function SubmitPost() {
                 </div>
                 <div className="text-right">
                   <p className={`font-semibold ${
-                    post.status === 'approved' || post.status === 'validated' ? 'text-green-600' : 
-                    post.status === 'rejected' ? 'text-red-600' : 'text-yellow-600'
+                    post.status === 'approved' || post.status === 'validated' ? 'text-green-400' : 
+                    post.status === 'rejected' ? 'text-red-400' : 'text-yellow-400'
                   }`}>
                     {post.status === 'approved' || post.status === 'validated' ? 'Approved' : 
                      post.status === 'rejected' ? 'Rejected' : 'Pending'}
                   </p>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-gray-300">
                     {post.status === 'approved' || post.status === 'validated' ? `${post.points} points earned` : 
                      post.status === 'rejected' ? 'Not eligible for points' : 'Under review'}
                   </p>
                 </div>
               </div>
             ))}
+              </div>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
       </div>
     </>
   );
