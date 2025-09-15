@@ -456,7 +456,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           createdAt: posts.createdAt,
           customDescription: posts.customDescription,
           userName: users.fullName,
-          userDepartment: users.department,
+
           socialAccountUsername: socialAccounts.username,
           socialAccountDisplayName: socialAccounts.displayName,
         })
@@ -499,7 +499,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           createdAt: posts.createdAt,
           customDescription: posts.customDescription,
           userName: users.fullName,
-          userDepartment: users.department,
+
           socialAccountUsername: socialAccounts.username,
           socialAccountDisplayName: socialAccounts.displayName,
         })
@@ -588,8 +588,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
               username: "reviewshh",
               displayName: "HungryHub Review Platform",
               profileUrl: "https://reviewshh.com",
-              teamId: 1,
-              teamName: "Marketing team",
               createdForCampaign: false,
               isActive: true,
             })
@@ -610,7 +608,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         if (existingPost.length > 0) {
           const postUser = await db
-            .select({ userName: users.fullName, department: users.department })
+            .select({ userName: users.fullName })
             .from(users)
             .where(eq(users.id, existingPost[0].userId))
             .limit(1);
@@ -621,7 +619,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
               platform: existingPost[0].platform,
               challengeName: existingPost[0].challengeName,
               userName: postUser[0]?.userName || "Unknown",
-              department: postUser[0]?.department || "Unknown",
               submittedAt: existingPost[0].createdAt
             }
           });
@@ -882,24 +879,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .where(sql`${posts.challengeId} = ${challengeId} AND ${posts.status} = 'approved'`)
         .orderBy(desc(posts.points));
 
-      // Calculate leaderboard by department for this challenge (only approved posts)
-      const departmentStats = await db
-        .select({
-          department: users.department,
-          totalPosts: count(posts.id),
-          totalPoints: sum(posts.points),
-          totalViews: sum(posts.views)
-        })
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${posts.challengeId} = ${challengeId} AND ${users.department} IS NOT NULL AND ${posts.status} = 'approved'`)
-        .groupBy(users.department)
-        .orderBy(desc(sum(posts.points)));
-
       res.json({
         challengeId,
-        posts: challengePosts,
-        leaderboard: departmentStats
+        posts: challengePosts
       });
     } catch (error) {
       console.error("Error fetching challenge leaderboard:", error);
@@ -1267,23 +1249,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/social-accounts/team/:teamName", async (req, res) => {
-    try {
-      const { and } = await import("drizzle-orm");
-      const teamName = req.params.teamName;
-      const accounts = await db
-        .select()
-        .from(socialAccounts)
-        .where(and(
-          eq(socialAccounts.teamName, teamName),
-          eq(socialAccounts.isActive, true)
-        ));
-      res.json(accounts);
-    } catch (error) {
-      console.error("Error fetching team social accounts:", error);
-      res.status(500).json({ message: "Failed to fetch team social accounts" });
-    }
-  });
 
   app.post("/api/social-accounts", async (req, res) => {
     try {
@@ -1302,7 +1267,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           duplicateAccount: {
             platform: existingAccount[0].platform,
             displayName: existingAccount[0].displayName,
-            teamName: existingAccount[0].teamName
           }
         });
         return;
