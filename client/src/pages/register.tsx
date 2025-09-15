@@ -5,10 +5,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { registerUserSchema, type RegisterUser, type Department } from "@shared/schema";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { registerUserSchema, type RegisterUser } from "@shared/schema";
+import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -23,7 +22,6 @@ interface RegisterResponse {
     fullName: string;
     nickname: string;
     photo: string | null;
-    department: string | null;
   };
 }
 
@@ -33,10 +31,6 @@ export default function Register() {
   const [isLoading, setIsLoading] = useState(false);
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
 
-  // Fetch departments from database
-  const { data: departments, isLoading: departmentsLoading } = useQuery<Department[]>({
-    queryKey: ["/api/departments"],
-  });
 
   const form = useForm<RegisterUser>({
     resolver: zodResolver(registerUserSchema),
@@ -46,7 +40,6 @@ export default function Register() {
       fullName: "",
       nickname: "",
       photo: "",
-      department: "",
     },
   });
 
@@ -192,36 +185,6 @@ export default function Register() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="department"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('team')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your team" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {departmentsLoading ? (
-                          <SelectItem value="loading" disabled>Loading teams...</SelectItem>
-                        ) : departments && departments.length > 0 ? (
-                          departments.map((department) => (
-                            <SelectItem key={department.id} value={department.name}>
-                              {department.name}
-                            </SelectItem>
-                          ))
-                        ) : (
-                          <SelectItem value="no-teams" disabled>No teams available</SelectItem>
-                        )}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
               <FormField
                 control={form.control}
