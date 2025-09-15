@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link } from "lucide-react";
-import { Department, Post } from "@shared/schema";
+import { Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
 

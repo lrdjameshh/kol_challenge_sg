@@ -16,16 +16,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
-import { Challenge, Post, SocialAccount, Department, extractAudioSchema } from "@shared/schema";
+import { Challenge, Post, SocialAccount, extractAudioSchema } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Plus, Download, Music, AlertCircle } from "lucide-react";
+import { Plus, Download, Music, AlertCircle, Upload, CheckCircle, Clock } from "lucide-react";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
   name: z.string().min(1, "Name is required"),
-  department: z.string().min(1, "Department is required"),
   contentType: z.enum(["video", "photo", "blog", "post", "review"], {
     required_error: "Please select a content type",
   }),
@@ -93,8 +92,6 @@ const socialAccountSchema = z.object({
   username: z.string().min(1, "Username is required"),
   displayName: z.string().min(1, "Display name is required"),
   profileUrl: z.string().url("Please enter a valid profile URL"),
-  teamId: z.number(),
-  teamName: z.string(),
   createdForCampaign: z.boolean(),
 });
 
