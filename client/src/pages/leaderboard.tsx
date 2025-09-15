@@ -105,14 +105,15 @@ export default function Leaderboard() {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          🏆 Leaderboard
+          🏆 Winner Takes All
         </h1>
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <p className="text-red-800 font-medium">
-            • October 1 - October 31, 2025 •
+            Track the competition as influencers battle for the ultimate Thailand getaway. Rankings update twice a day based on total video views.
           </p>
         </div>
       </div>
+
 
       {/* Individual Leaderboard */}
       <div className="mb-12">
