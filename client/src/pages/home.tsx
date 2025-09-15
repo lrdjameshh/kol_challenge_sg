@@ -1,300 +1,183 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Calendar, Trophy, Target, Users, TrendingUp, Clock, FileText, HelpCircle } from "lucide-react";
+import { Trophy, Calendar, Camera, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useLanguage } from "@/contexts/LanguageContext";
-import heroImage from "@assets/HungryHub image Hero_1753672549976.jpg";
 
 export default function Home() {
-  const { t } = useLanguage();
   const { data: users } = useQuery({
     queryKey: ["/api/users"],
   });
 
-
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroImage} 
-            alt="Delicious food spread" 
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
-        </div>
+    <div className="min-h-screen bg-gray-900 relative overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0">
+        {/* Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-black"></div>
         
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-          <Badge className="mb-6 text-sm px-4 py-2 bg-orange-500/20 text-orange-300 border-orange-500/30">
-            🏆 LIVE COMPETITION • Singapore's Biggest KOL Challenge
-          </Badge>
+        {/* Floating Orbs */}
+        <div className="absolute top-20 left-20 w-32 h-32 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-40 right-32 w-24 h-24 bg-orange-500/30 rounded-full blur-2xl animate-pulse delay-1000"></div>
+        <div className="absolute bottom-32 left-40 w-40 h-40 bg-yellow-500/15 rounded-full blur-3xl animate-pulse delay-2000"></div>
+        <div className="absolute bottom-20 right-20 w-28 h-28 bg-red-500/20 rounded-full blur-2xl animate-pulse delay-500"></div>
+        <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1500"></div>
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-10 w-full">
+        {/* Header Section */}
+        <div className="text-center pt-16 pb-8">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-lg">H</span>
+            </div>
+            <div>
+              <h2 className="text-white text-xl font-semibold">HungryHub Singapore</h2>
+              <p className="text-gray-400 text-sm">Presents</p>
+            </div>
+          </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Win a Trip to
-            <span className="block text-3xl md:text-4xl text-orange-400 mt-2">
-              Thailand
-            </span>
+          <Badge className="bg-green-600/20 text-green-400 border-green-500/30 px-4 py-2 text-sm">
+            🎯 Invite Only Challenge
+          </Badge>
+        </div>
+
+        {/* Main Title */}
+        <div className="text-center px-4 mb-12">
+          <h1 className="text-6xl md:text-8xl font-bold mb-4">
+            <span className="text-orange-400">Thailand</span>
+            <br />
+            <span className="text-green-400">Challenge 2024</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Singapore's top food influencers compete for the ultimate prize: an all-expenses-paid luxury trip to Thailand with flights, 5-star hotels, and exclusive experiences.
+          <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+            Singapore's top food influencers compete for the ultimate prize: a{" "}
+            <span className="text-yellow-400 font-semibold">fully paid 5-day trip to Thailand</span>
           </p>
+        </div>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 px-4 mb-12 max-w-6xl mx-auto">
+          <div className="text-center">
+            <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Trophy className="h-8 w-8 text-green-400" />
+            </div>
+            <div className="text-4xl font-bold text-white mb-2">1</div>
+            <div className="text-gray-400 text-sm">Winner</div>
+          </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 bg-white/10 border-white/30 text-white hover:bg-white/20">
-              <Link href="/leaderboard">{t('checkLeaderboard')}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Campaign Overview */}
-      <section className="py-20 px-6 bg-gradient-to-br from-orange-50 to-red-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🏆 Grand Prize Details</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Complete luxury package worth $1,500 by HungryHub
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-orange-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition-all duration-300">
-                  <Trophy className="h-6 w-6 text-orange-600" />
-                </div>
-                <CardTitle className="text-2xl">Premium Destination</CardTitle>
-                <CardDescription>Luxury Resorts</CardDescription>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-600">5-star luxury resorts in Bangkok & Phuket</p>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-red-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition-all duration-300">
-                  <Calendar className="h-6 w-6 text-red-600" />
-                </div>
-                <CardTitle className="text-2xl">7 Days All-Inclusive</CardTitle>
-                <CardDescription>Complete Package</CardDescription>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-600">Flights, hotels, meals & exclusive experiences</p>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-green-300">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-all duration-300">
-                  <Target className="h-6 w-6 text-green-600" />
-                </div>
-                <CardTitle className="text-2xl">Worth $1,500</CardTitle>
-                <CardDescription>Total Package Value</CardDescription>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-600">Complete luxury package by HungryHub</p>
-              </CardContent>
-            </Card>
-
-
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <HelpCircle className="h-6 w-6 text-blue-600" />
+          <div className="text-center">
+            <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Calendar className="h-8 w-8 text-orange-400" />
             </div>
-            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">{t('frequentlyAskedQuestions')}</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              {t('faqDescription')}
-            </p>
+            <div className="text-4xl font-bold text-white mb-2">5</div>
+            <div className="text-gray-400 text-sm">Days in Thailand</div>
           </div>
-
-          <Card className="shadow-lg border-2 border-blue-200">
-            <CardContent className="p-6">
-              <Accordion type="single" collapsible className="w-full">
-                <AccordionItem value="item-1">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion1')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer1')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-2">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion2')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer2')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-3">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion3')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer3')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-4">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion4')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer4')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-5">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion5')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer5')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-6">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion6')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer6')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-7">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion7')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer7')}
-                  </AccordionContent>
-                </AccordionItem>
-
-                <AccordionItem value="item-8">
-                  <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
-                    {t('faqQuestion8')}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-gray-700 leading-relaxed">
-                    {t('faqAnswer8')}
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </CardContent>
-          </Card>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Camera className="h-8 w-8 text-red-400" />
+            </div>
+            <div className="text-4xl font-bold text-white mb-2">∞</div>
+            <div className="text-gray-400 text-sm">Content Creation</div>
+          </div>
+          
+          <div className="text-center">
+            <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <MapPin className="h-8 w-8 text-blue-400" />
+            </div>
+            <div className="text-4xl font-bold text-white mb-2">■</div>
+            <div className="text-gray-400 text-sm">Amazing Thailand</div>
+          </div>
         </div>
-      </section>
 
-      {/* Campaign Timeline & Participation Details */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Campaign Timeline */}
-            <Card className="shadow-lg border-2 border-orange-200">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
-                    <Calendar className="h-5 w-5 text-orange-600" />
-                  </div>
-                  <CardTitle className="text-xl text-hungryhub-dark">Campaign Timeline</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Duration</span>
-                  <span className="text-hungryhub-dark font-semibold">7 Weeks</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Start Date</span>
-                  <span className="text-hungryhub-dark font-semibold">August 1, 2025</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Challenge Schedule</span>
-                  <span className="text-hungryhub-dark font-semibold">Wednesday to Wednesday</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Challenge Release</span>
-                  <span className="text-hungryhub-dark font-semibold">Wednesdays at Midnight</span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">End Date</span>
-                  <span className="text-hungryhub-dark font-semibold">September 15, 2025</span>
-                </div>
-                <div className="flex justify-between items-center py-3">
-                  <span className="text-gray-600 font-medium">Challenges per Week</span>
-                  <span className="text-hungryhub-dark font-semibold">2</span>
-                </div>
-              </CardContent>
-            </Card>
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4 mb-16">
+          <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold">
+            <Link href="/leaderboard">
+              🏆 View Leaderboard
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-4 text-lg">
+            <Link href="/terms">
+              📋 Challenge Rules
+            </Link>
+          </Button>
+        </div>
 
-            {/* Participation Details */}
-            <Card className="shadow-lg border-2 border-green-200">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
-                    <Users className="h-5 w-5 text-green-600" />
-                  </div>
-                  <CardTitle className="text-xl text-hungryhub-dark">Participation Details</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Expected Participants</span>
-                  <span className="text-hungryhub-dark font-semibold">
-                    {Array.isArray(users) ? users.length : 50}+ Employees
-                  </span>
-                </div>
-                <div className="flex justify-between items-center py-3 border-b border-gray-100">
-                  <span className="text-gray-600 font-medium">Platforms</span>
-                  <span className="text-hungryhub-dark font-semibold">5+ Social Media</span>
-                </div>
-                <div className="flex justify-between items-center py-3">
-                  <span className="text-gray-600 font-medium">Submission Format</span>
-                  <span className="text-hungryhub-dark font-semibold">Photo, Videos, Blog</span>
-                </div>
-              </CardContent>
-            </Card>
+        {/* Grand Prize Section */}
+        <div className="px-4 pb-20">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-3xl p-8 text-center text-black">
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <Trophy className="h-6 w-6" />
+                <h3 className="text-2xl font-bold">Grand Prize Worth $3,000 SGD</h3>
+              </div>
+              <p className="text-lg font-medium">
+                Luxury accommodation • Flights included • Food tours • Cultural experiences
+              </p>
+            </div>
           </div>
+        </div>
 
-          {/* Quick Stats Banner */}
-          <div className="mt-8 bg-gradient-to-r from-hungryhub-red to-orange-500 rounded-xl p-6 text-white">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div>
-                <div className="text-2xl font-bold">{Array.isArray(users) ? users.length : 11}</div>
-                <div className="text-sm opacity-90">Active Participants</div>
+        {/* Additional Info Section */}
+        <div className="px-4 pb-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-8 text-center">
+              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Trophy className="h-6 w-6 text-green-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-3">Premium Experience</h3>
+                <p className="text-gray-400">5-star luxury resorts in Bangkok & Phuket with exclusive access</p>
               </div>
-              <div>
-                <div className="text-2xl font-bold">∞</div>
-                <div className="text-sm opacity-90">Individual Competition</div>
+              
+              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Calendar className="h-6 w-6 text-orange-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-3">All-Inclusive Package</h3>
+                <p className="text-gray-400">Flights, hotels, meals & exclusive culinary experiences included</p>
               </div>
-              <div>
-                <div className="text-2xl font-bold">24/7</div>
-                <div className="text-sm opacity-90">Ongoing Posts</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold">45</div>
-                <div className="text-sm opacity-90">Days Remaining</div>
+              
+              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+                <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="h-6 w-6 text-blue-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-3">Worth $3,000</h3>
+                <p className="text-gray-400">Complete luxury package by HungryHub Singapore</p>
               </div>
             </div>
           </div>
         </div>
-      </section>
 
+        {/* Participant Stats */}
+        <div className="px-4 pb-16">
+          <div className="max-w-4xl mx-auto bg-gradient-to-r from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-700">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              <div>
+                <div className="text-3xl font-bold text-green-400 mb-2">
+                  {Array.isArray(users) ? users.length : 15}
+                </div>
+                <div className="text-gray-400 text-sm">Active Participants</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-orange-400 mb-2">∞</div>
+                <div className="text-gray-400 text-sm">Individual Competition</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">24/7</div>
+                <div className="text-gray-400 text-sm">Ongoing Posts</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-red-400 mb-2">31</div>
+                <div className="text-gray-400 text-sm">Days Remaining</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

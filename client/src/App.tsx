@@ -62,7 +62,7 @@ function Router() {
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 w-full">
                 <Home />
               </main>
               <Footer />
@@ -76,7 +76,7 @@ function Router() {
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
                 <Leaderboard />
               </main>
               <Footer />
@@ -90,7 +90,7 @@ function Router() {
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
                 <SubmitPost />
               </main>
               <Footer />
@@ -104,7 +104,7 @@ function Router() {
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
                 <SubmitPost />
               </main>
               <Footer />
@@ -128,7 +128,7 @@ function Router() {
           <ProtectedRoute>
             <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
                 <AdminGuard>
                   <AdminDatabase />
                 </AdminGuard>
