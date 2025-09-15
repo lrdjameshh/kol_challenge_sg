@@ -19,7 +19,9 @@ import Login from "@/pages/login";
 import Register from "@/pages/register";
 import VideoPosts from "@/pages/video-posts";
 import Profile from "@/pages/profile";
+import Terms from "@/pages/terms";
 import Header from "@/components/header";
+import Footer from "@/components/footer";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
@@ -52,16 +54,18 @@ function Router() {
       {/* Auth routes - no protection needed */}
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      <Route path="/terms" component={Terms} />
       
       {/* Protected routes */}
       <Route path="/">
         {() => (
           <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
+            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <Home />
               </main>
+              <Footer />
             </div>
           </ProtectedRoute>
         )}
@@ -70,11 +74,12 @@ function Router() {
       <Route path="/leaderboard">
         {() => (
           <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
+            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <Leaderboard />
               </main>
+              <Footer />
             </div>
           </ProtectedRoute>
         )}
@@ -83,11 +88,12 @@ function Router() {
       <Route path="/submit">
         {() => (
           <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
+            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <SubmitPost />
               </main>
+              <Footer />
             </div>
           </ProtectedRoute>
         )}
@@ -96,11 +102,12 @@ function Router() {
       <Route path="/submit-post">
         {() => (
           <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
+            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <SubmitPost />
               </main>
+              <Footer />
             </div>
           </ProtectedRoute>
         )}
@@ -119,13 +126,14 @@ function Router() {
       <Route path="/admin">
         {() => (
           <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige">
+            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
               <Header />
-              <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <AdminGuard>
                   <AdminDatabase />
                 </AdminGuard>
               </main>
+              <Footer />
             </div>
           </ProtectedRoute>
         )}
