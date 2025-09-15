@@ -10,8 +10,8 @@ import { Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-interface TeamDetails {
-  teamName: string;
+interface UserDetails {
+  userName: string;
   posts: Array<{
     id: number;
     challengeName: string;
@@ -34,25 +34,24 @@ interface TeamDetails {
   };
 }
 
-interface TeamLeaderboard {
-  teamName: string;
+interface UserLeaderboard {
+  userName: string;
   totalPosts: number;
   totalPoints: number;
   totalViews: number;
-  memberCount: number;
 }
 
 export default function Leaderboard() {
   const { t } = useLanguage();
-  const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
+  const [selectedUser, setSelectedUser] = useState<string | null>(null);
 
-  const { data: teamLeaderboard, isLoading: teamLoading } = useQuery<TeamLeaderboard[]>({
-    queryKey: ["/api/leaderboard/team"],
+  const { data: userLeaderboard, isLoading: userLoading } = useQuery<UserLeaderboard[]>({
+    queryKey: ["/api/leaderboard/individual"],
   });
 
-  const { data: teamDetails, isLoading: detailsLoading } = useQuery<TeamDetails>({
-    queryKey: ["/api/teams", selectedTeam, "details"],
-    enabled: !!selectedTeam,
+  const { data: userDetails, isLoading: detailsLoading } = useQuery<UserDetails>({
+    queryKey: ["/api/users", selectedUser, "details"],
+    enabled: !!selectedUser,
     staleTime: 0, // Force fresh data
     gcTime: 0, // Don't cache (previously cacheTime)
   });
@@ -85,16 +84,12 @@ export default function Leaderboard() {
     select: (data: any[]) => data.filter(prize => prize.isDistributed)
   });
 
-  // Fetch departments with tracking links
-  const { data: departments, isLoading: departmentsLoading } = useQuery<Department[]>({
-    queryKey: ["/api/departments"],
-  });
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
   };
 
-  if (teamLoading || postsLoading || prizesLoading || departmentsLoading) {
+  if (userLoading || postsLoading || prizesLoading) {
     return (
       <div className="animate-fade-in">
         <div className="animate-pulse space-y-6">
@@ -110,7 +105,7 @@ export default function Leaderboard() {
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
-          🏆 {t('teamStandings')}
+          🏆 Individual Leaderboard
         </h1>
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <p className="text-red-800 font-medium">
@@ -119,20 +114,20 @@ export default function Leaderboard() {
         </div>
       </div>
 
-      {/* Team Leaderboard */}
+      {/* Individual Leaderboard */}
       <div className="mb-12">
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Trophy className="h-5 w-5 text-yellow-500" />
-{t('teamRankings')} & Prize Winners
+Individual Rankings & Prize Winners
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {teamLeaderboard?.map((team, index) => (
+              {userLeaderboard?.map((user, index) => (
                 <div 
-                  key={team.teamName} 
+                  key={user.userName} 
                   className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all ${
                     index === 0 ? 'bg-yellow-50 border-yellow-300' :
                     index === 1 ? 'bg-gray-50 border-gray-300' :
@@ -150,20 +145,16 @@ export default function Leaderboard() {
                       {index + 1}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">{team.teamName}</h3>
-                      <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <Users className="h-4 w-4" />
-{team.memberCount} {t('members')}
-                      </div>
+                      <h3 className="font-semibold text-lg">{user.userName}</h3>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right">
                       <div className="text-2xl font-bold text-hungryhub-red">
-{(team.totalPoints || 0).toLocaleString()} {t('points')}
+{(user.totalPoints || 0).toLocaleString()} {t('points')}
                       </div>
                       <div className="text-sm text-gray-600">
-{(team.totalPosts || 0).toLocaleString()} {t('posts')} • {(team.totalViews || 0).toLocaleString()} {t('views')}
+{(user.totalPosts || 0).toLocaleString()} {t('posts')} • {(user.totalViews || 0).toLocaleString()} {t('views')}
                       </div>
                     </div>
                     <Dialog>
@@ -171,7 +162,7 @@ export default function Leaderboard() {
                         <Button 
                           variant="outline" 
                           size="sm"
-                          onClick={() => setSelectedTeam(team.teamName)}
+                          onClick={() => setSelectedUser(user.userName)}
                         >
                           <Eye className="h-4 w-4 mr-2" />
 {t('viewDetails')}
@@ -181,31 +172,31 @@ export default function Leaderboard() {
                         <DialogHeader>
                           <DialogTitle className="flex items-center gap-2">
                             <Trophy className="h-5 w-5 text-hungryhub-red" />
-{team.teamName} - {t('teamDetails')}
+{user.userName} - User Details
                           </DialogTitle>
                         </DialogHeader>
                         
                         {detailsLoading ? (
-                          <div className="text-center p-8">Loading team details...</div>
-                        ) : teamDetails ? (
+                          <div className="text-center p-8">Loading user details...</div>
+                        ) : userDetails ? (
                           <div className="space-y-6">
-                            {/* Team Summary */}
+                            {/* User Summary */}
                             <div className="grid grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-hungryhub-red">
-                                  {(teamDetails.totals.totalPoints || 0).toLocaleString()}
+                                  {(userDetails.totals.totalPoints || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">{t('totalPoints')}</div>
                               </div>
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-blue-600">
-                                  {(teamDetails.totals.totalPosts || 0).toLocaleString()}
+                                  {(userDetails.totals.totalPosts || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Posts</div>
                               </div>
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-green-600">
-                                  {(teamDetails.totals.totalViews || 0).toLocaleString()}
+                                  {(userDetails.totals.totalViews || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Views</div>
                               </div>
@@ -213,9 +204,9 @@ export default function Leaderboard() {
 
                             {/* Posts List */}
                             <div>
-                              <h3 className="text-lg font-semibold mb-4">Team Posts</h3>
+                              <h3 className="text-lg font-semibold mb-4">User Posts</h3>
                               <div className="space-y-3 max-h-96 overflow-y-auto">
-                                {teamDetails.posts.map((post) => (
+                                {userDetails.posts.map((post) => (
                                   <div key={post.id} className="border rounded-lg p-4 hover:bg-gray-50">
                                     <div className="flex justify-between items-start">
                                       <div className="flex-1">
@@ -263,9 +254,9 @@ export default function Leaderboard() {
                                     </div>
                                   </div>
                                 ))}
-                                {(!teamDetails.posts || teamDetails.posts.length === 0) && (
+                                {(!userDetails.posts || userDetails.posts.length === 0) && (
                                   <p className="text-center text-gray-500 py-8">
-                                    No posts yet for this team
+                                    No posts yet for this user
                                   </p>
                                 )}
                               </div>
@@ -299,7 +290,7 @@ export default function Leaderboard() {
                       </div>
                       <div className="text-right">
                         <div className="font-semibold text-green-900 capitalize">
-                          🏆 {prize.winnerTeamName}
+                          🏆 {prize.winnerUserName || 'Winner TBD'}
                         </div>
                         <div className="text-sm text-green-600">
                           {prize.distributedAt ? new Date(prize.distributedAt).toLocaleDateString() : 'Recently'}
@@ -356,9 +347,6 @@ export default function Leaderboard() {
                       <div className="flex items-center gap-2 mt-2">
                         <div className="text-sm text-hungryhub-red font-medium">
                           👤 {post.userName || 'Unknown User'}
-                        </div>
-                        <div className="text-sm text-blue-600 font-medium">
-                          🏢 {post.userDepartment || 'No Team'}
                         </div>
                       </div>
                       <div className="text-xs text-gray-500 mt-1">

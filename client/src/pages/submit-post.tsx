@@ -129,14 +129,9 @@ export default function SubmitPost() {
   });
 
   const { data: socialAccounts, isLoading: accountsLoading } = useQuery<SocialAccount[]>({
-    queryKey: ["/api/social-accounts/team", user?.department],
-    enabled: !!user?.department,
+    queryKey: ["/api/social-accounts"],
   });
 
-  // Fetch departments from database
-  const { data: departments } = useQuery<Department[]>({
-    queryKey: ["/api/departments"],
-  });
 
   // Create form schema based on available social accounts
   const formSchema = createFormSchema(socialAccounts);
@@ -145,7 +140,6 @@ export default function SubmitPost() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: user?.fullName || "",
-      department: user?.department || "",
       contentType: undefined,
       socialAccountId: undefined,
       postUrl: "",
@@ -166,8 +160,6 @@ export default function SubmitPost() {
       username: "",
       displayName: "",
       profileUrl: "",
-      teamId: 1, // Default team ID, will be updated
-      teamName: user?.department || "",
       createdForCampaign: false,
     },
   });
@@ -185,14 +177,14 @@ export default function SubmitPost() {
       if (!response.ok) {
         const errorData = await response.json();
         if (response.status === 409) {
-          throw new Error(`Duplicate account: This profile URL is already registered to ${errorData.duplicateAccount?.displayName} (${errorData.duplicateAccount?.teamName} team)`);
+          throw new Error(`Duplicate account: This profile URL is already registered to ${errorData.duplicateAccount?.displayName}`);
         }
         throw new Error(errorData.message || "Failed to add account");
       }
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/social-accounts/team", user?.department] });
+      queryClient.invalidateQueries({ queryKey: ["/api/social-accounts"] });
       setShowAddAccount(false);
       addAccountForm.reset();
       toast({
@@ -346,7 +338,7 @@ export default function SubmitPost() {
       if (!response.ok) {
         const errorData = await response.json();
         if (response.status === 409) {
-          throw new Error(`Duplicate submission: This link was already posted by ${errorData.duplicatePost?.userName} (${errorData.duplicatePost?.department}) for "${errorData.duplicatePost?.challengeName}"`);
+          throw new Error(`Duplicate submission: This link was already posted by ${errorData.duplicatePost?.userName} for "${errorData.duplicatePost?.challengeName}"`);
         }
         throw new Error(errorData.message || "Failed to submit post");
       }
@@ -463,7 +455,7 @@ export default function SubmitPost() {
             </div>
 
             {/* Submission Form */}
-            <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-8 shadow-2xl">
+            <div className="bg-white/55 backdrop-blur-sm rounded-2xl border border-white/10 p-8 shadow-2xl">
               <div className="mb-8">
                 <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-3">
                   <span className="text-2xl">📱</span>
@@ -519,25 +511,6 @@ export default function SubmitPost() {
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name="department"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>🏢 Team</FormLabel>
-                      <FormControl>
-                        <Input 
-                          value={field.value} 
-                          readOnly 
-                          disabled
-                          className="bg-gray-50 cursor-not-allowed"
-                          placeholder="Your team will be auto-filled" 
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
               </div>
 
 {/* Social Media Account - hidden for Review content type */}
