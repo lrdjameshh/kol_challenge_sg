@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, insertDepartmentSchema, extractAudioSchema, audioExtractions, prizes, socialAccounts, users, posts, departments, challengeSnapshots } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, extractAudioSchema, audioExtractions, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql } from "drizzle-orm";
@@ -855,216 +855,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Departments
-  app.get("/api/departments", async (req, res) => {
-    try {
-      const departmentsList = await db
-        .select({
-          id: departments.id,
-          name: departments.name,
-          teamLeadId: departments.teamLeadId,
-          teamLeadName: users.fullName,
-          teamLeadEmail: users.email,
-          totalPosts: departments.totalPosts,
-          totalViews: departments.totalViews,
-          totalEarnings: departments.totalEarnings,
-          memberCount: departments.memberCount,
-          trackingLink: departments.trackingLink,
-          createdAt: departments.createdAt,
-        })
-        .from(departments)
-        .leftJoin(users, eq(departments.teamLeadId, users.id));
-      
-      res.json(departmentsList);
-    } catch (error) {
-      console.error("Error fetching departments:", error);
-      res.status(500).json({ message: "Failed to fetch departments" });
-    }
-  });
-
-  app.get("/api/departments/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const [department] = await db
-        .select({
-          id: departments.id,
-          name: departments.name,
-          teamLeadId: departments.teamLeadId,
-          teamLeadName: users.fullName,
-          teamLeadEmail: users.email,
-          totalPosts: departments.totalPosts,
-          totalViews: departments.totalViews,
-          totalEarnings: departments.totalEarnings,
-          memberCount: departments.memberCount,
-          createdAt: departments.createdAt,
-        })
-        .from(departments)
-        .leftJoin(users, eq(departments.teamLeadId, users.id))
-        .where(eq(departments.id, id));
-      
-      if (!department) {
-        res.status(404).json({ message: "Department not found" });
-        return;
-      }
-      res.json(department);
-    } catch (error) {
-      console.error("Error fetching department:", error);
-      res.status(500).json({ message: "Failed to fetch department" });
-    }
-  });
-
-  app.post("/api/departments", async (req, res) => {
-    try {
-      const departmentData = insertDepartmentSchema.parse(req.body);
-      const department = await storage.createDepartment(departmentData);
-      res.status(201).json(department);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        res.status(400).json({ message: "Invalid department data", errors: error.errors });
-      } else {
-        console.error("Error creating department:", error);
-        res.status(500).json({ message: "Failed to create department" });
-      }
-    }
-  });
-
-  app.patch("/api/departments/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const updates = req.body;
-      const department = await storage.updateDepartment(id, updates);
-      res.json(department);
-    } catch (error) {
-      if (error instanceof Error && error.message.includes("not found")) {
-        res.status(404).json({ message: error.message });
-      } else {
-        console.error("Error updating department:", error);
-        res.status(500).json({ message: "Failed to update department" });
-      }
-    }
-  });
-
-  app.delete("/api/departments/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      
-      // Check if department exists
-      const department = await storage.getDepartment(id);
-      if (!department) {
-        res.status(404).json({ message: "Department not found" });
-        return;
-      }
-      
-      // Delete department
-      await db.delete(departments).where(eq(departments.id, id));
-      res.json({ message: "Department deleted successfully" });
-    } catch (error) {
-      console.error("Error deleting department:", error);
-      res.status(500).json({ message: "Failed to delete department" });
-    }
-  });
-
-  // Get department by name
-  app.get("/api/departments/by-name/:name", async (req, res) => {
-    try {
-      const name = req.params.name;
-      const department = await storage.getDepartmentByName(name);
-      
-      if (!department) {
-        res.status(404).json({ message: "Department not found" });
-        return;
-      }
-      
-      res.json(department);
-    } catch (error) {
-      console.error("Error fetching department by name:", error);
-      res.status(500).json({ message: "Failed to fetch department" });
-    }
-  });
-
-  // Get users by department
-  app.get("/api/users/by-department/:department", async (req, res) => {
-    try {
-      const department = req.params.department;
-      const departmentUsers = await db
-        .select()
-        .from(users)
-        .where(eq(users.department, department));
-      
-      res.json(departmentUsers);
-    } catch (error) {
-      console.error("Error fetching users by department:", error);
-      res.status(500).json({ message: "Failed to fetch users" });
-    }
-  });
-
-  // Get posts by department
-  app.get("/api/posts/by-department/:department", async (req, res) => {
-    try {
-      const department = req.params.department;
-      const departmentPosts = await db
-        .select()
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .where(eq(users.department, department))
-        .orderBy(desc(posts.createdAt));
-      
-      res.json(departmentPosts.map(row => row.posts));
-    } catch (error) {
-      console.error("Error fetching posts by department:", error);
-      res.status(500).json({ message: "Failed to fetch posts" });
-    }
-  });
-
-  // Team details with posts
-  app.get("/api/teams/:teamName/details", async (req, res) => {
-    try {
-      const teamName = req.params.teamName;
-      
-      // Get team posts with challenge details and points
-      const teamPosts = await db
-        .select({
-          id: posts.id,
-          challengeName: posts.challengeName,
-          platform: posts.platform,
-          postUrl: posts.postUrl,
-          photoUrl: posts.photoUrl,
-          contentType: posts.contentType,
-          points: posts.points,
-          views: posts.views,
-          engagements: posts.engagements,
-          socialAccountId: posts.socialAccountId,
-          status: posts.status,
-          createdAt: posts.createdAt,
-          userName: users.fullName,
-          challengeId: posts.challengeId
-        })
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .where(eq(users.department, teamName))
-        .orderBy(posts.createdAt);
-
-      // Calculate team totals (exclude rejected posts)
-      const teamTotals = await db
-        .select({
-          totalPosts: count(posts.id),
-          totalPoints: sum(posts.points),
-          totalViews: sum(posts.views)
-        })
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${users.department} = ${teamName} AND ${posts.status} = 'approved'`);
-
-      res.json({
-        teamName,
-        posts: teamPosts,
-        totals: teamTotals[0] || { totalPosts: 0, totalPoints: 0, totalViews: 0 }
-      });
-    } catch (error) {
-      console.error("Error fetching team details:", error);
-      res.status(500).json({ message: "Failed to fetch team details" });
-    }
-  });
 
   // Challenge leaderboard with posts
   app.get("/api/challenges/:challengeId/leaderboard", async (req, res) => {
@@ -1076,7 +866,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .select({
           id: posts.id,
           userName: users.fullName,
-          department: users.department,
           platform: posts.platform,
           postUrl: posts.postUrl,
           photoUrl: posts.photoUrl,
@@ -1128,46 +917,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/leaderboard/team", async (req, res) => {
-    try {
-      // Get team leaderboard based on points sum (only approved posts)
-      const teamLeaderboard = await db
-        .select({
-          teamName: users.department,
-          totalPosts: count(posts.id),
-          totalPoints: sum(posts.points),
-          totalViews: sum(posts.views),
-          memberCount: sql<number>`count(distinct ${users.id})`
-        })
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${users.department} IS NOT NULL AND ${posts.status} = 'approved'`)
-        .groupBy(users.department)
-        .orderBy(desc(sum(posts.points)));
 
-      res.json(teamLeaderboard);
-    } catch (error) {
-      console.error("Error fetching team leaderboard:", error);
-      res.status(500).json({ message: "Failed to fetch team leaderboard" });
-    }
-  });
-
-  // Challenge snapshots
-  app.get("/api/challenges/snapshots/:week", async (req, res) => {
-    try {
-      const week = parseInt(req.params.week);
-      const snapshots = await db
-        .select()
-        .from(challengeSnapshots)
-        .where(eq(challengeSnapshots.week, week))
-        .orderBy(desc(challengeSnapshots.totalPoints));
-
-      res.json(snapshots);
-    } catch (error) {
-      console.error("Error fetching challenge snapshots:", error);
-      res.status(500).json({ message: "Failed to fetch challenge snapshots" });
-    }
-  });
 
   // Prizes
   app.get("/api/prizes", async (req, res) => {

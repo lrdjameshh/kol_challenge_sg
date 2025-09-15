@@ -11,7 +11,6 @@ export const users = pgTable("users", {
   nickname: text("nickname").notNull(),
   photo: text("photo"),
   name: text("name").notNull(), // Keep for backward compatibility
-  department: text("department"),
   totalPosts: integer("total_posts").notNull().default(0),
   totalViews: integer("total_views").notNull().default(0),
   totalEarnings: integer("total_earnings").notNull().default(0),
@@ -63,17 +62,6 @@ export const posts = pgTable("posts", {
   restaurantName: text("restaurant_name"), // For challenges like "The Underdog Challenge"
 });
 
-export const departments = pgTable("departments", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  teamLeadId: integer("team_lead_id").references(() => users.id),
-  totalPosts: integer("total_posts").notNull().default(0),
-  totalViews: integer("total_views").notNull().default(0),
-  totalEarnings: integer("total_earnings").notNull().default(0),
-  memberCount: integer("member_count").notNull().default(0),
-  trackingLink: text("tracking_link"),
-  createdAt: timestamp("created_at").defaultNow(),
-});
 
 export const pointsSystem = pgTable("points_system", {
   id: serial("id").primaryKey(),
@@ -91,21 +79,6 @@ export const pointsSystem = pgTable("points_system", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const challengeSnapshots = pgTable("challenge_snapshots", {
-  id: serial("id").primaryKey(),
-  challengeId: integer("challenge_id").notNull(),
-  challengeName: text("challenge_name").notNull(),
-  week: integer("week").notNull(),
-  teamName: text("team_name").notNull(),
-  totalPosts: integer("total_posts").notNull().default(0),
-  totalPoints: integer("total_points").notNull().default(0),
-  totalViews: integer("total_views").notNull().default(0),
-  memberCount: integer("member_count").notNull().default(0),
-  topPostUrl: text("top_post_url"),
-  topPostPoints: integer("top_post_points").default(0),
-  snapshotDate: timestamp("snapshot_date").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -123,7 +96,6 @@ export const registerUserSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
   nickname: z.string().min(2, "Nickname is required"),
   photo: z.string().optional(),
-  department: z.string().min(1, "Please select your team"),
 });
 
 export const loginUserSchema = z.object({
@@ -140,19 +112,12 @@ export const insertChallengeSchema = createInsertSchema(challenges).omit({
   id: true,
 });
 
-export const insertChallengeSnapshotSchema = createInsertSchema(challengeSnapshots).omit({
-  id: true,
-  createdAt: true,
-});
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Challenge = typeof challenges.$inferSelect;
 export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
 export type Post = typeof posts.$inferSelect;
-export type Department = typeof departments.$inferSelect;
-export type ChallengeSnapshot = typeof challengeSnapshots.$inferSelect;
-export type InsertChallengeSnapshot = z.infer<typeof insertChallengeSnapshotSchema>;
 
 export const insertPostSchema = createInsertSchema(posts).omit({
   id: true,
@@ -167,14 +132,6 @@ export const insertPostSchema = createInsertSchema(posts).omit({
   photoUrl: z.string().optional().nullable(), // Optional photo URL for reviews
 });
 
-export const insertDepartmentSchema = createInsertSchema(departments).omit({
-  id: true,
-  totalPosts: true,
-  totalViews: true,
-  totalEarnings: true,
-  memberCount: true,
-  createdAt: true,
-});
 
 export const socialAccounts = pgTable("social_accounts", {
   id: serial("id").primaryKey(),
@@ -182,8 +139,6 @@ export const socialAccounts = pgTable("social_accounts", {
   username: text("username").notNull(),
   displayName: text("display_name").notNull(),
   profileUrl: text("profile_url").notNull(),
-  teamId: integer("team_id").notNull(),
-  teamName: text("team_name").notNull(),
   createdForCampaign: boolean("created_for_campaign").notNull().default(false),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -201,13 +156,9 @@ export type SocialAccount = typeof socialAccounts.$inferSelect;
 export type InsertSocialAccount = z.infer<typeof insertSocialAccountSchema>;
 
 // Relations
-export const usersRelations = relations(users, ({ many, one }) => ({
+export const usersRelations = relations(users, ({ many }) => ({
   sessions: many(sessions),
   posts: many(posts),
-  leadingDepartment: one(departments, {
-    fields: [users.id],
-    references: [departments.teamLeadId],
-  }),
 }));
 
 export const sessionsRelations = relations(sessions, ({ one }) => ({
@@ -232,19 +183,11 @@ export const challengesRelations = relations(challenges, ({ many }) => ({
   posts: many(posts),
 }));
 
-export const departmentsRelations = relations(departments, ({ one, many }) => ({
-  teamLead: one(users, {
-    fields: [departments.teamLeadId],
-    references: [users.id],
-  }),
-  members: many(users),
-}));
 
 export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type RegisterUser = z.infer<typeof registerUserSchema>;
 export type LoginUser = z.infer<typeof loginUserSchema>;
 export type InsertPost = z.infer<typeof insertPostSchema>;
-export type InsertDepartment = z.infer<typeof insertDepartmentSchema>;
 
 // Prizes table
 export const prizes = pgTable("prizes", {
@@ -256,7 +199,6 @@ export const prizes = pgTable("prizes", {
   isDistributed: boolean("is_distributed").default(false).notNull(),
   distributedAt: timestamp("distributed_at"),
   winnerId: integer("winner_id").references(() => users.id),
-  winnerTeamName: text("winner_team_name"),
   notes: text("notes"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull()
