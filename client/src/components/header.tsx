@@ -37,7 +37,11 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-hungryhub-red">🍽️ HungryHub</h1>
+              <img 
+                src="/attached_assets/HungryHub Logo_1757934215221.jpg" 
+                alt="HungryHub Logo" 
+                className="h-10 w-auto"
+              />
             </Link>
           </div>
           

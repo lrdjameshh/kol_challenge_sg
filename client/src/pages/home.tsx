@@ -15,14 +15,14 @@ export default function Home() {
       {/* Background Image with Dark Overlay */}
       <div className="absolute inset-0">
         {/* Background Image */}
-        <img 
-          src={backgroundImage} 
-          alt="Thailand temples and Singapore skyline" 
+        <img
+          src={backgroundImage}
+          alt="Thailand temples and Singapore skyline"
           className="w-full h-full object-cover"
         />
         {/* Dark Filter Overlay */}
         <div className="absolute inset-0 bg-black/70"></div>
-        
+
         {/* Floating Orbs */}
         <div className="absolute top-20 left-20 w-32 h-32 bg-green-500/20 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute top-40 right-32 w-24 h-24 bg-orange-500/30 rounded-full blur-2xl animate-pulse delay-1000"></div>
@@ -30,7 +30,6 @@ export default function Home() {
         <div className="absolute bottom-20 right-20 w-28 h-28 bg-red-500/20 rounded-full blur-2xl animate-pulse delay-500"></div>
         <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1500"></div>
       </div>
-
       {/* Main Content */}
       <div className="relative z-10 w-full">
         {/* Header Section */}
@@ -40,11 +39,13 @@ export default function Home() {
               <span className="text-white font-bold text-lg">H</span>
             </div>
             <div>
-              <h2 className="text-white text-xl font-semibold">HungryHub Singapore</h2>
+              <h2 className="text-white text-xl font-semibold">
+                HungryHub Singapore
+              </h2>
               <p className="text-gray-400 text-sm">Presents</p>
             </div>
           </div>
-          
+
           <Badge className="bg-green-600/20 text-green-400 border-green-500/30 px-4 py-2 text-sm">
             🎯 Invite Only Challenge
           </Badge>
@@ -57,10 +58,12 @@ export default function Home() {
             <br />
             <span className="text-green-400">Challenge 2024</span>
           </h1>
-          
+
           <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
             Singapore's top food influencers compete for the ultimate prize: a{" "}
-            <span className="text-yellow-400 font-semibold">fully paid 5-day trip to Thailand</span>
+            <span className="text-yellow-400 font-semibold">
+              fully paid 5-day trip to Thailand
+            </span>
           </p>
         </div>
 
@@ -73,7 +76,7 @@ export default function Home() {
             <div className="text-4xl font-bold text-white mb-2">1</div>
             <div className="text-gray-400 text-sm">Winner</div>
           </div>
-          
+
           <div className="text-center">
             <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <Calendar className="h-8 w-8 text-orange-400" />
@@ -81,7 +84,7 @@ export default function Home() {
             <div className="text-4xl font-bold text-white mb-2">5</div>
             <div className="text-gray-400 text-sm">Days in Thailand</div>
           </div>
-          
+
           <div className="text-center">
             <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <Camera className="h-8 w-8 text-red-400" />
@@ -89,7 +92,7 @@ export default function Home() {
             <div className="text-4xl font-bold text-white mb-2">∞</div>
             <div className="text-gray-400 text-sm">Content Creation</div>
           </div>
-          
+
           <div className="text-center">
             <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <MapPin className="h-8 w-8 text-blue-400" />
@@ -101,15 +104,20 @@ export default function Home() {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4 mb-16">
-          <Button asChild size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold">
-            <Link href="/leaderboard">
-              🏆 View Leaderboard
-            </Link>
+          <Button
+            asChild
+            size="lg"
+            className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold"
+          >
+            <Link href="/leaderboard">🏆 View Leaderboard</Link>
           </Button>
-          <Button asChild variant="outline" size="lg" className="border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-4 text-lg">
-            <Link href="/terms">
-              📋 Challenge Rules
-            </Link>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-4 text-lg"
+          >
+            <Link href="/terms">📋 Challenge Rules</Link>
           </Button>
         </div>
 
@@ -119,10 +127,12 @@ export default function Home() {
             <div className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-3xl p-8 text-center text-black">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Trophy className="h-6 w-6" />
-                <h3 className="text-2xl font-bold">Grand Prize Worth $3,000 SGD</h3>
+                <h3 className="text-2xl font-bold">
+                  Grand Prize Worth $1,000 SGD
+                </h3>
               </div>
               <p className="text-lg font-medium">
-                Luxury accommodation • Flights included • Food tours • Cultural experiences
+                Luxury accommodation with Flights included for 2 People
               </p>
             </div>
           </div>
@@ -136,24 +146,36 @@ export default function Home() {
                 <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <Trophy className="h-6 w-6 text-green-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">Premium Experience</h3>
-                <p className="text-gray-400">5-star luxury resorts in Bangkok & Phuket with exclusive access</p>
+                <h3 className="text-xl font-semibold text-white mb-3">
+                  Premium Experience
+                </h3>
+                <p className="text-gray-400">
+                  5-star luxury hotel in Bangkok @ The Banyan Tree Hotel
+                </p>
               </div>
-              
+
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
                 <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <Calendar className="h-6 w-6 text-orange-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">All-Inclusive Package</h3>
-                <p className="text-gray-400">Flights, hotels, meals & exclusive culinary experiences included</p>
+                <h3 className="text-xl font-semibold text-white mb-3">
+                  All-Inclusive Package
+                </h3>
+                <p className="text-gray-400">
+                  Flights, hotels & exclusive culinary experiences included
+                </p>
               </div>
-              
+
               <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
                 <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
                   <MapPin className="h-6 w-6 text-blue-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">Worth $3,000</h3>
-                <p className="text-gray-400">Complete luxury package by HungryHub Singapore</p>
+                <h3 className="text-xl font-semibold text-white mb-3">
+                  Worth $1,000
+                </h3>
+                <p className="text-gray-400">
+                  Complete luxury package by HungryHub Singapore
+                </p>
               </div>
             </div>
           </div>
@@ -171,10 +193,14 @@ export default function Home() {
               </div>
               <div>
                 <div className="text-3xl font-bold text-orange-400 mb-2">∞</div>
-                <div className="text-gray-400 text-sm">Individual Competition</div>
+                <div className="text-gray-400 text-sm">
+                  Individual Competition
+                </div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-blue-400 mb-2">24/7</div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">
+                  24/7
+                </div>
                 <div className="text-gray-400 text-sm">Ongoing Posts</div>
               </div>
               <div>
