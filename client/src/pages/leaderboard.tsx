@@ -114,7 +114,7 @@ export default function Leaderboard() {
         </h1>
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <p className="text-red-800 font-medium">
-            TEAM COMPETITION ONLY • August 1 - September 15, 2025 • 11 people across 5 teams
+            • October 1 - October 31, 2025 •
           </p>
         </div>
       </div>
@@ -314,55 +314,7 @@ export default function Leaderboard() {
         </Card>
       </div>
 
-      {/* Team Tracking Links */}
-      <div className="mb-12">
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Link className="h-5 w-5 text-blue-500" />
-              Team Tracking Links - Sales & Booking Monitoring
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid md:grid-cols-2 gap-4">
-              {departments?.filter(dept => dept.trackingLink).map((dept) => (
-                <div key={dept.id} className="p-4 border border-gray-200 rounded-lg bg-gray-50">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-semibold text-lg">{dept.name}</h3>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => copyToClipboard(dept.trackingLink!)}
-                      className="flex items-center gap-2"
-                    >
-                      <Copy className="h-4 w-4" />
-                      Copy
-                    </Button>
-                  </div>
-                  <div className="text-sm text-gray-600 break-all mb-3">
-                    {dept.trackingLink}
-                  </div>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => window.open(dept.trackingLink!, '_blank')}
-                      className="flex items-center gap-2"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Visit
-                    </Button>
-                  </div>
-                  <div className="mt-2 text-xs text-blue-600">
-                    Add to your pages • Track sales, booking & GMV
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
+     
       {/* Latest Content Posts */}
       <div>
         <Card className="shadow-lg">

@@ -143,7 +143,7 @@ export default function Home() {
               {/* Competition Status */}
               <div className="flex items-center justify-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-sm font-medium text-green-400">Challenge Live </span>
+                <span className="text-sm font-medium text-green-400">Challenge Starts October 1st</span>
               </div>
             </div>
           </div>
@@ -180,7 +180,7 @@ export default function Home() {
                     Q3: Do I have to book through HungryHub?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No. You can visit a HungryHub partner restaurant independently and post. That content will still count.
+                    No. You can visit a HungryHub partner restaurant independently and post. That content will still count. Content idea : I missed out on saving 35% off but you won't anymore!
                   </AccordionContent>
                 </AccordionItem>
 
@@ -230,7 +230,7 @@ export default function Home() {
                     Q8: What if I have both TikTok and Instagram posts?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    Yes — posts from both platforms are valid. We will count your Top 3 posts across both platforms combined.
+                    Yes, posts from both platforms are valid. We will count your Top 3 posts across both platforms combined.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -254,10 +254,19 @@ export default function Home() {
 
                 <AccordionItem value="q11" className="border-gray-600">
                   <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
+                    Q10: I'm currently in paid collaboration with HungryHub can i still particiapte?
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-300 text-sm">
+                   Yes, any post published between October 1 and October 31 will taken in consideration as long as the post has been submited on this site.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="q12" className="border-gray-600">
+                  <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q11: Is there a fee to join?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No — participation is free.
+                    No, participation is completely free.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
