@@ -30,18 +30,18 @@ export default function Home() {
         
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
           <Badge className="mb-6 text-sm px-4 py-2 bg-orange-500/20 text-orange-300 border-orange-500/30">
-            {t('campaignBadge')}
+            🏆 LIVE COMPETITION • Singapore's Biggest KOL Challenge
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            {t('heroTitle')}
+            Win a Trip to
             <span className="block text-3xl md:text-4xl text-orange-400 mt-2">
-              {t('heroSubtitle')}
+              Thailand
             </span>
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
-            {t('heroDescription')}
+            Singapore's top food influencers compete for the ultimate prize: an all-expenses-paid luxury trip to Thailand with flights, 5-star hotels, and exclusive experiences.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -56,9 +56,9 @@ export default function Home() {
       <section className="py-20 px-6 bg-gradient-to-br from-orange-50 to-red-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">{t('campaignOverview')}</h2>
+            <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🏆 Grand Prize Details</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              {t('campaignOverviewDesc')}
+              Complete luxury package worth $1,500 by HungryHub
             </p>
           </div>
 
@@ -66,39 +66,39 @@ export default function Home() {
             <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-orange-300">
               <CardHeader className="text-center pb-4">
                 <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-orange-200 transition-all duration-300">
-                  <Calendar className="h-6 w-6 text-orange-600" />
+                  <Trophy className="h-6 w-6 text-orange-600" />
                 </div>
-                <CardTitle className="text-2xl">7 Weeks</CardTitle>
-                <CardDescription>Campaign Duration</CardDescription>
+                <CardTitle className="text-2xl">Premium Destination</CardTitle>
+                <CardDescription>Luxury Resorts</CardDescription>
               </CardHeader>
               <CardContent className="text-center">
-                <p className="text-gray-600">Weekly challenges with bonus activities</p>
+                <p className="text-gray-600">5-star luxury resorts in Bangkok & Phuket</p>
               </CardContent>
             </Card>
 
             <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-red-300">
               <CardHeader className="text-center pb-4">
                 <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition-all duration-300">
-                  <Users className="h-6 w-6 text-red-600" />
+                  <Calendar className="h-6 w-6 text-red-600" />
                 </div>
-                <CardTitle className="text-2xl">5 Teams</CardTitle>
-                <CardDescription>{t('departmentalCompetition')}</CardDescription>
+                <CardTitle className="text-2xl">7 Days All-Inclusive</CardTitle>
+                <CardDescription>Complete Package</CardDescription>
               </CardHeader>
               <CardContent className="text-center">
-                <p className="text-gray-600">{t('crossDepartmentCollaboration')}</p>
+                <p className="text-gray-600">Flights, hotels, meals & exclusive experiences</p>
               </CardContent>
             </Card>
 
-            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-yellow-300">
+            <Card className="group hover:shadow-xl transition-all duration-300 border-2 hover:border-green-300">
               <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-yellow-200 transition-all duration-300">
-                  <Target className="h-6 w-6 text-yellow-600" />
+                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition-all duration-300">
+                  <Target className="h-6 w-6 text-green-600" />
                 </div>
-                <CardTitle className="text-2xl">2 Challenges</CardTitle>
-                <CardDescription>Weekly Activities</CardDescription>
+                <CardTitle className="text-2xl">Worth $1,500</CardTitle>
+                <CardDescription>Total Package Value</CardDescription>
               </CardHeader>
               <CardContent className="text-center">
-                <p className="text-gray-600">Primary and bonus challenges each week</p>
+                <p className="text-gray-600">Complete luxury package by HungryHub</p>
               </CardContent>
             </Card>
 
