@@ -533,9 +533,6 @@ export default function SubmitPost() {
                                   <div className="flex items-center gap-2">
                                     <span className="capitalize">{account.platform}</span>
                                     <span>@{account.username}</span>
-                                    {account.createdForCampaign && (
-                                      <span className="text-xs bg-hungryhub-red text-white px-1 rounded">1.5x</span>
-                                    )}
                                   </div>
                                 </SelectItem>
                               ))}
@@ -639,8 +636,7 @@ export default function SubmitPost() {
                                         Account created for this campaign
                                       </FormLabel>
                                       <p className="text-sm text-muted-foreground">
-                                        Check this if you created this social media account specifically for HungryHub campaign. 
-                                        <strong className="text-hungryhub-red"> This gives you 1.5x bonus points!</strong>
+                                        Check this if you created this social media account specifically for HungryHub campaign.
                                       </p>
                                     </div>
                                   </FormItem>

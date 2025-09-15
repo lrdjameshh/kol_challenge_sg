@@ -190,7 +190,6 @@ const translations = {
       'Platform Multipliers: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
       'Engagement Bonus: Additional points for likes, comments, shares, and saves',
       'Challenge Bonus: Extra points for participating in weekly challenges',
-      'New Account Bonus: 50% bonus for posts from accounts created during campaign'
     ],
     
     // Authentication
@@ -243,7 +242,7 @@ const translations = {
     checkBackSoon: 'Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.',
     departmentalCompetition: 'Departmental Competition',
     crossDepartmentCollaboration: 'Cross-department collaboration and friendly rivalry',
-    selectSocialAccountText: 'Select the social media account you\'ll use for this post. Campaign accounts get 1.5x bonus points!',
+    selectSocialAccountText: 'Select the social media account you\'ll use for this post.',
     teamTrackingLink: 'Team Tracking Link',
     salesAndBookingMonitoring: 'Sales & Booking Monitoring',
     copy: 'Copy',
@@ -451,7 +450,6 @@ const translations = {
       'ตัวคูณแพลตฟอร์ม: TikTok (2x), Instagram Reels (1.5x), Instagram Posts (1x)',
       'โบนัสการมีส่วนร่วม: คะแนนเพิ่มเติมสำหรับการกด Like, Comment, Share และ Save',
       'โบนัสความท้าทาย: คะแนนพิเศษสำหรับการเข้าร่วมความท้าทายรายสัปดาห์',
-      'โบนัสบัญชีใหม่: โบนัส 50% สำหรับโพสต์จากบัญชีที่สร้างระหว่างแคมเปญ'
     ],
     
     // Authentication

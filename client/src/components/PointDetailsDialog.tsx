@@ -124,15 +124,8 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
   const viewPoints = calculateViewPoints(post.views);
   const engagements = post.engagements || 0;
   const engagementPoints = calculateEngagementPoints(engagements);
-  const hasNewAccountBonus = socialAccount?.createdForCampaign === true;
-  const newAccountMultiplier = hasNewAccountBonus ? 1.5 : 1;
-  
-  // Calculate what the subtotal would be before campaign bonus
-  const subtotalBeforeBonus = basePoints + viewPoints + engagementPoints;
-  // Apply multiplier only to view and engagement points, not base points
-  const tierPoints = viewPoints + engagementPoints;
-  const multipliedTierPoints = hasNewAccountBonus ? Math.floor(tierPoints * newAccountMultiplier) : tierPoints;
-  const campaignBonusPoints = hasNewAccountBonus ? multipliedTierPoints - tierPoints : 0;
+  // Calculate total points
+  const totalCalculatedPoints = basePoints + viewPoints + engagementPoints;
   
   return (
     <Dialog>
@@ -168,39 +161,21 @@ export function PointDetailsDialog({ post }: PointDetailsDialogProps) {
             </div>
             
             <hr className="my-2" />
-            <div className="flex justify-between">
-              <span>Subtotal:</span>
-              <span className="font-medium">{subtotalBeforeBonus} points</span>
-            </div>
-            
-            {hasNewAccountBonus && (
-              <div className="flex justify-between text-green-600">
-                <span>Campaign Account Bonus (×1.5):</span>
-                <span className="font-medium">+{campaignBonusPoints} points</span>
-              </div>
-            )}
-            
-            {!hasNewAccountBonus && campaignBonusPoints === 0 && subtotalBeforeBonus !== post.points && (
-              <div className="flex justify-between text-orange-600">
-                <span>Missing Campaign Bonus:</span>
-                <span className="font-medium">+{post.points - subtotalBeforeBonus} points</span>
-              </div>
-            )}
             
             <hr className="my-2" />
             <div className="flex justify-between text-lg font-bold text-hungryhub-red">
               <span>Total Points:</span>
-              <span>{hasNewAccountBonus ? basePoints + multipliedTierPoints : post.points} points</span>
+              <span>{post.points} points</span>
             </div>
           </div>
           
           <div className="text-xs text-gray-600 bg-gray-50 p-2 rounded">
-            <strong>New Formula:</strong> Base {basePoints} + ((View {viewPoints} + Engagement {engagementPoints}){hasNewAccountBonus ? ' × 1.5' : ''})
+            <strong>Formula:</strong> Base {basePoints} + View {viewPoints} + Engagement {engagementPoints}
           </div>
           
           {/* Debug info */}
           <div className="text-xs text-gray-400 mt-2 p-2 bg-gray-50 rounded">
-            Debug: post.engagements={post.engagements}, calculated engagements={engagements}, socialAccountId={post.socialAccountId}, isCampaignAccount={socialAccount?.createdForCampaign}, hasBonus={hasNewAccountBonus}
+            Debug: post.engagements={post.engagements}, calculated engagements={engagements}, socialAccountId={post.socialAccountId}
           </div>
           
           {pointConfig.bonusCondition && (

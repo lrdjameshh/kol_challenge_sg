@@ -40,7 +40,6 @@ export interface PostCalculationResult {
   viewPoints: number;
   engagementPoints: number;
   bonusPoints: number;
-  newAccountMultiplier: number;
   totalPoints: number;
   penaltyApplied: boolean;
 }
@@ -67,7 +66,6 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
           viewPoints: 0,
           engagementPoints: 0,
           bonusPoints: 0,
-          newAccountMultiplier: 1.0,
           totalPoints: 0,
           penaltyApplied: false
         };
@@ -93,16 +91,6 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
       // Calculate total points: Base + View Points + Engagement Points
       let totalPoints = basePoints + viewPoints + engagementPoints;
       
-      // Apply new account multiplier (1.5x for new accounts)
-      const isNewAcct = await isNewAccount(post.socialAccountId);
-      const newAccountMultiplier = isNewAcct ? 1.5 : 1.0;
-      if (newAccountMultiplier > 1.0) {
-        // Apply multiplier only to view and engagement points, not base points
-        const tierPoints = viewPoints + engagementPoints;
-        const multipliedTierPoints = Math.floor(tierPoints * newAccountMultiplier);
-        totalPoints = basePoints + multipliedTierPoints;
-        console.log(`Post ${post.id}: Applied 1.5x multiplier only to tier points (${tierPoints} -> ${multipliedTierPoints}). Final total: ${totalPoints}`);
-      }
       
       // Update post with calculated points
       await db
@@ -120,7 +108,6 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
         viewPoints,
         engagementPoints,
         bonusPoints,
-        newAccountMultiplier,
         totalPoints,
         penaltyApplied
       });
@@ -200,21 +187,6 @@ function shouldApplyBonus(post: any, bonusCondition: string | null): boolean {
   return false;
 }
 
-async function isNewAccount(socialAccountId: number | null): Promise<boolean> {
-  if (!socialAccountId) return false;
-  
-  try {
-    const [account] = await db
-      .select()
-      .from(socialAccounts)
-      .where(eq(socialAccounts.id, socialAccountId));
-    
-    return account?.createdForCampaign || false;
-  } catch (error) {
-    console.error("Error checking social account:", error);
-    return false;
-  }
-}
 
 async function updateUserTotals(): Promise<void> {
   // Aggregate points by user and update user totals (exclude rejected posts)
