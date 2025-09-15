@@ -620,28 +620,6 @@ export default function SubmitPost() {
                                 )}
                               />
                               
-                              <FormField
-                                control={addAccountForm.control}
-                                name="createdForCampaign"
-                                render={({ field }) => (
-                                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
-                                    <FormControl>
-                                      <Checkbox
-                                        checked={field.value}
-                                        onCheckedChange={field.onChange}
-                                      />
-                                    </FormControl>
-                                    <div className="space-y-1 leading-none">
-                                      <FormLabel>
-                                        Account created for this campaign
-                                      </FormLabel>
-                                      <p className="text-sm text-muted-foreground">
-                                        Check this if you created this social media account specifically for HungryHub campaign.
-                                      </p>
-                                    </div>
-                                  </FormItem>
-                                )}
-                              />
                               
                               <div className="flex justify-end gap-2">
                                 <Button type="button" variant="outline" onClick={() => setShowAddAccount(false)}>
