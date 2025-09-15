@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, Calendar, Camera, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
+import hungryHubLogo from "@assets/HungryHub Logo_1757934215221.jpg";
 import {
   Accordion,
   AccordionContent,
@@ -39,185 +40,118 @@ export default function Home() {
           <div className="absolute top-1/2 left-1/2 w-36 h-36 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1500"></div>
         </div>
         {/* Hero Content */}
-        <div className="relative z-10 w-full">
-        {/* Header Section */}
-        <div className="text-center pt-16 pb-8">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">H</span>
-            </div>
-            <div>
-              <h2 className="text-white text-xl font-semibold">
-                HungryHub Singapore
-              </h2>
-              <p className="text-gray-400 text-sm">Presents</p>
-            </div>
-          </div>
-
-          <Badge className="bg-green-600/20 text-green-400 border-green-500/30 px-4 py-2 text-sm">
-            🎯 Invite Only Challenge
-          </Badge>
-        </div>
-
-        {/* Main Title */}
-        <div className="text-center px-4 mb-12">
-          <h1 className="text-6xl md:text-8xl font-bold mb-4">
-            <span className="text-orange-400">Thailand</span>
-            <br />
-            <span className="text-green-400">Challenge 2024</span>
-          </h1>
-
-          <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-            Singapore's top food influencers compete for the ultimate prize: a{" "}
-            <span className="text-yellow-400 font-semibold">
-              fully paid 5-day trip to Thailand
-            </span>
-          </p>
-        </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 px-4 mb-12 max-w-6xl mx-auto">
-          <div className="text-center">
-            <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Trophy className="h-8 w-8 text-green-400" />
-            </div>
-            <div className="text-4xl font-bold text-white mb-2">1</div>
-            <div className="text-gray-400 text-sm">Winner</div>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Calendar className="h-8 w-8 text-orange-400" />
-            </div>
-            <div className="text-4xl font-bold text-white mb-2">5</div>
-            <div className="text-gray-400 text-sm">Days in Thailand</div>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Camera className="h-8 w-8 text-red-400" />
-            </div>
-            <div className="text-4xl font-bold text-white mb-2">∞</div>
-            <div className="text-gray-400 text-sm">Content Creation</div>
-          </div>
-
-          <div className="text-center">
-            <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MapPin className="h-8 w-8 text-blue-400" />
-            </div>
-            <div className="text-4xl font-bold text-white mb-2">■</div>
-            <div className="text-gray-400 text-sm">Amazing Thailand</div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4 mb-16">
-          <Button
-            asChild
-            size="lg"
-            className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold"
-          >
-            <Link href="/leaderboard">🏆 View Leaderboard</Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-4 text-lg"
-          >
-            <Link href="/terms">📋 Challenge Rules</Link>
-          </Button>
-        </div>
-
-        {/* Grand Prize Section */}
-        <div className="px-4 pb-20">
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-3xl p-8 text-center text-black">
-              <div className="flex items-center justify-center gap-2 mb-4">
-                <Trophy className="h-6 w-6" />
-                <h3 className="text-2xl font-bold">
-                  Grand Prize Worth $1,000 SGD
-                </h3>
-              </div>
-              <p className="text-lg font-medium">
-                Luxury accommodation with Flights included for 2 People
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Additional Info Section */}
-        <div className="px-4 pb-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
-                <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <Trophy className="h-6 w-6 text-green-400" />
+        <div className="relative z-10 min-h-screen flex items-center justify-center">
+          <div className="container mx-auto px-4 py-20">
+            <div className="max-w-4xl mx-auto text-center">
+              {/* Brand Header */}
+              <div className="flex items-center justify-center gap-4 mb-8">
+                <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src={hungryHubLogo}
+                    alt="HungryHub Singapore" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">
-                  Premium Experience
-                </h3>
-                <p className="text-gray-400">
-                  5-star luxury hotel in Bangkok @ The Banyan Tree Hotel
+                <div className="text-left">
+                  <h3 className="text-lg font-semibold text-white">HungryHub Singapore</h3>
+                  <p className="text-sm text-gray-400">Presents</p>
+                </div>
+              </div>
+
+              {/* Main Title */}
+              <div className="mb-8">
+                <Badge className="mb-4 border-green-500 text-green-400 bg-green-500/10 px-4 py-2">
+                  <Trophy className="w-4 h-4 mr-2" />
+                  Invite Only Challenge
+                </Badge>
+                
+                <h1 className="text-5xl md:text-7xl font-bold mb-6">
+                  <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Thailand</span>
+                  <br />
+                  <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Challenge 2024</span>
+                </h1>
+                
+                <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                  Singapore's top food influencers compete for the ultimate prize: 
+                  a <span className="text-yellow-400 font-semibold">fully paid 5-day trip to Thailand</span>
                 </p>
               </div>
 
-              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
-                <div className="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <Calendar className="h-6 w-6 text-orange-400" />
+              {/* Challenge Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                <div className="text-center">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
+                    <Trophy className="w-6 h-6 text-green-400" />
+                  </div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">1</div>
+                  <div className="text-sm text-gray-400">Winner</div>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">
-                  All-Inclusive Package
-                </h3>
-                <p className="text-gray-400">
-                  Flights, hotels & exclusive culinary experiences included
-                </p>
+                
+                <div className="text-center">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
+                    <Calendar className="w-6 h-6 text-orange-400" />
+                  </div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">5</div>
+                  <div className="text-sm text-gray-400">Days in Thailand</div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
+                    <Camera className="w-6 h-6 text-purple-400" />
+                  </div>
+                  <div className="text-2xl font-bold text-purple-400">∞</div>
+                  <div className="text-sm text-gray-400">Content Creation</div>
+                </div>
+                
+                <div className="text-center">
+                  <div className="mx-auto w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
+                    <MapPin className="w-6 h-6 text-blue-400" />
+                  </div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">🇹🇭</div>
+                  <div className="text-sm text-gray-400">Amazing Thailand</div>
+                </div>
               </div>
 
-              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
-                <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <MapPin className="h-6 w-6 text-blue-400" />
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                <Button asChild className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
+                  <Link href="/leaderboard">
+                    <Calendar className="w-5 h-5 mr-2" />
+                    View Leaderboard
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="border-white text-white hover:bg-white hover:text-black text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
+                  <Link href="/terms">
+                    <Trophy className="w-5 h-5 mr-2" />
+                    Challenge Rules
+                  </Link>
+                </Button>
+              </div>
+
+              {/* Prize Highlight */}
+              <div className="max-w-2xl mx-auto mb-12">
+                <div className="p-6 rounded-2xl bg-gradient-to-r from-orange-500 to-yellow-500 border border-orange-400/40 shadow-2xl hover:shadow-3xl transition-all duration-500">
+                  <h3 className="text-xl font-bold text-black mb-2">
+                    🏆 Grand Prize Worth $1,000 SGD
+                  </h3>
+                  <p className="text-black/90">
+                    Luxury accommodation • Flights included • Food tours • Cultural experiences
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">
-                  Worth $1,000
-                </h3>
-                <p className="text-gray-400">
-                  Complete luxury package by HungryHub Singapore
-                </p>
+              </div>
+
+              {/* Competition Status */}
+              <div className="flex items-center justify-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-sm font-medium text-green-400">Challenge Live Now</span>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Participant Stats */}
-        <div className="px-4 pb-16">
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-700">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div>
-                <div className="text-3xl font-bold text-green-400 mb-2">
-                  {Array.isArray(users) ? users.length : 15}
-                </div>
-                <div className="text-gray-400 text-sm">Active Participants</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-orange-400 mb-2">∞</div>
-                <div className="text-gray-400 text-sm">
-                  Individual Competition
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-blue-400 mb-2">
-                  24/7
-                </div>
-                <div className="text-gray-400 text-sm">Ongoing Posts</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-red-400 mb-2">31</div>
-                <div className="text-gray-400 text-sm">Days Remaining</div>
-              </div>
-            </div>
-          </div>
-        </div>
+          {/* Floating Elements */}
+          <div className="absolute top-20 left-10 w-20 h-20 rounded-full bg-green-500/10 animate-pulse pointer-events-none z-0" />
+          <div className="absolute bottom-32 right-16 w-16 h-16 rounded-full bg-orange-500/10 animate-pulse pointer-events-none z-0" />
+          <div className="absolute top-1/3 right-8 w-12 h-12 rounded-full bg-purple-500/10 animate-pulse pointer-events-none z-0" />
         </div>
       </div>
 
