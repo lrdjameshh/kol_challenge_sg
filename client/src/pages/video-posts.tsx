@@ -86,7 +86,7 @@ export default function VideoPosts() {
           </Avatar>
           <div className="flex-1">
             <h3 className="font-semibold text-gray-900 text-sm">{post.user.fullName}</h3>
-            <p className="text-xs text-gray-500">{post.user.department}</p>
+            <p className="text-xs text-gray-500">{post.user.nickname}</p>
           </div>
           <div className="text-xs text-gray-400">
             {new Date(post.createdAt).toLocaleDateString()}
