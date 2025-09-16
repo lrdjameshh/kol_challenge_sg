@@ -139,20 +139,23 @@ export default function Leaderboard() {
 
   if (userLoading || postsLoading || prizesLoading) {
     return (
-      <div className="animate-fade-in">
-        <div className="animate-pulse space-y-6">
-          <div className="bg-gray-300 rounded-lg h-12"></div>
-          <div className="bg-gray-300 rounded-xl h-96"></div>
+      <div className="bg-gray-900 min-h-screen">
+        <div className="animate-fade-in p-6">
+          <div className="animate-pulse space-y-6">
+            <div className="bg-gray-300 rounded-lg h-12"></div>
+            <div className="bg-gray-300 rounded-xl h-96"></div>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="animate-fade-in max-w-6xl mx-auto">
+    <div className="bg-gray-900 min-h-screen">
+      <div className="animate-fade-in max-w-6xl mx-auto p-6">
       {/* Header */}
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
+        <h1 className="text-4xl font-bold text-white mb-4">
           🏆 Winner Takes All
         </h1>
         <div className="bg-hungryhub-beige border border-hungryhub-red/30 rounded-lg p-4 mb-6">
@@ -515,6 +518,7 @@ Rankings & Prize Winners
             )}
           </CardContent>
         </Card>
+      </div>
       </div>
     </div>
   );
