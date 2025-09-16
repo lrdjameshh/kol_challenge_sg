@@ -155,7 +155,6 @@ export default function Home() {
           <div className="absolute top-1/3 right-8 w-12 h-12 rounded-full bg-purple-500/10 animate-pulse pointer-events-none z-0" />
         </div>
       </div>
-
       {/* Content Sections with Regular Background */}
       <div className="bg-gray-900 min-h-screen">
         {/* FAQ Section */}
@@ -309,7 +308,7 @@ export default function Home() {
         </div>
 
         {/* Instagram Posts Section */}
-        <div className="bg-hungryhub-beige py-20">
+        <div className="py-20 bg-[#111926]">
           <PostsSection />
         </div>
       </div>
