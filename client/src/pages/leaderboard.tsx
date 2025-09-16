@@ -107,8 +107,8 @@ export default function Leaderboard() {
         <h1 className="text-4xl font-bold text-hungryhub-dark mb-4">
           🏆 Winner Takes All
         </h1>
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-          <p className="text-red-800 font-medium">
+        <div className="bg-hungryhub-beige border border-hungryhub-red/30 rounded-lg p-4 mb-6">
+          <p className="text-hungryhub-dark font-medium">
             Track the competition as influencers battle for the ultimate Thailand getaway. Rankings update twice a day based on total video views.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function Leaderboard() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Trophy className="h-5 w-5 text-yellow-500" />
+              <Trophy className="h-5 w-5 text-hungryhub-red" />
 Rankings & Prize Winners
             </CardTitle>
           </CardHeader>
@@ -130,18 +130,18 @@ Rankings & Prize Winners
                 <div 
                   key={user.userName} 
                   className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all ${
-                    index === 0 ? 'bg-yellow-50 border-yellow-300' :
-                    index === 1 ? 'bg-gray-50 border-gray-300' :
-                    index === 2 ? 'bg-orange-50 border-orange-300' :
-                    'bg-white border-gray-200'
+                    index === 0 ? 'bg-hungryhub-beige border-hungryhub-red' :
+                    index === 1 ? 'bg-hungryhub-beige/70 border-hungryhub-red/70' :
+                    index === 2 ? 'bg-hungryhub-beige/50 border-hungryhub-red/50' :
+                    'bg-white border-hungryhub-red/20'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg ${
-                      index === 0 ? 'bg-yellow-500 text-white' :
-                      index === 1 ? 'bg-gray-500 text-white' :
-                      index === 2 ? 'bg-orange-500 text-white' :
-                      'bg-gray-200 text-gray-700'
+                      index === 0 ? 'bg-hungryhub-red text-white' :
+                      index === 1 ? 'bg-hungryhub-red/80 text-white' :
+                      index === 2 ? 'bg-hungryhub-red/60 text-white' :
+                      'bg-hungryhub-red/20 text-hungryhub-dark'
                     }`}>
                       {index + 1}
                     </div>
@@ -182,7 +182,7 @@ Rankings & Prize Winners
                         ) : userDetails ? (
                           <div className="space-y-6">
                             {/* User Summary */}
-                            <div className="grid grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
+                            <div className="grid grid-cols-3 gap-4 p-4 bg-hungryhub-beige rounded-lg">
                               <div className="text-center">
                                 <div className="text-2xl font-bold text-hungryhub-red">
                                   {(userDetails.totals.totalPoints || 0).toLocaleString()}
@@ -190,13 +190,13 @@ Rankings & Prize Winners
                                 <div className="text-sm text-gray-600">{t('totalPoints')}</div>
                               </div>
                               <div className="text-center">
-                                <div className="text-2xl font-bold text-blue-600">
+                                <div className="text-2xl font-bold text-hungryhub-red">
                                   {(userDetails.totals.totalPosts || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Posts</div>
                               </div>
                               <div className="text-center">
-                                <div className="text-2xl font-bold text-green-600">
+                                <div className="text-2xl font-bold text-hungryhub-red">
                                   {(userDetails.totals.totalViews || 0).toLocaleString()}
                                 </div>
                                 <div className="text-sm text-gray-600">Total Views</div>
@@ -208,7 +208,7 @@ Rankings & Prize Winners
                               <h3 className="text-lg font-semibold mb-4">User Posts</h3>
                               <div className="space-y-3 max-h-96 overflow-y-auto">
                                 {userDetails.posts.map((post) => (
-                                  <div key={post.id} className="border rounded-lg p-4 hover:bg-gray-50">
+                                  <div key={post.id} className="border border-hungryhub-red/20 rounded-lg p-4 hover:bg-hungryhub-beige/50">
                                     <div className="flex justify-between items-start">
                                       <div className="flex-1">
                                         <div className="flex items-center gap-2 mb-2">
@@ -244,7 +244,7 @@ Rankings & Prize Winners
                                             href={post.postUrl} 
                                             target="_blank" 
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm"
+                                            className="inline-flex items-center gap-1 text-hungryhub-red hover:text-hungryhub-dark text-sm"
                                           >
                                             <ExternalLink className="h-3 w-3" />
                                             View Post
@@ -279,21 +279,21 @@ Rankings & Prize Winners
                 </h3>
                 <div className="grid gap-3">
                   {distributedPrizes.map((prize: any) => (
-                    <div key={prize.id} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <div key={prize.id} className="flex items-center justify-between p-3 bg-hungryhub-beige border border-hungryhub-red/30 rounded-lg">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                        <div className="w-8 h-8 bg-hungryhub-red rounded-full flex items-center justify-center text-white font-bold text-sm">
                           {prize.distributionWeek || 'S'}
                         </div>
                         <div>
-                          <h4 className="font-medium text-green-900">{prize.name}</h4>
-                          <p className="text-sm text-green-700">{prize.howToWin}</p>
+                          <h4 className="font-medium text-hungryhub-dark">{prize.name}</h4>
+                          <p className="text-sm text-hungryhub-dark/70">{prize.howToWin}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-semibold text-green-900 capitalize">
+                        <div className="font-semibold text-hungryhub-dark capitalize">
                           🏆 {prize.winnerUserName || 'Winner TBD'}
                         </div>
-                        <div className="text-sm text-green-600">
+                        <div className="text-sm text-hungryhub-dark/70">
                           {prize.distributedAt ? new Date(prize.distributedAt).toLocaleDateString() : 'Recently'}
                         </div>
                       </div>
@@ -312,7 +312,7 @@ Rankings & Prize Winners
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-blue-500" />
+              <Calendar className="h-5 w-5 text-hungryhub-red" />
               Latest Content Posts
             </CardTitle>
           </CardHeader>
@@ -322,14 +322,14 @@ Rankings & Prize Winners
                 {recentPosts.slice(0, 10).map((post) => (
                   <div 
                     key={post.id} 
-                    className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    className="flex items-center justify-between p-4 bg-hungryhub-beige/50 rounded-lg hover:bg-hungryhub-beige transition-colors"
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <Badge className={`${
-                          post.platform === 'tiktok' ? 'bg-black text-white' :
-                          post.platform === 'instagram' ? 'bg-pink-100 text-pink-800' :
-                          'bg-blue-100 text-blue-800'
+                          post.platform === 'tiktok' ? 'bg-hungryhub-dark text-white' :
+                          post.platform === 'instagram' ? 'bg-hungryhub-beige text-hungryhub-red' :
+                          'bg-hungryhub-beige text-hungryhub-red'
                         }`}>
                           {post.platform}
                         </Badge>
@@ -358,7 +358,7 @@ Rankings & Prize Winners
                       href={post.postUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors"
+                      className="flex items-center gap-2 px-4 py-2 bg-hungryhub-red text-white rounded-md hover:bg-hungryhub-dark transition-colors"
                     >
                       <ExternalLink className="h-4 w-4" />
                       View Post
