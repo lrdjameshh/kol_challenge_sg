@@ -8,6 +8,8 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+import HungryHub_Logo from "@assets/HungryHub Logo.jpg";
+
 // Navigation will be generated dynamically with translations
 
 export default function Header() {
@@ -38,7 +40,7 @@ export default function Header() {
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0">
               <img 
-                src="/attached_assets/HungryHub Logo_1757934215221.jpg" 
+                src={HungryHub_Logo} 
                 alt="HungryHub Logo" 
                 className="h-10 w-auto"
               />
@@ -96,7 +98,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-      
       {/* Mobile menu */}
       {mobileMenuOpen && (
         <div className="md:hidden">
