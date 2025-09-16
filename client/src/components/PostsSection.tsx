@@ -254,8 +254,8 @@ export default function PostsSection() {
     <section className="mx-auto max-w-6xl px-4 py-8" data-testid="posts-section">
       <header className="mb-6">
         <h2 className="text-2xl font-semibold text-[#ffffff]">Social Media Posts</h2>
-        <p className="text-sm text-gray-600">
-          Latest Instagram and TikTok posts from our community ({posts?.length || 0} posts)
+        <p className="text-sm text-[#ffffff]">
+          Latest Instagram and TikTok posts from our community
         </p>
       </header>
       {posts && posts.length === 0 ? (
