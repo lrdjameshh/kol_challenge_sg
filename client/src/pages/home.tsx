@@ -309,8 +309,7 @@ export default function Home() {
                     Q12: Is there a fee to join?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No, participation is completely free, but you need to be
-                    registered and add each post in "Submit Post" page
+                    No, participation is completely free, but you need to be registered and add each post in "Submit Post" page
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
