@@ -1,0 +1,255 @@
+dd a “Posts” section to my React website that renders public Instagram & TikTok posts as cards. I do not want to log in or use API keys. Use only public embed methods (Instagram /embed iframe; TikTok /embed/v2/{videoId} iframe).
+
+Requirements:
+
+Create a reusable React component PostsSection.jsx that:
+
+Reads from a local posts.json (array of { platform: "instagram" | "tiktok", url: string, caption?: string, createdAt?: string }).
+
+Renders each post as a card with: platform badge, responsive media embed, optional caption, date, and a “Open post” link.
+
+Is mobile-first, responsive, and accessible (labels, titles, title attributes on links/iframes).
+
+No server calls, no tokens, no SDKs beyond just iframes.
+
+Implement Instagram embed with an iframe: https://www.instagram.com/p/<shortcode>/embed.
+
+Accept either reel or post URLs, e.g. https://www.instagram.com/reel/XXXX/ or /p/XXXX/.
+
+Extract the <shortcode> robustly.
+
+Implement TikTok embed with an iframe: https://www.tiktok.com/embed/v2/<videoId>.
+
+Extract <videoId> from URLs like https://www.tiktok.com/@user/video/1234567890123456789.
+
+Provide graceful fallbacks:
+
+If parsing fails, show a fallback thumbnail area with platform name and an “Open post” button.
+
+Add light, modern styling. If the project already has Tailwind, use it. If not, add minimal CSS module inside the component.
+
+Add posts.json with 4 sample entries (2 IG + 2 TikTok) so I can see it working.
+
+Wire it into my homepage (or a route /posts) and add a nav link “Posts”.
+
+Files to add/edit:
+
+src/components/PostsSection.jsx
+
+src/data/posts.json
+
+src/App.jsx (or the appropriate router file) to mount the section
+
+Optional: src/components/PostsSection.module.css (only if Tailwind not present)
+
+Code to use (Tailwind version). If Tailwind isn’t installed, create a simple CSS module instead.
+
+src/components/PostsSection.jsx
+import React from "react";
+
+function parseInstagramShortcode(url) {
+  try {
+    const u = new URL(url);
+    // handles /p/<code>/ or /reel/<code>/ or /tv/<code>/
+    const parts = u.pathname.split("/").filter(Boolean);
+    const idx = parts.findIndex(p => ["p","reel","tv"].includes(p));
+    if (idx >= 0 && parts[idx + 1]) return parts[idx + 1];
+  } catch {}
+  return null;
+}
+
+function parseTiktokVideoId(url) {
+  try {
+    const u = new URL(url);
+    // Typical: /@user/video/1234567890
+    const m = u.pathname.match(/\/video\/(\d+)/);
+    if (m) return m[1];
+  } catch {}
+  return null;
+}
+
+function PlatformBadge({ platform }) {
+  const label = platform === "instagram" ? "Instagram" : "TikTok";
+  return (
+    <span className="inline-flex items-center text-xs px-2 py-1 rounded-full bg-gray-100 border">
+      {label}
+    </span>
+  );
+}
+
+function PostCard({ post }) {
+  const { platform, url, caption, createdAt } = post;
+
+  let iframeSrc = "";
+  let title = "";
+
+  if (platform === "instagram") {
+    const code = parseInstagramShortcode(url);
+    if (code) {
+      iframeSrc = `https://www.instagram.com/p/${code}/embed`;
+      title = "Instagram embed";
+    }
+  } else if (platform === "tiktok") {
+    const vid = parseTiktokVideoId(url);
+    if (vid) {
+      iframeSrc = `https://www.tiktok.com/embed/v2/${vid}`;
+      title = "TikTok embed";
+    }
+  }
+
+  return (
+    <article className="rounded-2xl border shadow-sm overflow-hidden bg-white">
+      <div className="p-4 flex items-center justify-between">
+        <PlatformBadge platform={platform} />
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm underline"
+          title="Open original post"
+        >
+          Open post ↗
+        </a>
+      </div>
+
+      <div className="w-full bg-black/5 aspect-[9/16] md:aspect-video flex items-center justify-center">
+        {iframeSrc ? (
+          <iframe
+            src={iframeSrc}
+            title={title}
+            className="w-full h-full"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
+        ) : (
+          <div className="p-6 text-center">
+            <p className="text-sm">Preview unavailable</p>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-sm underline"
+            >
+              Open original post
+            </a>
+          </div>
+        )}
+      </div>
+
+      {(caption || createdAt) && (
+        <div className="p-4 space-y-2">
+          {caption && <p className="text-sm text-gray-700">{caption}</p>}
+          {createdAt && (
+            <p className="text-xs text-gray-500">
+              {new Date(createdAt).toLocaleDateString()}
+            </p>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function PostsSection({ posts = [] }) {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-8">
+      <header className="mb-6">
+        <h2 className="text-2xl font-semibold">Posts</h2>
+        <p className="text-sm text-gray-600">
+          Public Instagram & TikTok embeds — no login, no API keys.
+        </p>
+      </header>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.map((p, i) => (
+          <PostCard key={i} post={p} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+src/data/posts.json (sample data)
+[
+  {
+    "platform": "instagram",
+    "url": "https://www.instagram.com/p/C8EXAMPLE/",
+    "caption": "IG sample post — pasta night.",
+    "createdAt": "2025-08-18T12:00:00Z"
+  },
+  {
+    "platform": "instagram",
+    "url": "https://www.instagram.com/reel/C9REELCODE/",
+    "caption": "IG reel sample — quick kitchen tips.",
+    "createdAt": "2025-08-21T10:30:00Z"
+  },
+  {
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@someuser/video/7351234567890123456",
+    "caption": "TikTok sample — ramen review.",
+    "createdAt": "2025-08-25T09:00:00Z"
+  },
+  {
+    "platform": "tiktok",
+    "url": "https://www.tiktok.com/@anotheruser/video/7329876543210987654",
+    "caption": "TikTok sample — cafe hopping!",
+    "createdAt": "2025-09-01T14:45:00Z"
+  }
+]
+
+Mounting (pick one that matches your app)
+
+If using a simple App.jsx:
+
+// src/App.jsx
+import React from "react";
+import PostsSection from "./components/PostsSection";
+import posts from "./data/posts.json";
+
+export default function App() {
+  return (
+    <main>
+      {/* ...your existing sections... */}
+      <PostsSection posts={posts} />
+    </main>
+  );
+}
+
+
+If using React Router, add a route /posts:
+
+// src/routes/PostsPage.jsx
+import React from "react";
+import PostsSection from "../components/PostsSection";
+import posts from "../data/posts.json";
+
+export default function PostsPage() {
+  return <PostsSection posts={posts} />;
+}
+
+// in your router config:
+<Route path="/posts" element={<PostsPage />} />
+
+
+Add a nav link labeled “Posts” pointing to the section or /posts.
+
+Notes & constraints (important):
+
+This uses only public iframes:
+
+Instagram: https://www.instagram.com/p/<shortcode>/embed (works for posts/reels/tv with their shortcodes).
+
+TikTok: https://www.tiktok.com/embed/v2/<videoId> (works from standard video URLs).
+
+You must provide public post URLs. Private posts won’t render.
+
+No scraping. No tokens. No API calls. Everything is client-side iframes.
+
+Stretch (optional):
+
+Add a tiny admin JSON editor (protected by a simple secret in env) to update posts.json through the UI.
+
+Add a placeholder skeleton while iframes load.
+
+Please implement exactly as above and ensure it compiles and renders in my current project. If Tailwind isn’t present, replicate the classes’ look with a small CSS module.

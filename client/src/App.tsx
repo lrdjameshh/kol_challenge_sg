@@ -21,6 +21,7 @@ import Profile from "@/pages/profile";
 import Terms from "@/pages/terms";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import PostsSection from "@/components/PostsSection";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
@@ -117,6 +118,18 @@ function Router() {
             <Header />
             <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
               <VideoPosts />
+            </main>
+            <Footer />
+          </div>
+        )}
+      </Route>
+
+      <Route path="/posts">
+        {() => (
+          <div className="min-h-screen bg-hungryhub-beige flex flex-col">
+            <Header />
+            <main className="flex-1 w-full">
+              <PostsSection />
             </main>
             <Footer />
           </div>
