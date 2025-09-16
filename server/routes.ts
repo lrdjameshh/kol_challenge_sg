@@ -521,6 +521,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const post = await storage.createPost(postData);
+      
+      // Send webhook notification to n8n
+      try {
+        const webhookUrl = process.env.KOL_WEBHOOK_URL;
+        if (webhookUrl) {
+          const webhookData = {
+            postId: post.id,
+            userId: post.userId,
+            postUrl: post.postUrl,
+            platform: post.platform,
+            challengeName: post.challengeName,
+            contentType: post.contentType,
+            submittedAt: post.createdAt,
+            customDescription: post.customDescription
+          };
+          
+          await fetch(webhookUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(webhookData),
+          });
+          
+          console.log('Webhook notification sent successfully for post:', post.id);
+        }
+      } catch (webhookError) {
+        // Don't fail the post creation if webhook fails
+        console.error('Failed to send webhook notification:', webhookError);
+      }
+      
       res.status(201).json(post);
     } catch (error) {
       if (error instanceof z.ZodError) {
