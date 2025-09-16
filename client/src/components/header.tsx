@@ -65,7 +65,22 @@ export default function Header() {
           <div className="flex items-center gap-4">
             <LanguageToggle />
             <div className="hidden md:block">
-              <ProfilePopup />
+              {user ? (
+                <ProfilePopup />
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link href="/login">
+                    <Button variant="outline" size="sm">
+                      Login
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button size="sm" className="bg-hungryhub-red hover:bg-hungryhub-dark text-white">
+                      Create Account
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
             
             <div className="md:hidden">
@@ -103,7 +118,22 @@ export default function Header() {
               <div className="flex justify-center">
                 <LanguageToggle />
               </div>
-              <ProfilePopup />
+              {user ? (
+                <ProfilePopup />
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <Link href="/login">
+                    <Button variant="outline" size="sm" className="w-full">
+                      Login
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button size="sm" className="w-full bg-hungryhub-red hover:bg-hungryhub-dark text-white">
+                      Create Account
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -56,35 +56,32 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/terms" component={Terms} />
       
-      {/* Protected routes */}
+      {/* Public routes - accessible without login */}
       <Route path="/">
         {() => (
-          <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
-              <Header />
-              <main className="flex-1 w-full">
-                <Home />
-              </main>
-              <Footer />
-            </div>
-          </ProtectedRoute>
+          <div className="min-h-screen bg-hungryhub-beige flex flex-col">
+            <Header />
+            <main className="flex-1 w-full">
+              <Home />
+            </main>
+            <Footer />
+          </div>
         )}
       </Route>
       
       <Route path="/leaderboard">
         {() => (
-          <ProtectedRoute>
-            <div className="min-h-screen bg-hungryhub-beige flex flex-col">
-              <Header />
-              <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
-                <Leaderboard />
-              </main>
-              <Footer />
-            </div>
-          </ProtectedRoute>
+          <div className="min-h-screen bg-hungryhub-beige flex flex-col">
+            <Header />
+            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
+              <Leaderboard />
+            </main>
+            <Footer />
+          </div>
         )}
       </Route>
       
+      {/* Protected routes - require login */}
       <Route path="/submit">
         {() => (
           <ProtectedRoute>
@@ -117,9 +114,13 @@ function Router() {
 
       <Route path="/videos">
         {() => (
-          <ProtectedRoute>
-            <VideoPosts />
-          </ProtectedRoute>
+          <div className="min-h-screen bg-hungryhub-beige flex flex-col">
+            <Header />
+            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
+              <VideoPosts />
+            </main>
+            <Footer />
+          </div>
         )}
       </Route>
 
