@@ -16,35 +16,32 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
-import { Challenge, Post, SocialAccount, extractAudioSchema } from "@shared/schema";
+import { Challenge, Post, SocialAccount } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Plus, Download, Music, AlertCircle, Upload, CheckCircle, Clock } from "lucide-react";
+import { Plus, AlertCircle, Upload, CheckCircle } from "lucide-react";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
   name: z.string().min(1, "Name is required"),
-  contentType: z.enum(["video", "photo", "blog", "post", "review"], {
-    required_error: "Please select a content type",
-  }),
+  contentType: z.literal("video"),
   socialAccountId: z.number().optional(),
   postUrl: z.string().optional(),
   photoFile: z.any().optional(),
-  tiktokUrl: z.string().optional(),
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
   restaurantName: z.string().optional(),
   taggedHungryHub: z.boolean().refine((val) => val === true, "You must tag @HungryHub"),
 }).refine((data) => {
-  // For review content type, social account is not required (will be auto-assigned)
-  if (data.contentType !== "review" && !data.socialAccountId) {
+  // Social account is required for video content
+  if (!data.socialAccountId) {
     return false;
   }
   
-  // URL/link required for all content types except review
-  if (data.contentType !== "review" && (!data.postUrl || data.postUrl.trim() === "")) {
+  // URL/link required for video content
+  if (!data.postUrl || data.postUrl.trim() === "") {
     return false;
   }
   // URL validation is handled separately below
@@ -53,8 +50,8 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   message: "Please select a social media account",
   path: ["socialAccountId"],
 }).refine((data) => {
-  // URL validation for non-review content
-  if (data.contentType !== "review" && data.postUrl) {
+  // URL validation for video content
+  if (data.postUrl) {
     const url = data.postUrl.trim();
     const validFormats = [
       /^https?:\/\/.+/i,
@@ -67,15 +64,6 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
 }, {
   message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
   path: ["postUrl"],
-}).refine((data) => {
-  // Photo file required for review content type
-  if (data.contentType === "review" && !data.photoFile) {
-    return false;
-  }
-  return true;
-}, {
-  message: "Please upload a photo for review posts",
-  path: ["photoFile"],
 }).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
   if (data.challengeType === "preset" && data.challengeId === 4) {
@@ -103,12 +91,6 @@ export default function SubmitPost() {
   const [showAddAccount, setShowAddAccount] = useState(false);
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
-  const [audioExtractionData, setAudioExtractionData] = useState<{
-    audioUrl: string;
-    format: string;
-    extractionId: number;
-  } | null>(null);
-  const [isExtractingAudio, setIsExtractingAudio] = useState(false);
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
@@ -140,11 +122,10 @@ export default function SubmitPost() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: user?.fullName || "",
-      contentType: undefined,
+      contentType: "video" as const,
       socialAccountId: undefined,
       postUrl: "",
       photoFile: null,
-      tiktokUrl: "",
       challengeType: "preset",
       challengeId: undefined,
       customDescription: "",
@@ -201,72 +182,6 @@ export default function SubmitPost() {
     },
   });
 
-  // Audio extraction function
-  const extractAudioMutation = useMutation({
-    mutationFn: async (tiktokUrl: string) => {
-      const token = localStorage.getItem("auth_token");
-      const response = await fetch("/api/extract-audio", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
-        },
-        body: JSON.stringify({ url: tiktokUrl, format: 'wav' }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to extract audio");
-      }
-
-      return response.json();
-    },
-    onSuccess: (data) => {
-      setAudioExtractionData(data);
-      toast({
-        title: "🎵 Audio Extracted Successfully!",
-        description: "Your TikTok audio has been processed and is ready for download.",
-      });
-    },
-    onError: (error: any) => {
-      console.error("Audio extraction error:", error);
-      toast({
-        title: "Audio Extraction Failed",
-        description: error.message || "Failed to extract audio from TikTok URL. Please check the URL and try again.",
-        variant: "destructive",
-      });
-    },
-    onSettled: () => {
-      setIsExtractingAudio(false);
-    },
-  });
-
-  const handleExtractAudio = () => {
-    const tiktokUrl = form.getValues("tiktokUrl");
-    if (!tiktokUrl || !tiktokUrl.trim()) {
-      toast({
-        title: "TikTok URL Required",
-        description: "Please enter a valid TikTok URL first.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Validate TikTok URL
-    try {
-      extractAudioSchema.parse({ url: tiktokUrl });
-    } catch (error) {
-      toast({
-        title: "Invalid TikTok URL",
-        description: "Please enter a valid TikTok URL (tiktok.com domain).",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsExtractingAudio(true);
-    extractAudioMutation.mutate(tiktokUrl);
-  };
 
   // Photo upload function
   const uploadPhoto = async (file: File): Promise<string> => {
@@ -302,29 +217,14 @@ export default function SubmitPost() {
         ? challenges?.find(c => c.id === data.challengeId)?.name || "Unknown"
         : "Custom Challenge";
 
-      let photoUrl = null;
-      
-      // Upload photo for review content type
-      if (data.contentType === "review" && data.photoFile) {
-        setIsUploadingPhoto(true);
-        try {
-          photoUrl = await uploadPhoto(data.photoFile);
-          setUploadedPhotoUrl(photoUrl);
-        } catch (error) {
-          setIsUploadingPhoto(false);
-          throw new Error("Failed to upload photo: " + (error as Error).message);
-        }
-        setIsUploadingPhoto(false);
-      }
-
       const postData = {
         userId: user?.id || 1,
         challengeId: data.challengeId || null,
         challengeName,
-        platform: data.contentType === "review" ? "other" : selectedAccount?.platform || "instagram",
-        socialAccountId: data.contentType === "review" ? null : data.socialAccountId, // Will be auto-assigned on server
-        postUrl: data.contentType === "review" ? null : data.postUrl,
-        photoUrl,
+        platform: selectedAccount?.platform || "instagram",
+        socialAccountId: data.socialAccountId,
+        postUrl: data.postUrl,
+        photoUrl: null,
         contentType: data.contentType,
         customDescription: data.customDescription || null,
       };
@@ -353,8 +253,6 @@ export default function SubmitPost() {
       form.reset();
       setUploadedPhotoUrl(null);
       setIsUploadingPhoto(false);
-      setAudioExtractionData(null);
-      setIsExtractingAudio(false);
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
     },
     onError: (error: any) => {
@@ -486,35 +384,19 @@ export default function SubmitPost() {
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name="contentType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">📝 Type of Content</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger className="bg-white/10 border-white/20 text-white focus:ring-2 focus:ring-green-500/40">
-                            <SelectValue placeholder="Select content type" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="video">🎥 Video</SelectItem>
-                          <SelectItem value="photo">📸 Photo</SelectItem>
-                          <SelectItem value="blog">✍️ Blog</SelectItem>
-                          <SelectItem value="post">📱 Post (X, LinkedIn, Facebook...)</SelectItem>
-                          <SelectItem value="review">⭐ Review (App Store/Google Play)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="bg-hungryhub-beige/20 border border-hungryhub-red/30 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-lg">🎥</span>
+                    <span className="font-medium text-white">Video Content Challenge</span>
+                  </div>
+                  <p className="text-sm text-white/70">
+                    This challenge focuses exclusively on video content submissions
+                  </p>
+                </div>
 
               </div>
 
-{/* Social Media Account - hidden for Review content type */}
-              {form.watch("contentType") !== "review" ? (
+              {/* Social Media Account */}
                 <FormField
                   control={form.control}
                   name="socialAccountId"
@@ -641,116 +523,8 @@ export default function SubmitPost() {
                     </FormItem>
                   )}
                 />
-              ) : (
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-lg">🏪</span>
-                    <span className="font-medium text-blue-900">App Store / Google Play Review</span>
-                  </div>
-                  <p className="text-sm text-blue-700">
-                    Reviews will be automatically tracked under our review platform account
-                  </p>
-                </div>
-              )}
 
-              {/* Conditional rendering for post URL vs photo upload */}
-              {form.watch("contentType") === "review" ? (
-                <FormField
-                  control={form.control}
-                  name="photoFile"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-white">📸 Upload Review Screenshot</FormLabel>
-                      <FormControl>
-                        <div className="space-y-4">
-                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-6">
-                            <input
-                              type="file"
-                              accept="image/*"
-                              onChange={(e) => {
-                                const file = e.target.files?.[0];
-                                if (file) {
-                                  if (file.size > 5 * 1024 * 1024) { // 5MB limit
-                                    toast({
-                                      title: "File too large",
-                                      description: "Please choose a file smaller than 5MB",
-                                      variant: "destructive",
-                                    });
-                                    return;
-                                  }
-                                  field.onChange(file);
-                                  // Show image preview immediately
-                                  const reader = new FileReader();
-                                  reader.onload = (e) => {
-                                    const preview = document.getElementById('photo-preview');
-                                    if (preview && e.target?.result) {
-                                      preview.style.display = 'block';
-                                      (preview as HTMLImageElement).src = e.target.result as string;
-                                    }
-                                  };
-                                  reader.readAsDataURL(file);
-                                }
-                              }}
-                              className="hidden"
-                              id="photo-upload"
-                            />
-                            <label
-                              htmlFor="photo-upload"
-                              className="cursor-pointer flex flex-col items-center justify-center text-center"
-                            >
-                              <Upload className="h-12 w-12 text-gray-400 mb-4" />
-                              <p className="text-lg font-semibold text-white mb-2">
-                                Click to upload review screenshot
-                              </p>
-                              <p className="text-sm text-white/70">
-                                PNG, JPG up to 5MB
-                              </p>
-                            </label>
-                          </div>
-                          
-                          {field.value && (
-                            <div className="space-y-3">
-                              <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg p-3">
-                                <div className="flex items-center gap-3">
-                                  <CheckCircle className="h-5 w-5 text-green-600" />
-                                  <span className="text-sm font-medium text-green-800">
-                                    {field.value.name}
-                                  </span>
-                                </div>
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => {
-                                    field.onChange(null);
-                                    const preview = document.getElementById('photo-preview');
-                                    if (preview) {
-                                      preview.style.display = 'none';
-                                    }
-                                  }}
-                                  className="text-red-600 hover:text-red-800"
-                                >
-                                  Remove
-                                </Button>
-                              </div>
-                              <img 
-                                id="photo-preview" 
-                                className="w-full max-w-md rounded-lg border-2 border-gray-200" 
-                                style={{ display: 'none' }}
-                                alt="Photo preview"
-                              />
-                            </div>
-                          )}
-                        </div>
-                      </FormControl>
-                      <p className="text-sm text-white/70">
-                        Upload a screenshot of your app store/Google Play review for HungryHub
-                      </p>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              ) : (
+              {/* Video Content URL */}
                 <FormField
                   control={form.control}
                   name="postUrl"
@@ -771,111 +545,6 @@ export default function SubmitPost() {
                     </FormItem>
                   )}
                 />
-              )}
-
-              {/* TikTok Audio Extraction - Show only for video content from TikTok */}
-              {form.watch("contentType") === "video" && (
-                <div className="space-y-4">
-                  <div className="bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 rounded-lg p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Music className="h-5 w-5 text-pink-600" />
-                      <h4 className="font-semibold text-pink-900">🎵 TikTok Audio Extraction</h4>
-                    </div>
-                    <p className="text-sm text-pink-700 mb-4">
-                      Extract audio from your TikTok video for transcription and analysis. This feature helps with content optimization and accessibility.
-                    </p>
-                    
-                    <FormField
-                      control={form.control}
-                      name="tiktokUrl"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-white">🔗 TikTok Video URL</FormLabel>
-                          <div className="flex gap-2">
-                            <FormControl className="flex-1">
-                              <Input 
-                                placeholder="https://www.tiktok.com/@username/video/..." 
-                                {...field}
-                                className="bg-white/10 border-white/20 text-white placeholder-white/50"
-                              />
-                            </FormControl>
-                            <Button
-                              type="button"
-                              onClick={handleExtractAudio}
-                              disabled={isExtractingAudio || !field.value}
-                              className="bg-pink-600 hover:bg-pink-700 text-white"
-                            >
-                              {isExtractingAudio ? (
-                                <>
-                                  <Clock className="h-4 w-4 mr-2 animate-spin" />
-                                  Extracting...
-                                </>
-                              ) : (
-                                <>
-                                  <Music className="h-4 w-4 mr-2" />
-                                  Extract Audio
-                                </>
-                              )}
-                            </Button>
-                          </div>
-                          <p className="text-sm text-white/70">
-                            Enter a valid TikTok URL to extract the audio as a WAV file for transcription
-                          </p>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    {/* Audio Extraction Results */}
-                    {audioExtractionData && (
-                      <div className="mt-4 bg-green-50 border border-green-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-3">
-                          <CheckCircle className="h-5 w-5 text-green-600" />
-                          <h5 className="font-semibold text-green-900">Audio Extracted Successfully!</h5>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <div className="text-sm text-green-700">
-                            <p className="font-medium">Format: {audioExtractionData.format.toUpperCase()}</p>
-                            <p>Ready for download and transcription</p>
-                          </div>
-                          <div className="flex gap-2">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => window.open(audioExtractionData.audioUrl, '_blank')}
-                              className="text-green-600 border-green-600 hover:bg-green-50"
-                            >
-                              <Download className="h-4 w-4 mr-2" />
-                              Download Audio
-                            </Button>
-                            <Button
-                              type="button"
-                              size="sm"
-                              className="bg-blue-600 hover:bg-blue-700 text-white"
-                            >
-                              Proceed to Transcribe
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    
-                    {/* Extraction Error */}
-                    {extractAudioMutation.isError && (
-                      <div className="mt-4 bg-red-50 border border-red-200 rounded-lg p-4">
-                        <div className="flex items-center gap-2">
-                          <AlertCircle className="h-5 w-5 text-red-600" />
-                          <h5 className="font-semibold text-red-900">Audio Extraction Failed</h5>
-                        </div>
-                        <p className="text-sm text-red-700 mt-2">
-                          {extractAudioMutation.error?.message || "Failed to extract audio. Please check the URL and try again."}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
 
 {/* Challenge Type Section - Commented Out */}
               {/* <div className="space-y-3">
