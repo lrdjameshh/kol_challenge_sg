@@ -55,7 +55,6 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/terms" component={Terms} />
-      
       {/* Public routes - accessible without login */}
       <Route path="/">
         {() => (
@@ -68,19 +67,17 @@ function Router() {
           </div>
         )}
       </Route>
-      
       <Route path="/leaderboard">
         {() => (
           <div className="min-h-screen bg-hungryhub-beige flex flex-col">
             <Header />
-            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8">
+            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 py-8 bg-[#111926]">
               <Leaderboard />
             </main>
             <Footer />
           </div>
         )}
       </Route>
-      
       {/* Protected routes - require login */}
       <Route path="/submit">
         {() => (
@@ -95,7 +92,6 @@ function Router() {
           </ProtectedRoute>
         )}
       </Route>
-      
       <Route path="/submit-post">
         {() => (
           <ProtectedRoute>
@@ -109,9 +105,6 @@ function Router() {
           </ProtectedRoute>
         )}
       </Route>
-      
-      
-
       <Route path="/videos">
         {() => (
           <div className="min-h-screen bg-hungryhub-beige flex flex-col">
@@ -123,7 +116,6 @@ function Router() {
           </div>
         )}
       </Route>
-
       <Route path="/posts">
         {() => (
           <div className="min-h-screen bg-hungryhub-beige flex flex-col">
@@ -135,7 +127,6 @@ function Router() {
           </div>
         )}
       </Route>
-
       <Route path="/admin">
         {() => (
           <ProtectedRoute>
@@ -151,7 +142,6 @@ function Router() {
           </ProtectedRoute>
         )}
       </Route>
-
       <Route path="/profile">
         {() => (
           <ProtectedRoute>
@@ -159,7 +149,6 @@ function Router() {
           </ProtectedRoute>
         )}
       </Route>
-
       <Route component={NotFound} />
     </Switch>
   );
