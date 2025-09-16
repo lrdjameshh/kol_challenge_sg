@@ -47,14 +47,16 @@ export default function Home() {
               {/* Brand Header */}
               <div className="flex items-center justify-center gap-4 mb-8">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300">
-                  <img 
+                  <img
                     src={hungryHubLogo}
-                    alt="HungryHub Singapore" 
+                    alt="HungryHub Singapore"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="text-left">
-                  <h3 className="text-lg font-semibold text-white">HungryHub Singapore</h3>
+                  <h3 className="text-lg font-semibold text-white">
+                    HungryHub Singapore
+                  </h3>
                   <p className="text-sm text-gray-400">Presents</p>
                 </div>
               </div>
@@ -65,16 +67,23 @@ export default function Home() {
                   <Trophy className="w-4 h-4 mr-2" />
                   Invite Only Challenge
                 </Badge>
-                
+
                 <h1 className="text-5xl md:text-7xl font-bold mb-6">
-                  <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">Thailand</span>
+                  <span className="bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">
+                    Thailand
+                  </span>
                   <br />
-                  <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Challenge 2025</span>
+                  <span className="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+                    Challenge 2025
+                  </span>
                 </h1>
-                
+
                 <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                  Singapore's top food influencers compete for the ultimate prize: 
-                  a <span className="text-yellow-400 font-semibold">fully paid 5-day trip to Thailand</span>
+                  Singapore's top food influencers compete for the ultimate
+                  prize: a{" "}
+                  <span className="text-yellow-400 font-semibold">
+                    fully paid 5-day trip to Thailand
+                  </span>
                 </p>
               </div>
 
@@ -84,18 +93,22 @@ export default function Home() {
                   <div className="mx-auto w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
                     <Trophy className="w-6 h-6 text-green-400" />
                   </div>
-                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">1</div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+                    1
+                  </div>
                   <div className="text-sm text-gray-400">Winner</div>
                 </div>
-                
+
                 <div className="text-center">
                   <div className="mx-auto w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
                     <Calendar className="w-6 h-6 text-orange-400" />
                   </div>
-                  <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">5</div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">
+                    5
+                  </div>
                   <div className="text-sm text-gray-400">Days in Thailand</div>
                 </div>
-                
+
                 <div className="text-center">
                   <div className="mx-auto w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
                     <Camera className="w-6 h-6 text-purple-400" />
@@ -103,25 +116,34 @@ export default function Home() {
                   <div className="text-2xl font-bold text-purple-400">∞</div>
                   <div className="text-sm text-gray-400">Content Creation</div>
                 </div>
-                
+
                 <div className="text-center">
                   <div className="mx-auto w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-3 hover:scale-110 transition-transform duration-300">
                     <MapPin className="w-6 h-6 text-blue-400" />
                   </div>
-                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">🇹🇭</div>
+                  <div className="text-2xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">
+                    🇹🇭
+                  </div>
                   <div className="text-sm text-gray-400">Amazing Thailand</div>
                 </div>
               </div>
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                <Button asChild className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
+                <Button
+                  asChild
+                  className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 hover:scale-105 transition-all duration-300"
+                >
                   <Link href="/leaderboard">
                     <Calendar className="w-5 h-5 mr-2" />
                     View Leaderboard
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="border-black text-black hover:bg-white hover:text-black text-lg px-8 py-4 hover:scale-105 transition-all duration-300">
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-black text-black hover:bg-white hover:text-black text-lg px-8 py-4 hover:scale-105 transition-all duration-300"
+                >
                   <Link href="/terms">
                     <Trophy className="w-5 h-5 mr-2" />
                     Challenge Rules
@@ -136,7 +158,8 @@ export default function Home() {
                     🏆 Grand Prize Worth $1,800 SGD
                   </h3>
                   <p className="text-black/90">
-                    Luxury accommodation, Flights included and Cultural experiences for 2 people
+                    Luxury accommodation, Flights included and Cultural
+                    experiences for 2 people
                   </p>
                 </div>
               </div>
@@ -144,7 +167,9 @@ export default function Home() {
               {/* Competition Status */}
               <div className="flex items-center justify-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-sm font-medium text-green-400">Challenge Starts October 1st</span>
+                <span className="text-sm font-medium text-green-400">
+                  Challenge Starts October 1st
+                </span>
               </div>
             </div>
           </div>
@@ -164,14 +189,17 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-white mb-6 text-center">
                 ❓ Frequently Asked Questions (FAQ)
               </h2>
-              
+
               <Accordion type="multiple" className="w-full">
                 <AccordionItem value="q2" className="border-gray-600">
                   <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
                     Q2: Can I repost old content?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    Yes. Reposts are allowed as long as they are published during October 2025 with the correct hashtag and tag, and the restaurant/menu featured is still relevant and available on HungryHub.
+                    Yes. Reposts are allowed as long as they are published
+                    during October 2025 with the correct hashtag and tag, and
+                    the restaurant/menu featured is still relevant and available
+                    on HungryHub.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -180,7 +208,10 @@ export default function Home() {
                     Q3: Do I have to book through HungryHub?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No. You can visit a HungryHub partner restaurant independently and post. That content will still count. Content idea : I missed out on saving 35% off but you won't anymore!
+                    No. You can visit a HungryHub partner restaurant
+                    independently and post. That content will still count.
+                    Content idea : I missed out on saving 35% off but you won't
+                    anymore!
                   </AccordionContent>
                 </AccordionItem>
 
@@ -189,7 +220,10 @@ export default function Home() {
                     Q4: How can I join the challenge?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    <p className="mb-2">To join, you'll need to submit your posts through the Submit page on the website.</p>
+                    <p className="mb-2">
+                      To join, you'll need to submit your posts through the
+                      Submit page on the website.
+                    </p>
                     <ul className="list-disc list-inside space-y-1 ml-4">
                       <li>Add your social media handle(s).</li>
                       <li>Paste the link to your TikTok or Instagram Reel.</li>
@@ -203,7 +237,8 @@ export default function Home() {
                     Q5: How many posts can I submit?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    As many as you like, but only your Top 3 posts (by views) will be considered for the leaderboard.
+                    As many as you like, but only your Top 3 posts (by views)
+                    will be considered for the leaderboard.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -212,7 +247,9 @@ export default function Home() {
                     Q6: What's used for tie-breaks?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    If two participants have the same total views, the one with the higher total engagements (likes + comments + shares + saves) across their Top 3 posts will be ranked higher.
+                    If two participants have the same total views, the one with
+                    the higher total engagements (likes + comments + shares +
+                    saves) across their Top 3 posts will be ranked higher.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -230,7 +267,8 @@ export default function Home() {
                     Q8: What if I have both TikTok and Instagram posts?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    Yes, posts from both platforms are valid. We will count your Top 3 posts across both platforms combined.
+                    Yes, posts from both platforms are valid. We will count your
+                    Top 3 posts across both platforms combined.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -239,7 +277,8 @@ export default function Home() {
                     Q9: Can private accounts participate?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No. Your account must be public during the competition period for your entries to be captured.
+                    No. Your account must be public during the competition
+                    period for your entries to be captured.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -248,25 +287,30 @@ export default function Home() {
                     Q10: When will winners be announced?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    By 6 November 2025, on HungryHub SG's social media channels and via direct contact.
+                    By 6 November 2025, on HungryHub SG's social media channels
+                    and via direct contact.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q11" className="border-gray-600">
                   <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
-                    Q10: I'm currently in paid collaboration with HungryHub can i still particiapte?
+                    Q11: I'm currently in paid collaboration with HungryHub can
+                    i still particiapte?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                   Yes, any post published between October 1 and October 31 will taken in consideration as long as the post has been submited on this site.
+                    Yes, any post published between October 1 and October 31
+                    will taken in consideration as long as the post has been
+                    submited on this site.
                   </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="q12" className="border-gray-600">
                   <AccordionTrigger className="text-white hover:text-gray-300 text-left text-sm">
-                    Q11: Is there a fee to join?
+                    Q12: Is there a fee to join?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    No, participation is completely free.
+                    No, participation is completely free, but you need to be
+                    registered and add each post in "Submit Post" page
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -286,21 +330,27 @@ export default function Home() {
                   Challenge Timeline
                 </h2>
               </div>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
                   <span className="text-gray-300">Challenge Launch:</span>
-                  <span className="text-white font-semibold">October 1, 2024</span>
+                  <span className="text-white font-semibold">
+                    October 1, 2024
+                  </span>
                 </div>
-                
+
                 <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
                   <span className="text-gray-300">Submission Deadline:</span>
-                  <span className="text-white font-semibold">October 31, 2024</span>
+                  <span className="text-white font-semibold">
+                    October 31, 2024
+                  </span>
                 </div>
-                
+
                 <div className="flex justify-between items-center py-3">
                   <span className="text-gray-300">Winner Announcement:</span>
-                  <span className="text-green-400 font-semibold">November 16, 2025</span>
+                  <span className="text-green-400 font-semibold">
+                    November 16, 2025
+                  </span>
                 </div>
               </div>
             </div>
