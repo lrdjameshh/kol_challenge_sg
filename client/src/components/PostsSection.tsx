@@ -45,10 +45,33 @@ function parseInstagramContent(url: string): { shortcode: string; pathSegment: s
   return null;
 }
 
+function parseTiktokVideoId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    // Typical: /@user/video/1234567890 or /@user/photo/1234567890
+    const m = u.pathname.match(/\/(video|photo)\/(\d+)/);
+    if (m) return m[2];
+  } catch {}
+  return null;
+}
+
 function PlatformBadge({ platform }: { platform: string }) {
+  if (platform === "instagram") {
+    return (
+      <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
+        Instagram
+      </Badge>
+    );
+  } else if (platform === "tiktok") {
+    return (
+      <Badge className="bg-gradient-to-r from-black to-red-500 text-white text-xs">
+        TikTok
+      </Badge>
+    );
+  }
   return (
-    <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
-      Instagram
+    <Badge className="bg-gray-500 text-white text-xs">
+      {platform}
     </Badge>
   );
 }
@@ -64,6 +87,12 @@ function PostCard({ post }: { post: DatabasePost }) {
     if (content) {
       iframeSrc = `https://www.instagram.com/${content.pathSegment}/${content.shortcode}/embed`;
       title = `Instagram ${content.pathSegment} embed`;
+    }
+  } else if (postUrl && post.platform === "tiktok") {
+    const videoId = parseTiktokVideoId(postUrl);
+    if (videoId) {
+      iframeSrc = `https://www.tiktok.com/embed/v2/${videoId}`;
+      title = "TikTok video embed";
     }
   }
 
@@ -131,7 +160,7 @@ function PostCard({ post }: { post: DatabasePost }) {
                     rel="noopener noreferrer"
                     className="text-xs"
                   >
-                    View on Instagram
+                    View on {post.platform === "tiktok" ? "TikTok" : "Instagram"}
                   </a>
                 </Button>
               )}
@@ -175,9 +204,9 @@ export default function PostsSection() {
   const { data: posts, isLoading, error } = useQuery<DatabasePost[]>({
     queryKey: ["/api/posts"],
     select: (data: DatabasePost[]) => {
-      // Filter for Instagram posts from main posts endpoint
+      // Filter for Instagram and TikTok posts from main posts endpoint
       return data?.filter((post: DatabasePost) => 
-        post.platform === "instagram" && post.postUrl
+        (post.platform === "instagram" || post.platform === "tiktok") && post.postUrl
       ) || [];
     }
   });
@@ -186,7 +215,7 @@ export default function PostsSection() {
     return (
       <section className="mx-auto max-w-6xl px-4 py-8">
         <header className="mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Instagram Reels</h2>
+          <h2 className="text-2xl font-semibold text-gray-900">Social Media Posts</h2>
           <p className="text-sm text-gray-600">Loading posts...</p>
         </header>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -214,7 +243,7 @@ export default function PostsSection() {
     return (
       <section className="mx-auto max-w-6xl px-4 py-8">
         <header className="mb-6">
-          <h2 className="text-2xl font-semibold text-gray-900">Instagram Reels</h2>
+          <h2 className="text-2xl font-semibold text-gray-900">Social Media Posts</h2>
           <p className="text-sm text-red-600">Failed to load posts. Please try again.</p>
         </header>
       </section>
@@ -224,9 +253,9 @@ export default function PostsSection() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8" data-testid="posts-section">
       <header className="mb-6">
-        <h2 className="text-2xl font-semibold text-gray-900">Instagram Reels</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">Social Media Posts</h2>
         <p className="text-sm text-gray-600">
-          Latest Instagram reels from our community ({posts?.length || 0} posts)
+          Latest Instagram and TikTok posts from our community ({posts?.length || 0} posts)
         </p>
       </header>
 
@@ -235,9 +264,9 @@ export default function PostsSection() {
           <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full flex items-center justify-center">
             <User className="w-8 h-8 text-purple-500" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No Instagram Reels Yet</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">No Posts Yet</h3>
           <p className="text-gray-600 text-sm">
-            Be the first to share an Instagram reel! Submit your content to get started.
+            Be the first to share content! Submit your Instagram or TikTok posts to get started.
           </p>
         </div>
       ) : (
