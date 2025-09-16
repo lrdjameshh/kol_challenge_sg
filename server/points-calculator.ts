@@ -1,16 +1,6 @@
 import { db } from "./db";
-import { posts, pointsSystem, users, socialAccounts } from "@shared/schema";
+import { posts, users } from "@shared/schema";
 import { eq, sum, count, sql } from "drizzle-orm";
-
-// View-based points system
-export const VIEW_POINT_TRANCHES = [
-  { min: 10, max: 9999, points: 200 },
-  { min: 10000, max: 49999, points: 300 },
-  { min: 50000, max: 99999, points: 480 },
-  { min: 100000, max: 199999, points: 1400 },
-  { min: 200000, max: 699999, points: 2700 },
-  { min: 700000, max: 1000000, points: 5400 }
-] as const;
 
 // Engagement-based points system
 export const ENGAGEMENT_POINT_TRANCHES = [
@@ -46,101 +36,107 @@ export interface PostCalculationResult {
 
 export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
   console.log("Starting daily points calculation at", new Date().toISOString());
-  
+
   try {
-    // Get all posts that need point calculation
+    // Get all posts
     const allPosts = await db.select().from(posts);
-    
-    const results: PostCalculationResult[] = [];
-    
+
+    // Group posts by user
+    const postsByUser: Record<number, any[]> = {};
     for (const post of allPosts) {
-      // CRITICAL: Refused posts get 0 points
-      if (post.status === 'refused') {
-        console.log(`Post ${post.id}: Status=refused -> Setting points to 0`);
-        
-        const result: PostCalculationResult = {
+      if (!postsByUser[post.userId]) postsByUser[post.userId] = [];
+      postsByUser[post.userId].push(post);
+    }
+
+    const results: PostCalculationResult[] = [];
+
+    for (const [userIdStr, userPosts] of Object.entries(postsByUser)) {
+      const userId = Number(userIdStr);
+
+      // --- Step 1: Find top 3 posts by views ---
+      const sortedByViews = [...userPosts].sort(
+        (a, b) => (b.views || 0) - (a.views || 0)
+      );
+      const top3Posts = sortedByViews.slice(0, 3);
+      const sumTop3Views = top3Posts.reduce(
+        (acc, p) => acc + (p.views || 0),
+        0
+      );
+
+      for (const post of userPosts) {
+        if (post.status === "refused") {
+          // refused posts = 0 points
+          const result: PostCalculationResult = {
+            postId: post.id,
+            userId: post.userId,
+            contentType: post.contentType,
+            basePoints: 0,
+            viewPoints: 0,
+            engagementPoints: 0,
+            bonusPoints: 0,
+            totalPoints: 0,
+            penaltyApplied: false,
+          };
+          results.push(result);
+
+          await db.update(posts).set({ points: 0 }).where(eq(posts.id, post.id));
+          continue;
+        }
+
+        // Base + Engagement points
+        const basePoints =
+          CONTENT_TYPE_POINTS[
+            post.contentType as keyof typeof CONTENT_TYPE_POINTS
+          ] || 50;
+        const engagements = calculateEngagements(post);
+        const engagementPoints = calculateEngagementPoints(engagements);
+
+        // --- Step 2: Distribute view points (NO TRANCHE) ---
+        let viewPoints = 0;
+        if (top3Posts.find((p) => p.id === post.id)) {
+          const share =
+            sumTop3Views > 0 ? (post.views || 0) / sumTop3Views : 0;
+          viewPoints = Math.round(sumTop3Views * share);
+        }
+
+        const totalPoints = basePoints + engagementPoints + viewPoints;
+
+        await db
+          .update(posts)
+          .set({ points: totalPoints })
+          .where(eq(posts.id, post.id));
+
+        results.push({
           postId: post.id,
           userId: post.userId,
           contentType: post.contentType,
-          basePoints: 0,
-          viewPoints: 0,
-          engagementPoints: 0,
+          basePoints,
+          viewPoints,
+          engagementPoints,
           bonusPoints: 0,
-          totalPoints: 0,
-          penaltyApplied: false
-        };
-        
-        results.push(result);
-        
-        // Update the post with 0 points
-        await db.update(posts).set({ points: 0 }).where(eq(posts.id, post.id));
-        console.log(`Updated post ${post.id}: 0 points (refused)`);
-        continue;
+          totalPoints,
+          penaltyApplied: false,
+        });
+
+        console.log(
+          `Updated post ${post.id} (User ${userId}): Base=${basePoints}, Views=${
+            post.views || 0
+          }, Engagements=${engagements}, ViewPoints=${viewPoints}, Total=${totalPoints}`
+        );
       }
-      
-      // Calculate points using new tranche-based system for approved/pending posts
-      const basePoints = CONTENT_TYPE_POINTS[post.contentType as keyof typeof CONTENT_TYPE_POINTS] || 50;
-      const viewPoints = calculateViewPoints(post.views || 0);
-      const engagements = calculateEngagements(post);
-      const engagementPoints = calculateEngagementPoints(engagements);
-      let bonusPoints = 0;
-      let penaltyApplied = false;
-      
-      console.log(`Post ${post.id}: Base=${basePoints}, Views=${post.views || 0} -> ViewPoints=${viewPoints}, Engagements=${engagements} -> EngagementPoints=${engagementPoints}`);
-      
-      // Calculate total points: Base + View Points + Engagement Points
-      let totalPoints = basePoints + viewPoints + engagementPoints;
-      
-      
-      // Update post with calculated points
-      await db
-        .update(posts)
-        .set({ 
-          points: totalPoints
-        })
-        .where(eq(posts.id, post.id));
-      
-      results.push({
-        postId: post.id,
-        userId: post.userId,
-        contentType: post.contentType,
-        basePoints,
-        viewPoints,
-        engagementPoints,
-        bonusPoints,
-        totalPoints,
-        penaltyApplied
-      });
-      
-      console.log(`Updated post ${post.id}: ${totalPoints} points`);
     }
-    
+
     // Update user totals
     await updateUserTotals();
-    
+
     console.log(`Points calculation completed. Processed ${results.length} posts.`);
     return results;
-    
   } catch (error) {
     console.error("Error during points calculation:", error);
     throw error;
   }
 }
 
-function calculateViewPoints(views: number): number {
-  // Posts with less than 10 views get 0 points
-  if (views < 10) {
-    return 0;
-  }
-  
-  for (const tranche of VIEW_POINT_TRANCHES) {
-    if (views >= tranche.min && views <= tranche.max) {
-      return tranche.points;
-    }
-  }
-  // If views exceed the highest tranche, return the highest points
-  return VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
-}
 
 function calculateEngagementPoints(engagements: number): number {
   // Posts with less than 10 engagements get 0 points
@@ -169,23 +165,6 @@ function calculateEngagements(post: any): number {
   return Math.floor(post.views * baseEngagementRate);
 }
 
-function shouldApplyPenalty(post: any): boolean {
-  // This would check if blog post meets minimum requirements
-  // For now, we'll apply penalty to 20% of blog posts randomly
-  return post.contentType === 'blog' && Math.random() < 0.2;
-}
-
-function shouldApplyBonus(post: any, bonusCondition: string | null): boolean {
-  // Check if bonus conditions are met
-  if (!bonusCondition) return false;
-  
-  // Example: "Add a photo" bonus for LinkedIn posts
-  if (bonusCondition.includes("photo") && post.contentType === 'linkedin') {
-    return Math.random() < 0.6; // 60% of LinkedIn posts have photos
-  }
-  
-  return false;
-}
 
 
 async function updateUserTotals(): Promise<void> {
