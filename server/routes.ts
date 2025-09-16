@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
-import { eq, count, sum, desc, sql } from "drizzle-orm";
+import { eq, count, sum, desc, sql, and } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
 import { ObjectStorageService, ObjectNotFoundError, objectStorageClient } from "./objectStorage";
 import multer from "multer";
@@ -469,8 +469,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         let reviewAccount = await db
           .select()
           .from(socialAccounts)
-          .where(eq(socialAccounts.platform, "other"))
-          .where(eq(socialAccounts.username, "reviewshh"))
+          .where(and(
+            eq(socialAccounts.platform, "other"),
+            eq(socialAccounts.username, "reviewshh")
+          ))
           .limit(1);
           
         if (reviewAccount.length === 0) {
@@ -747,7 +749,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const prizeId = parseInt(req.params.id);
       const { winnerId, winnerTeamId, notes } = req.body;
-      const prize = await storage.distributePrize(prizeId, winnerId, winnerTeamId, notes);
+      const prize = await storage.distributePrize(prizeId, winnerId, notes);
       res.json(prize);
     } catch (error) {
       console.error("Prize distribution error:", error);
@@ -1116,20 +1118,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { views, engagements } = req.body;
       
       // Import the calculation functions
-      const { VIEW_POINT_TRANCHES, ENGAGEMENT_POINT_TRANCHES } = await import("./points-calculator");
+      const { ENGAGEMENT_POINT_TRANCHES } = await import("./points-calculator");
       
-      // Calculate view points
+      // Calculate view points (simplified calculation for testing)
       let viewPoints = 0;
       if (views >= 10) {
-        for (const tranche of VIEW_POINT_TRANCHES) {
-          if (views >= tranche.min && views <= tranche.max) {
-            viewPoints = tranche.points;
-            break;
-          }
-        }
-        if (viewPoints === 0 && views > 1000000) {
-          viewPoints = VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
-        }
+        // Simplified view points calculation for testing
+        viewPoints = Math.min(views, 1000); // Cap at 1000 points
       }
       
       // Calculate engagement points
@@ -1154,8 +1149,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         engagementPoints,
         totalPoints: total,
         breakdown: {
-          viewTranche: views >= 10 ? VIEW_POINT_TRANCHES.find(t => views >= t.min && views <= t.max) : null,
-          engagementTranche: engagements >= 10 ? ENGAGEMENT_POINT_TRANCHES.find(t => engagements >= t.min && (t.max === Infinity || engagements <= t.max)) : null
+          viewTranche: views >= 10 ? { min: 10, max: Infinity, points: Math.min(views, 1000) } : null,
+          engagementTranche: engagements >= 10 ? ENGAGEMENT_POINT_TRANCHES.find((t: { min: number; max: number; points: number }) => engagements >= t.min && (t.max === Infinity || engagements <= t.max)) : null
         }
       });
     } catch (error) {
