@@ -253,12 +253,11 @@ export default function PostsSection() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-8" data-testid="posts-section">
       <header className="mb-6">
-        <h2 className="text-2xl font-semibold text-gray-900">Social Media Posts</h2>
+        <h2 className="text-2xl font-semibold text-[#ffffff]">Social Media Posts</h2>
         <p className="text-sm text-gray-600">
           Latest Instagram and TikTok posts from our community ({posts?.length || 0} posts)
         </p>
       </header>
-
       {posts && posts.length === 0 ? (
         <div className="text-center py-12">
           <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full flex items-center justify-center">
