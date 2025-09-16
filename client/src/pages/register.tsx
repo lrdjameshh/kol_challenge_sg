@@ -238,7 +238,7 @@ export default function Register() {
 
           <div className="mt-4 p-3 bg-amber-50 rounded-lg">
             <p className="text-xs text-amber-800">
-              <strong>Note:</strong> Only @hungryhub.com email addresses are allowed for registration.
+              <strong>Note:</strong> By creating an account, you accept our Terms.
             </p>
           </div>
         </CardContent>
