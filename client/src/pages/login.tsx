@@ -72,10 +72,10 @@ export default function Login() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold text-hungryhub-dark">
-            🍽️ HungryHub Staff
+            HungryHub
           </CardTitle>
           <CardDescription>
-            Login to access the advocacy platform
+            Login to join the Challenge !
           </CardDescription>
         </CardHeader>
         <CardContent>

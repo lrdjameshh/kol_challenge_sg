@@ -100,7 +100,7 @@ export default function Register() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold text-hungryhub-dark">
-            🍽️ {t('joinStaff')}
+             {t('Join the Challenge')}
           </CardTitle>
           <CardDescription>
             {t('createAccount')}
@@ -238,7 +238,7 @@ export default function Register() {
 
           <div className="mt-4 p-3 bg-amber-50 rounded-lg">
             <p className="text-xs text-amber-800">
-              <strong>Note:</strong> By creating an account, you accept our Terms.
+              <strong>Note:</strong> By creating an account, you accept our Terms & Conditions, and privacy policy.
             </p>
           </div>
         </CardContent>

@@ -109,7 +109,7 @@ export default function Leaderboard() {
         </h1>
         <div className="bg-hungryhub-beige border border-hungryhub-red/30 rounded-lg p-4 mb-6">
           <p className="text-hungryhub-dark font-medium">
-            Track the competition as influencers battle for the ultimate Thailand getaway. Rankings update twice a day based on total video views.
+            Track your performance against Singapore's top food influencers. Most views wins an all-expenses-paid trip to Thailand!
           </p>
         </div>
       </div>

@@ -58,7 +58,7 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   }
   return true;
 }, {
-  message: "Please enter a valid URL (https://, www.) or platform name (e.g., 'Apple App Store', 'Google Play')",
+  message: "Please enter a valid URL (https://, www.) ",
   path: ["postUrl"],
 }).refine((data) => {
   // Require restaurant name for Challenge ID 4 (The Underdog Challenge)
@@ -324,7 +324,7 @@ export default function SubmitPost() {
                   <span className="text-2xl">📱</span>
                   Content Submission Portal
                 </h2>
-                <p className="text-white-400">Fill out the form below to submit your content</p>
+                <p className="text-gray-400">Fill out the form below to submit your content</p>
               </div>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -495,16 +495,16 @@ export default function SubmitPost() {
                   name="postUrl"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white">🔗 Content Link or Platform</FormLabel>
+                      <FormLabel className="text-white">🔗 Content Link</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="https://tiktok.com/@yourpost, www.instagram.com/p/yourpost, or 'Apple App Store'" 
+                          placeholder="https://tiktok.com/@yourpost, www.instagram.com/p/yourpost " 
                           {...field}
                           className="bg-white/10 border-white/20 text-white placeholder-white/50"
                         />
                       </FormControl>
                       <p className="text-sm text-white/70">
-                        Paste the direct link (https://, www.) or enter platform name (e.g., "Apple App Store", "Google Play", "LinkedIn")
+                        Paste the direct link (https://, www.) or enter platform name
                       </p>
                       <FormMessage />
                     </FormItem>
@@ -640,7 +640,7 @@ export default function SubmitPost() {
                           />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                          <FormLabel className="text-sm text-white">I tagged @HungryHub in my post</FormLabel>
+                          <FormLabel className="text-sm text-white">I tagged @HungryHub_sg in my post</FormLabel>
                         </div>
                       </FormItem>
                     )}

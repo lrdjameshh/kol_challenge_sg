@@ -273,6 +273,39 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        {/* Challenge Timeline Section */}
+        <div className="px-4 pb-20">
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+              <div className="flex items-center justify-center gap-3 mb-6">
+                <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center">
+                  <Calendar className="w-5 h-5 text-green-400" />
+                </div>
+                <h2 className="text-2xl font-bold text-white">
+                  Challenge Timeline
+                </h2>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
+                  <span className="text-gray-300">Challenge Launch:</span>
+                  <span className="text-white font-semibold">December 1, 2024</span>
+                </div>
+                
+                <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
+                  <span className="text-gray-300">Submission Deadline:</span>
+                  <span className="text-white font-semibold">December 31, 2024</span>
+                </div>
+                
+                <div className="flex justify-between items-center py-3">
+                  <span className="text-gray-300">Winner Announcement:</span>
+                  <span className="text-green-400 font-semibold">January 2, 2025</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
