@@ -11,6 +11,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import PostsSection from "@/components/PostsSection";
 
 export default function Home() {
   const { data: users } = useQuery({
@@ -305,6 +306,11 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Instagram Posts Section */}
+        <div className="bg-hungryhub-beige py-20">
+          <PostsSection />
         </div>
       </div>
     </div>

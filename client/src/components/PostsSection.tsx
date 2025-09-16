@@ -29,13 +29,18 @@ interface DatabasePost {
   socialAccountDisplayName: string | null;
 }
 
-function parseInstagramShortcode(url: string): string | null {
+function parseInstagramContent(url: string): { shortcode: string; pathSegment: string } | null {
   try {
     const u = new URL(url);
     // handles /p/<code>/ or /reel/<code>/ or /tv/<code>/
     const parts = u.pathname.split("/").filter(Boolean);
     const idx = parts.findIndex(p => ["p", "reel", "tv"].includes(p));
-    if (idx >= 0 && parts[idx + 1]) return parts[idx + 1];
+    if (idx >= 0 && parts[idx + 1]) {
+      return {
+        shortcode: parts[idx + 1],
+        pathSegment: parts[idx]
+      };
+    }
   } catch {}
   return null;
 }
@@ -55,10 +60,10 @@ function PostCard({ post }: { post: DatabasePost }) {
   let title = "";
 
   if (postUrl && post.platform === "instagram") {
-    const code = parseInstagramShortcode(postUrl);
-    if (code) {
-      iframeSrc = `https://www.instagram.com/p/${code}/embed`;
-      title = "Instagram reel embed";
+    const content = parseInstagramContent(postUrl);
+    if (content) {
+      iframeSrc = `https://www.instagram.com/${content.pathSegment}/${content.shortcode}/embed`;
+      title = `Instagram ${content.pathSegment} embed`;
     }
   }
 
