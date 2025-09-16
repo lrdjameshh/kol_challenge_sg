@@ -173,13 +173,12 @@ export default function PostsSection() {
   const { t } = useLanguage();
 
   const { data: posts, isLoading, error } = useQuery<DatabasePost[]>({
-    queryKey: ["/api/posts/paginated"],
-    select: (data: any) => {
-      // Extract posts from paginated response and filter for Instagram
-      const postsList = data?.posts || [];
-      return postsList.filter((post: DatabasePost) => 
+    queryKey: ["/api/posts"],
+    select: (data: DatabasePost[]) => {
+      // Filter for Instagram posts from main posts endpoint
+      return data?.filter((post: DatabasePost) => 
         post.platform === "instagram" && post.postUrl
-      );
+      ) || [];
     }
   });
 
