@@ -3,9 +3,10 @@ import { useState, useCallback, useEffect } from "react";
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link } from "lucide-react";
+import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link, User } from "lucide-react";
 import { Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -39,6 +40,53 @@ interface UserLeaderboard {
   totalPosts: number;
   totalPoints: number;
   totalViews: number;
+}
+
+function parseInstagramContent(url: string): { shortcode: string; pathSegment: string } | null {
+  try {
+    const u = new URL(url);
+    // handles /p/<code>/ or /reel/<code>/ or /tv/<code>/
+    const parts = u.pathname.split("/").filter(Boolean);
+    const idx = parts.findIndex(p => ["p", "reel", "tv"].includes(p));
+    if (idx >= 0 && parts[idx + 1]) {
+      return {
+        shortcode: parts[idx + 1],
+        pathSegment: parts[idx]
+      };
+    }
+  } catch {}
+  return null;
+}
+
+function parseTiktokVideoId(url: string): string | null {
+  try {
+    const u = new URL(url);
+    // Typical: /@user/video/1234567890 or /@user/photo/1234567890
+    const m = u.pathname.match(/\/(video|photo)\/(\d+)/);
+    if (m) return m[2];
+  } catch {}
+  return null;
+}
+
+function PlatformBadge({ platform }: { platform: string }) {
+  if (platform === "instagram") {
+    return (
+      <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
+        Instagram
+      </Badge>
+    );
+  } else if (platform === "tiktok") {
+    return (
+      <Badge className="bg-gradient-to-r from-black to-red-500 text-white text-xs">
+        TikTok
+      </Badge>
+    );
+  }
+  return (
+    <Badge className="bg-gray-500 text-white text-xs">
+      {platform}
+    </Badge>
+  );
 }
 
 export default function Leaderboard() {
@@ -318,53 +366,132 @@ Rankings & Prize Winners
           </CardHeader>
           <CardContent>
             {recentPosts && recentPosts.length > 0 ? (
-              <div className="space-y-4">
-                {recentPosts.slice(0, 10).map((post) => (
-                  <div 
-                    key={post.id} 
-                    className="flex items-center justify-between p-4 bg-hungryhub-beige/50 rounded-lg hover:bg-hungryhub-beige transition-colors"
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Badge className={`${
-                          post.platform === 'tiktok' ? 'bg-hungryhub-dark text-white' :
-                          post.platform === 'instagram' ? 'bg-hungryhub-beige text-hungryhub-red' :
-                          'bg-hungryhub-beige text-hungryhub-red'
-                        }`}>
-                          {post.platform}
-                        </Badge>
-                        <Badge variant={
-                          post.status === 'approved' ? 'default' :
-                          post.status === 'pending' ? 'secondary' :
-                          'destructive'
-                        }>
-                          {post.status}
-                        </Badge>
-                      </div>
-                      <h4 className="font-medium">{post.challengeName}</h4>
-                      {post.customDescription && (
-                        <p className="text-sm text-gray-600 mt-1">{post.customDescription}</p>
-                      )}
-                      <div className="flex items-center gap-2 mt-2">
-                        <div className="text-sm text-hungryhub-red font-medium">
-                          👤 {post.userName || 'Unknown User'}
-                        </div>
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">
-                        {new Date(post.createdAt).toLocaleDateString()}
-                      </div>
-                    </div>
-                    <a
-                      href={post.postUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-hungryhub-red text-white rounded-md hover:bg-hungryhub-dark transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      View Post
-                    </a>
-                  </div>
-                ))}
+              <div className="space-y-6">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {recentPosts.slice(0, 12).map((post) => {
+                    const { postUrl, userName, views, engagements, createdAt, customDescription } = post;
+                    
+                    let iframeSrc = "";
+                    let title = "";
+
+                    if (postUrl && post.platform === "instagram") {
+                      const content = parseInstagramContent(postUrl);
+                      if (content) {
+                        iframeSrc = `https://www.instagram.com/${content.pathSegment}/${content.shortcode}/embed`;
+                        title = `Instagram ${content.pathSegment} embed`;
+                      }
+                    } else if (postUrl && post.platform === "tiktok") {
+                      const videoId = parseTiktokVideoId(postUrl);
+                      if (videoId) {
+                        iframeSrc = `https://www.tiktok.com/embed/v2/${videoId}`;
+                        title = "TikTok video embed";
+                      }
+                    }
+
+                    const displayName = userName || "Unknown User";
+                    const userInitials = displayName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase();
+
+                    return (
+                      <Card key={post.id} className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow duration-300">
+                        <CardContent className="p-0">
+                          {/* Header */}
+                          <div className="p-4 flex items-center justify-between border-b border-gray-100">
+                            <div className="flex items-center gap-3">
+                              <Avatar className="w-8 h-8">
+                                <AvatarFallback className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs">
+                                  {userInitials}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div>
+                                <p className="font-medium text-sm text-gray-900">{displayName}</p>
+                                <p className="text-xs text-gray-500 flex items-center gap-1">
+                                  <Calendar className="w-3 h-3" />
+                                  {new Date(createdAt).toLocaleDateString()}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <PlatformBadge platform={post.platform} />
+                              {postUrl && (
+                                <Button variant="ghost" size="sm" asChild className="text-xs">
+                                  <a
+                                    href={postUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="Open original post"
+                                  >
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Embed */}
+                          <div className="w-full bg-gray-50 aspect-[9/16] flex items-center justify-center">
+                            {iframeSrc ? (
+                              <iframe
+                                src={iframeSrc}
+                                title={title}
+                                className="w-full h-full"
+                                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                allowFullScreen
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="p-6 text-center">
+                                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full flex items-center justify-center">
+                                  <User className="w-8 h-8 text-purple-500" />
+                                </div>
+                                <p className="text-sm text-gray-600 mb-2">Preview unavailable</p>
+                                {postUrl && (
+                                  <Button variant="outline" size="sm" asChild>
+                                    <a
+                                      href={postUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-xs"
+                                    >
+                                      View on {post.platform === "tiktok" ? "TikTok" : "Instagram"}
+                                    </a>
+                                  </Button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Footer with stats and description */}
+                          {(customDescription || views > 0 || engagements > 0) && (
+                            <div className="p-4 space-y-3">
+                              {/* Stats */}
+                              {(views > 0 || engagements > 0) && (
+                                <div className="flex items-center gap-4">
+                                  {views > 0 && (
+                                    <div className="flex items-center gap-1 text-gray-600">
+                                      <Eye className="w-4 h-4" />
+                                      <span className="text-sm font-medium">{views.toLocaleString()}</span>
+                                    </div>
+                                  )}
+                                  {engagements > 0 && (
+                                    <div className="flex items-center gap-1 text-gray-600">
+                                      <span className="text-sm">💝</span>
+                                      <span className="text-sm font-medium">{engagements.toLocaleString()}</span>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                              
+                              {/* Description */}
+                              {customDescription && (
+                                <p className="text-sm text-gray-700 leading-relaxed">{customDescription}</p>
+                              )}
+                            </div>
+                          )}
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
                 
                 {/* Load More Button */}
                 {hasNextPage && (
