@@ -11,7 +11,6 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Leaderboard from "@/pages/leaderboard";
 import SubmitPost from "@/pages/submit-post";
-import Rewards from "@/pages/rewards";
 import Prizes from "@/pages/prizes";
 import AdminDatabase from "@/pages/admin-database";
 import AdminGuard from "@/components/admin-guard";

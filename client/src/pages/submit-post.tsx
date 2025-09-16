@@ -10,11 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { apiRequest } from "@/lib/queryClient";
 import { queryClient } from "@/lib/queryClient";
 import { Challenge, Post, SocialAccount } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
@@ -28,7 +25,6 @@ const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.obje
   contentType: z.literal("video"),
   socialAccountId: z.number().optional(),
   postUrl: z.string().optional(),
-  photoFile: z.any().optional(),
   challengeType: z.enum(["preset", "custom"]),
   challengeId: z.number().optional(),
   customDescription: z.string().optional(),
@@ -89,8 +85,6 @@ export default function SubmitPost() {
   const { t } = useLanguage();
   const [challengeType, setChallengeType] = useState<"preset" | "custom">("preset");
   const [showAddAccount, setShowAddAccount] = useState(false);
-  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
-  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
 
   const { data: allChallenges, isLoading: challengesLoading } = useQuery<Challenge[]>({
     queryKey: ["/api/challenges/active"],
@@ -125,7 +119,6 @@ export default function SubmitPost() {
       contentType: "video" as const,
       socialAccountId: undefined,
       postUrl: "",
-      photoFile: null,
       challengeType: "preset",
       challengeId: undefined,
       customDescription: "",
@@ -183,32 +176,6 @@ export default function SubmitPost() {
   });
 
 
-  // Photo upload function
-  const uploadPhoto = async (file: File): Promise<string> => {
-    const formData = new FormData();
-    formData.append('photo', file);
-
-    // Get auth token from localStorage
-    const token = localStorage.getItem("auth_token");
-    const headers: HeadersInit = {};
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
-
-    const response = await fetch('/api/upload/review-photo', {
-      method: 'POST',
-      headers,
-      body: formData,
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || 'Failed to upload photo');
-    }
-
-    const data = await response.json();
-    return data.photoUrl;
-  };
 
   const submitPostMutation = useMutation({
     mutationFn: async (data: z.infer<typeof formSchema>) => {
@@ -251,8 +218,6 @@ export default function SubmitPost() {
         description: "Your submission is being reviewed.",
       });
       form.reset();
-      setUploadedPhotoUrl(null);
-      setIsUploadingPhoto(false);
       queryClient.invalidateQueries({ queryKey: ["/api/posts"] });
     },
     onError: (error: any) => {
