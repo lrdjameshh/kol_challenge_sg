@@ -1232,7 +1232,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Social accounts endpoints
   app.get("/api/social-accounts", async (req, res) => {
     try {
-      const accounts = await db.select().from(socialAccounts).where(eq(socialAccounts.isActive, true));
+      // Get userId from authentication session
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        res.status(401).json({ message: "Authentication required" });
+        return;
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        res.status(401).json({ message: "Invalid or expired token" });
+        return;
+      }
+
+      // Only return social accounts for the authenticated user
+      const accounts = await storage.getSocialAccounts(session.userId);
       res.json(accounts);
     } catch (error) {
       console.error("Error fetching social accounts:", error);

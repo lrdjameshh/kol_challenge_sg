@@ -92,7 +92,7 @@ export default function Register() {
     },
     onSuccess: (data) => {
       // Store authentication token
-      localStorage.setItem('auth-token', data.token);
+      localStorage.setItem('auth_token', data.token);
       
       toast({
         title: "Registration successful!",
