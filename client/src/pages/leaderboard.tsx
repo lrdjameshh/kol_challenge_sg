@@ -3,10 +3,10 @@ import { useState, useCallback, useEffect } from "react";
 import { useQuery, useInfiniteQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link, User } from "lucide-react";
+import { ExternalLink, Trophy, Users, Calendar, Eye, ArrowLeft, Copy, Link, User, Crown, Heart } from "lucide-react";
 import { Post } from "@shared/schema";
 import { PointDetailsDialog } from "@/components/PointDetailsDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -36,10 +36,15 @@ interface UserDetails {
 }
 
 interface UserLeaderboard {
+  id: number;
   userName: string;
+  photo: string | null;
   totalPosts: number;
   totalPoints: number;
   totalViews: number;
+  totalLikes: number;
+  primarySocialHandle: string | null;
+  primarySocialPlatform: string | null;
 }
 
 function parseInstagramContent(url: string): { shortcode: string; pathSegment: string } | null {
@@ -168,193 +173,107 @@ export default function Leaderboard() {
 
       {/* Individual Leaderboard */}
       <div className="mb-12">
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Trophy className="h-5 w-5 text-hungryhub-red" />
-Rankings & Prize Winners
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {userLeaderboard?.map((user, index) => (
-                <div 
-                  key={user.userName} 
-                  className={`flex items-center justify-between p-4 rounded-lg border-2 transition-all ${
-                    index === 0 ? 'bg-hungryhub-beige border-hungryhub-red' :
-                    index === 1 ? 'bg-hungryhub-beige/70 border-hungryhub-red/70' :
-                    index === 2 ? 'bg-hungryhub-beige/50 border-hungryhub-red/50' :
-                    'bg-white border-hungryhub-red/20'
-                  }`}
-                >
+        <div className="space-y-4">
+          {userLeaderboard?.map((user, index) => {
+            const getRankIcon = (position: number) => {
+              if (position === 0) {
+                return <Crown className="h-6 w-6 text-yellow-500" data-testid={`rank-icon-${position + 1}`} />;
+              } else if (position === 1) {
+                return <Trophy className="h-6 w-6 text-gray-400" data-testid={`rank-icon-${position + 1}`} />;
+              } else if (position === 2) {
+                return <Trophy className="h-6 w-6 text-orange-600" data-testid={`rank-icon-${position + 1}`} />;
+              } else {
+                return (
+                  <div 
+                    className="w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-600 text-sm font-medium"
+                    data-testid={`rank-number-${position + 1}`}
+                  >
+                    #{position + 1}
+                  </div>
+                );
+              }
+            };
+
+            const userInitials = user.userName?.split(' ')
+              .map((n: string) => n[0])
+              .join('')
+              .substring(0, 2)
+              .toUpperCase() || 'U';
+
+            const formatNumber = (num: number | null | undefined) => {
+              if (!num || num === 0) return '0';
+              if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+              if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+              return num.toString();
+            };
+
+            return (
+              <Card 
+                key={user.id || user.userName} 
+                className="bg-white border border-gray-200 shadow-sm rounded-lg p-4 hover:shadow-md transition-all duration-200"
+                data-testid={`leaderboard-card-${index + 1}`}
+              >
+                <div className="flex items-center justify-between">
+                  {/* Left side - Rank, Avatar, User Info */}
                   <div className="flex items-center gap-4">
-                    <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold text-lg ${
-                      index === 0 ? 'bg-hungryhub-red text-white' :
-                      index === 1 ? 'bg-hungryhub-red/80 text-white' :
-                      index === 2 ? 'bg-hungryhub-red/60 text-white' :
-                      'bg-hungryhub-red/20 text-hungryhub-dark'
-                    }`}>
-                      {index + 1}
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">{user.userName}</h3>
+                    {getRankIcon(index)}
+                    
+                    <Avatar className="h-12 w-12" data-testid={`avatar-${index + 1}`}>
+                      {user.photo ? (
+                        <AvatarImage src={user.photo} alt={user.userName} />
+                      ) : null}
+                      <AvatarFallback className="bg-gray-200 text-gray-700 font-semibold">
+                        {userInitials}
+                      </AvatarFallback>
+                    </Avatar>
+
+                    <div className="flex flex-col">
+                      <h3 className="text-lg font-semibold text-gray-900" data-testid={`username-${index + 1}`}>
+                        {user.userName}
+                      </h3>
+                      {user.primarySocialHandle && (
+                        <p className="text-orange-600 text-sm font-medium" data-testid={`social-handle-${index + 1}`}>
+                          @{user.primarySocialHandle}
+                        </p>
+                      )}
+                      <div className="flex items-center gap-1 text-gray-600 text-sm">
+                        <Users className="h-4 w-4" />
+                        <span data-testid={`posts-count-${index + 1}`}>
+                          {user.totalPosts || 0} posts
+                        </span>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-hungryhub-red">
-{(user.totalPoints || 0).toLocaleString()} {t('points')}
+
+                  {/* Right side - Stats */}
+                  <div className="flex items-center gap-6">
+                    {/* Views */}
+                    <div className="text-center">
+                      <div className="flex items-center gap-1 text-gray-600 mb-1">
+                        <Eye className="h-4 w-4 text-blue-500" />
+                        <span className="text-xs text-gray-500">Views</span>
                       </div>
-                      <div className="text-sm text-gray-600">
-{(user.totalPosts || 0).toLocaleString()} {t('posts')} • {(user.totalViews || 0).toLocaleString()} {t('views')}
+                      <div className="text-2xl font-bold text-blue-500" data-testid={`views-${index + 1}`}>
+                        {formatNumber(user.totalViews)}
                       </div>
                     </div>
-                    <Dialog>
-                      <DialogTrigger asChild>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => setSelectedUser(user.userName)}
-                        >
-                          <Eye className="h-4 w-4 mr-2" />
-{t('viewDetails')}
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-                        <DialogHeader>
-                          <DialogTitle className="flex items-center gap-2">
-                            <Trophy className="h-5 w-5 text-hungryhub-red" />
-{user.userName} - User Details
-                          </DialogTitle>
-                        </DialogHeader>
-                        
-                        {detailsLoading ? (
-                          <div className="text-center p-8">Loading user details...</div>
-                        ) : userDetails ? (
-                          <div className="space-y-6">
-                            {/* User Summary */}
-                            <div className="grid grid-cols-3 gap-4 p-4 bg-hungryhub-beige rounded-lg">
-                              <div className="text-center">
-                                <div className="text-2xl font-bold text-hungryhub-red">
-                                  {(userDetails.totals.totalPoints || 0).toLocaleString()}
-                                </div>
-                                <div className="text-sm text-gray-600">{t('totalPoints')}</div>
-                              </div>
-                              <div className="text-center">
-                                <div className="text-2xl font-bold text-hungryhub-red">
-                                  {(userDetails.totals.totalPosts || 0).toLocaleString()}
-                                </div>
-                                <div className="text-sm text-gray-600">Total Posts</div>
-                              </div>
-                              <div className="text-center">
-                                <div className="text-2xl font-bold text-hungryhub-red">
-                                  {(userDetails.totals.totalViews || 0).toLocaleString()}
-                                </div>
-                                <div className="text-sm text-gray-600">Total Views</div>
-                              </div>
-                            </div>
 
-                            {/* Posts List */}
-                            <div>
-                              <h3 className="text-lg font-semibold mb-4">User Posts</h3>
-                              <div className="space-y-3 max-h-96 overflow-y-auto">
-                                {userDetails.posts.map((post) => (
-                                  <div key={post.id} className="border border-hungryhub-red/20 rounded-lg p-4 hover:bg-hungryhub-beige/50">
-                                    <div className="flex justify-between items-start">
-                                      <div className="flex-1">
-                                        <div className="flex items-center gap-2 mb-2">
-                                          <Badge variant="outline" className="capitalize">
-                                            {post.platform}
-                                          </Badge>
-                                          <Badge variant="secondary">
-                                            {post.contentType}
-                                          </Badge>
-                                          <Badge 
-                                            variant={post.status === 'approved' ? 'default' : 
-                                                   post.status === 'rejected' ? 'destructive' : 'secondary'}
-                                          >
-                                            {post.status}
-                                          </Badge>
-                                        </div>
-                                        <h4 className="font-medium text-hungryhub-dark">
-                                          {post.challengeName}
-                                        </h4>
-                                        <p className="text-sm text-gray-600">
-                                          By {post.userName} • {new Date(post.createdAt).toLocaleDateString()}
-                                        </p>
-                                      </div>
-                                      <div className="text-right">
-                                        <div className="text-lg font-bold text-hungryhub-red">
-                                          {post.points.toLocaleString()} pts
-                                        </div>
-                                        <div className="text-sm text-gray-600">
-                                          {post.views.toLocaleString()} views
-                                        </div>
-                                        <div className="flex flex-col gap-1">
-                                          <a 
-                                            href={post.postUrl} 
-                                            target="_blank" 
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 text-hungryhub-red hover:text-hungryhub-dark text-sm"
-                                          >
-                                            <ExternalLink className="h-3 w-3" />
-                                            View Post
-                                          </a>
-                                          <PointDetailsDialog post={post} />
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                ))}
-                                {(!userDetails.posts || userDetails.posts.length === 0) && (
-                                  <p className="text-center text-gray-500 py-8">
-                                    No posts yet for this user
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        ) : null}
-                      </DialogContent>
-                    </Dialog>
+                    {/* Likes */}
+                    <div className="text-center">
+                      <div className="flex items-center gap-1 text-gray-600 mb-1">
+                        <Heart className="h-4 w-4 text-red-500" />
+                        <span className="text-xs text-gray-500">Likes</span>
+                      </div>
+                      <div className="text-2xl font-bold text-red-500" data-testid={`likes-${index + 1}`}>
+                        {formatNumber(user.totalLikes)}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Distributed Prizes Section */}
-            {distributedPrizes && distributedPrizes.length > 0 && (
-              <div className="mt-8 pt-6 border-t">
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                  🏆 Distributed Prizes & Winners
-                </h3>
-                <div className="grid gap-3">
-                  {distributedPrizes.map((prize: any) => (
-                    <div key={prize.id} className="flex items-center justify-between p-3 bg-hungryhub-beige border border-hungryhub-red/30 rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-hungryhub-red rounded-full flex items-center justify-center text-white font-bold text-sm">
-                          {prize.distributionWeek || 'S'}
-                        </div>
-                        <div>
-                          <h4 className="font-medium text-hungryhub-dark">{prize.name}</h4>
-                          <p className="text-sm text-hungryhub-dark/70">{prize.howToWin}</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="font-semibold text-hungryhub-dark capitalize">
-                          🏆 {prize.winnerUserName || 'Winner TBD'}
-                        </div>
-                        <div className="text-sm text-hungryhub-dark/70">
-                          {prize.distributedAt ? new Date(prize.distributedAt).toLocaleDateString() : 'Recently'}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+              </Card>
+            );
+          })}
+        </div>
       </div>
 
      

@@ -53,7 +53,7 @@ export interface IStorage {
   completePrizeDistribution(id: number, adminUserId: number): Promise<PrizeDistribution>;
 
   // Leaderboard
-  getIndividualLeaderboard(): Promise<User[]>;
+  getIndividualLeaderboard(): Promise<any[]>;
 
   // Social Accounts
   createSocialAccount(socialAccount: InsertSocialAccount): Promise<SocialAccount>;
@@ -275,11 +275,24 @@ export class DatabaseStorage implements IStorage {
 
 
   // Leaderboard
-  async getIndividualLeaderboard(): Promise<User[]> {
-    return await db
-      .select()
+  async getIndividualLeaderboard(): Promise<any[]> {
+    const result = await db
+      .select({
+        id: users.id,
+        userName: users.fullName,
+        email: users.email,
+        photo: users.photo,
+        totalPoints: users.totalEarnings,
+        totalPosts: sql<number>`COALESCE((SELECT COUNT(*) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalPosts'),
+        totalViews: sql<number>`COALESCE((SELECT SUM(${posts.views}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalViews'),
+        totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalLikes'),
+        primarySocialHandle: sql<string>`(SELECT ${socialAccounts.username} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialHandle'),
+        primarySocialPlatform: sql<string>`(SELECT ${socialAccounts.platform} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialPlatform')
+      })
       .from(users)
       .orderBy(desc(users.totalEarnings));
+    
+    return result;
   }
 
 
