@@ -98,6 +98,17 @@ export const registerUserSchema = z.object({
   photo: z.string().optional(),
 });
 
+// Extended registration schema with social media accounts
+export const registerWithSocialSchema = registerUserSchema.extend({
+  socialAccounts: z.array(z.object({
+    platform: z.enum(['tiktok', 'instagram', 'linkedin', 'facebook', 'x', 'lemon8', 'pantip', 'youtube', 'threads', 'discord', 'other']),
+    username: z.string().min(1, "Username is required"),
+    displayName: z.string().min(1, "Display name is required"),
+    profileUrl: z.string().url("Must be a valid URL"),
+    createdForCampaign: z.boolean().default(false),
+  })).min(1, "At least one social media account is required")
+});
+
 export const loginUserSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1, "Password is required"),
@@ -187,6 +198,7 @@ export const challengesRelations = relations(challenges, ({ many }) => ({
 export type InsertSession = z.infer<typeof insertSessionSchema>;
 export type RegisterUser = z.infer<typeof registerUserSchema>;
 export type LoginUser = z.infer<typeof loginUserSchema>;
+export type RegisterWithSocial = z.infer<typeof registerWithSocialSchema>;
 export type InsertPost = z.infer<typeof insertPostSchema>;
 
 // Prizes table
