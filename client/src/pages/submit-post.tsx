@@ -19,6 +19,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Plus, AlertCircle, Upload, CheckCircle } from "lucide-react";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
+// ✅ COMPETITION CONTROL - Edit this to activate/deactivate submissions
+const SUBMISSIONS_ACTIVE = true; // Change to false to disable submissions
+
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
   name: z.string().min(1, "Name is required"),
@@ -267,6 +270,25 @@ export default function SubmitPost() {
             </p>
             <p className="text-green-700">
               Check back soon for new weekly challenges, or feel free to create custom content using the "Create Your Own" option when it becomes available.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Check if submissions are disabled
+  if (!SUBMISSIONS_ACTIVE) {
+    return (
+      <div className="animate-fade-in max-w-2xl mx-auto">
+        <div className="text-center py-12">
+          <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🚫 Submissions Currently Closed</h2>
+          <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+            <p className="text-lg text-red-800 mb-4">
+              Post submissions are temporarily disabled. The competition is not currently active.
+            </p>
+            <p className="text-red-700">
+              Please check back later when the next competition round opens!
             </p>
           </div>
         </div>
