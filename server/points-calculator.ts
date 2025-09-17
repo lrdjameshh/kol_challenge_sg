@@ -175,27 +175,40 @@ function calculateEngagements(post: any): number {
 
 
 async function updateUserTotals(): Promise<void> {
-  // Aggregate points by user and update user totals (only approved posts)
-  const userAggregates = await db
-    .select({
-      userId: posts.userId,
-      totalPoints: sum(posts.points),
-      totalPosts: count(),
-      totalViews: sum(posts.views)
-    })
+  // Get all approved posts
+  const allApprovedPosts = await db
+    .select()
     .from(posts)
-    .where(sql`LOWER(${posts.status}) = 'approved'`)
-    .groupBy(posts.userId);
-  
-  for (const aggregate of userAggregates) {
+    .where(sql`LOWER(${posts.status}) = 'approved'`);
+
+  // Group posts by user
+  const postsByUser: Record<number, any[]> = {};
+  for (const post of allApprovedPosts) {
+    if (!postsByUser[post.userId]) postsByUser[post.userId] = [];
+    postsByUser[post.userId].push(post);
+  }
+
+  // Calculate totals for each user (only top 3 posts by views)
+  for (const [userIdStr, userPosts] of Object.entries(postsByUser)) {
+    const userId = Number(userIdStr);
+    
+    // Sort posts by views (descending) and take top 3
+    const top3Posts = [...userPosts]
+      .sort((a, b) => (b.views || 0) - (a.views || 0))
+      .slice(0, 3);
+    
+    const totalPoints = userPosts.reduce((sum, post) => sum + (post.points || 0), 0);
+    const totalPosts = userPosts.length;
+    const totalViews = top3Posts.reduce((sum, post) => sum + (post.views || 0), 0); // Only top 3 posts
+    
     await db
       .update(users)
       .set({
-        totalPosts: Number(aggregate.totalPosts) || 0,
-        totalViews: Number(aggregate.totalViews) || 0,
-        totalEarnings: Number(aggregate.totalPoints) || 0 // Using points as earnings for now
+        totalPosts: totalPosts,
+        totalViews: totalViews, // Only views from top 3 posts
+        totalEarnings: totalPoints
       })
-      .where(eq(users.id, aggregate.userId));
+      .where(eq(users.id, userId));
   }
 }
 
