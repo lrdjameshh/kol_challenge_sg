@@ -403,10 +403,10 @@ export default function SubmitPost() {
                                 name="platform"
                                 render={({ field }) => (
                                   <FormItem>
-                                    <FormLabel className="text-white">Platform</FormLabel>
+                                    <FormLabel className="text-black">Platform</FormLabel>
                                     <FormControl>
                                       <Select onValueChange={field.onChange}>
-                                        <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                                        <SelectTrigger className="bg-white/10 border-gray/20 text-black">
                                           <SelectValue placeholder="Select platform" />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -429,9 +429,9 @@ export default function SubmitPost() {
                                   name="username"
                                   render={({ field }) => (
                                     <FormItem>
-                                      <FormLabel className="text-white">Username</FormLabel>
+                                      <FormLabel className="text-black">Username</FormLabel>
                                       <FormControl>
-                                        <Input placeholder="@username" {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
+                                        <Input placeholder="@username" {...field} className="bg-white/10 border-gray/20 text-black placeholder-white/50" />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -443,9 +443,9 @@ export default function SubmitPost() {
                                   name="displayName"
                                   render={({ field }) => (
                                     <FormItem>
-                                      <FormLabel className="text-white">Display Name</FormLabel>
+                                      <FormLabel className="text-black">Display Name</FormLabel>
                                       <FormControl>
-                                        <Input placeholder="Your Name" {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
+                                        <Input placeholder="Your Name" {...field} className="bg-white/10 border-gray/20 text-black placeholder-white/50" />
                                       </FormControl>
                                       <FormMessage />
                                     </FormItem>
@@ -458,9 +458,9 @@ export default function SubmitPost() {
                                 name="profileUrl"
                                 render={({ field }) => (
                                   <FormItem>
-                                    <FormLabel className="text-white">Profile URL</FormLabel>
+                                    <FormLabel className="text-black">Profile URL</FormLabel>
                                     <FormControl>
-                                      <Input placeholder="https://..." {...field} className="bg-white/10 border-white/20 text-white placeholder-white/50" />
+                                      <Input placeholder="https://..." {...field} className="bg-white/10 border-gray/20 text-black placeholder-white/50" />
                                     </FormControl>
                                     <FormMessage />
                                   </FormItem>

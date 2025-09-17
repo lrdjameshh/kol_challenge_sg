@@ -168,7 +168,7 @@ export default function Home() {
               <div className="flex items-center justify-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
                 <span className="text-sm font-medium text-green-400">
-                  Challenge Starts October 1st
+                  Challenge Starts October 6th
                 </span>
               </div>
             </div>
@@ -197,7 +197,7 @@ export default function Home() {
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
                     Yes. Reposts are allowed as long as they are published
-                    during October 2025 with the correct hashtag and tag, and
+                    after 6th October 2025 with the correct hashtag and tag, and
                     the restaurant/menu featured is still relevant and available
                     on HungryHub.
                   </AccordionContent>
@@ -298,7 +298,7 @@ export default function Home() {
                     i still particiapte?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    Yes, any post published between October 1 and October 31
+                    Yes, any post published between October 6 and October 31
                     will taken in consideration as long as the post has been
                     submited on this site.
                   </AccordionContent>
@@ -334,7 +334,7 @@ export default function Home() {
                 <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
                   <span className="text-gray-300">Challenge Launch:</span>
                   <span className="text-white font-semibold">
-                    October 1, 2024
+                    October 6, 2024
                   </span>
                 </div>
 

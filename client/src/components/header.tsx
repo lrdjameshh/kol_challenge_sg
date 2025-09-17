@@ -65,7 +65,9 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <LanguageToggle />
+            <div className="hidden md:block">
+              <LanguageToggle />
+            </div>
             <div className="hidden md:block">
               {user ? (
                 <ProfilePopup />
@@ -117,7 +119,7 @@ export default function Header() {
             ))}
             <div className="pt-4 border-t border-gray-200 mt-4 space-y-3">
               <div className="flex justify-center">
-                <LanguageToggle />
+                <LanguageToggle className="bg-hungryhub-beige text-hungryhub-dark border-hungryhub-red" />
               </div>
               {user ? (
                 <ProfilePopup />

@@ -27,7 +27,7 @@ export default function Terms() {
             <section>
               <h2 className="text-xl font-semibold text-hungryhub-dark mb-3">3. Competition Period</h2>
               <div className="space-y-2 text-gray-700">
-                <p><strong>Start:</strong> 1 October 2025, 00:00 (SGT)</p>
+                <p><strong>Start:</strong> 6 October 2025, 00:00 (SGT)</p>
                 <p><strong>End:</strong> 31 October 2025, 23:59 (SGT)</p>
               </div>
             </section>
@@ -36,7 +36,9 @@ export default function Terms() {
               <h2 className="text-xl font-semibold text-hungryhub-dark mb-3">4. How to Enter</h2>
               <div className="space-y-2 text-gray-700">
                 <p>Post original or reposted content on TikTok or Instagram Reels during the competition period.</p>
-                <p>Content must feature a HungryHub partner restaurant (visited independently or via HungryHub booking).</p>
+                <p>Content must feature a HungryHub partner restaurant, whether visited independently or through a HungryHub booking.</p>
+                <p>You must be the rightful owner of any content submitted to the competition. Submitting content that you do not own will result in immediate     disqualification.</p>
+
                 <p><strong>Each entry must include:</strong></p>
                 <ul className="list-disc list-inside ml-4 space-y-1">
                   <li><strong>Hashtag:</strong> #HungryHubSG</li>
@@ -59,7 +61,7 @@ export default function Terms() {
               <h2 className="text-xl font-semibold text-hungryhub-dark mb-3">6. Prizes</h2>
               <div className="space-y-3 text-gray-700">
                 <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                  <p className="font-semibold">🥇 1st Place: 5-day, all-expenses-paid trip to Thailand (economy flights, 4★ hotel, meals via HungryHub vouchers, subject to blackout dates).</p>
+                  <p className="font-semibold">🥇 1st Place: 3-day, all-expenses-paid trip to Thailand (economy flights, 5★ hotel, meals via HungryHub vouchers, subject to blackout dates).</p>
                 </div>
                 <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
                   <p className="font-semibold">🥈 2nd Place: SGD $300 HungryHub gift card.</p>
@@ -88,7 +90,7 @@ export default function Terms() {
             <section>
               <h2 className="text-xl font-semibold text-hungryhub-dark mb-3">9. Winner Announcement</h2>
               <div className="space-y-2 text-gray-700">
-                <p>Winners will be announced on HungryHub SG social media and contacted directly by 6 November 2025.</p>
+                <p>Winners will be announced on HungryHub SG social media and contacted directly by 16 November 2025.</p>
                 <p>Winners must respond within 15 days to confirm their prize; otherwise, it may be forfeited.</p>
               </div>
             </section>

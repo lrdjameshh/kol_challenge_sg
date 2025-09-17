@@ -62,8 +62,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userData = registerUserSchema.parse(req.body);
       const user = await storage.registerUser(userData);
+      
+      // Auto-login after registration
+      const session = await storage.createSession(user.id);
+      
       const { password, ...userWithoutPassword } = user;
-      res.status(201).json({ user: userWithoutPassword });
+      res.status(201).json({ user: userWithoutPassword, token: session.token });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid registration data", errors: error.errors });

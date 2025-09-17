@@ -23,6 +23,7 @@ interface RegisterResponse {
     nickname: string;
     photo: string | null;
   };
+  token: string;
 }
 
 export default function Register() {
@@ -73,13 +74,16 @@ export default function Register() {
       return await response.json();
     },
     onSuccess: (data) => {
+      // Store authentication token
+      localStorage.setItem('auth-token', data.token);
+      
       toast({
         title: "Registration successful!",
-        description: `Welcome to HungryHub, ${data.user.fullName}! Please login with your credentials.`,
+        description: `Welcome to HungryHub, ${data.user.fullName}! Let's set up your social media accounts.`,
       });
 
-      // Redirect to login page
-      window.location.href = "/login";
+      // Redirect to social media setup page
+      window.location.href = "/social-setup";
     },
     onError: (error: any) => {
       toast({

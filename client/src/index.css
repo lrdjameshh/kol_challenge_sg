@@ -5,13 +5,13 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
+  --background: hsl(240, 40%, 97%);
   --foreground: hsl(0, 0%, 16%);
   --muted: hsl(36, 100%, 95%);
   --muted-foreground: hsl(25, 5.3%, 44.7%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(0, 0%, 16%);
-  --card: hsl(0, 0%, 100%);
+  --card: hsl(240, 100%, 99%);
   --card-foreground: hsl(0, 0%, 16%);
   --border: hsl(20, 5.9%, 90%);
   --input: hsl(20, 5.9%, 90%);
