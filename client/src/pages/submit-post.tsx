@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { queryClient } from "@/lib/queryClient";
+import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Challenge, Post, SocialAccount } from "@shared/schema";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -140,22 +140,19 @@ export default function SubmitPost() {
 
   const addAccountMutation = useMutation({
     mutationFn: async (data: z.infer<typeof socialAccountSchema>) => {
-      const response = await fetch("/api/social-accounts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        if (response.status === 409) {
-          throw new Error(`Duplicate account: This profile URL is already registered to ${errorData.duplicateAccount?.displayName}`);
+      try {
+        const response = await apiRequest("POST", "/api/social-accounts", data);
+        return response.json();
+      } catch (error: any) {
+        // Handle specific duplicate account error
+        if (error.message.includes("409")) {
+          const errorMatch = error.message.match(/{"message":"([^"]+)"/);
+          if (errorMatch) {
+            throw new Error(errorMatch[1]);
+          }
         }
-        throw new Error(errorData.message || "Failed to add account");
+        throw error;
       }
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/social-accounts"] });
