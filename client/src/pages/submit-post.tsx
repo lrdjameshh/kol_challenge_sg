@@ -287,7 +287,7 @@ export default function SubmitPost() {
             <img 
               src={sleepingCharacter} 
               alt="Sleeping character" 
-              className="w-32 h-32 mx-auto"
+              className="w-42 h-52 mx-auto"
             />
           </div>
           <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🚫 Submissions Currently Closed</h2>
