@@ -106,8 +106,27 @@ export const registerUserSchema = z.object({
   photo: z.string().optional(),
 });
 
-// Extended registration schema with social media accounts
-export const registerWithSocialSchema = registerUserSchema.extend({
+// Registration schema with password confirmation
+export const registerWithConfirmSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string().min(6, "Password confirmation is required"),
+  fullName: z.string().min(2, "Full name is required"),
+  nickname: z.string().min(2, "Nickname is required"),
+  photo: z.string().optional(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
+});
+
+// Extended registration schema with social media accounts and password confirmation
+export const registerWithSocialSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string().min(6, "Password confirmation is required"),
+  fullName: z.string().min(2, "Full name is required"),
+  nickname: z.string().min(2, "Nickname is required"),
+  photo: z.string().optional(),
   socialAccounts: z.array(z.object({
     platform: z.enum(['tiktok', 'instagram', 'linkedin', 'facebook', 'x', 'lemon8', 'pantip', 'youtube', 'threads', 'discord', 'other']),
     username: z.string().min(1, "Username is required"),
@@ -115,6 +134,9 @@ export const registerWithSocialSchema = registerUserSchema.extend({
     profileUrl: z.string().url("Must be a valid URL"),
     createdForCampaign: z.boolean().default(false),
   })).min(1, "At least one social media account is required")
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
 });
 
 export const loginUserSchema = z.object({

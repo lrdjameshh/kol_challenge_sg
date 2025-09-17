@@ -40,6 +40,7 @@ export default function Register() {
     defaultValues: {
       email: "",
       password: "",
+      confirmPassword: "",
       fullName: "",
       nickname: "",
       photo: "",
@@ -84,7 +85,9 @@ export default function Register() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: RegisterWithSocial): Promise<RegisterResponse> => {
-      const response = await apiRequest("POST", "/api/auth/register", data);
+      // Remove confirmPassword before sending to API
+      const { confirmPassword, ...registrationData } = data;
+      const response = await apiRequest("POST", "/api/auth/register", registrationData);
       return await response.json();
     },
     onSuccess: (data) => {
@@ -140,6 +143,7 @@ export default function Register() {
                         placeholder="your.email@example.com" 
                         {...field}
                         disabled={isLoading}
+                        data-testid="input-email"
                       />
                     </FormControl>
                     <FormMessage />
@@ -159,6 +163,27 @@ export default function Register() {
                         placeholder="Minimum 6 characters" 
                         {...field}
                         disabled={isLoading}
+                        data-testid="input-password"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Confirm Password</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="password" 
+                        placeholder="Re-enter your password" 
+                        {...field}
+                        disabled={isLoading}
+                        data-testid="input-confirm-password"
                       />
                     </FormControl>
                     <FormMessage />
@@ -388,6 +413,7 @@ export default function Register() {
                 type="submit" 
                 className="w-full bg-hungryhub-red hover:bg-red-600"
                 disabled={isLoading}
+                data-testid="button-create-account"
               >
 {isLoading ? t('creatingAccount') : t('createAccount')}
               </Button>
