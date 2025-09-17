@@ -33,6 +33,16 @@ export default function Footer() {
                   Submit Post
                 </Link>
               </li>
+              <li>
+                <a 
+                  href="https://www.instagram.com/marketing_hungryhub/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-orange-400 transition-colors"
+                >
+                  Contact Us
+                </a>
+              </li>
             </ul>
           </div>
 
