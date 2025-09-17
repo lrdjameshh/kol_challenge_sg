@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
-import { eq, count, sum, desc, sql, and } from "drizzle-orm";
+import { eq, count, sum, desc, sql, and, ne } from "drizzle-orm";
 import { calculatePostPoints } from "./points-calculator";
 import { ObjectStorageService, ObjectNotFoundError, objectStorageClient } from "./objectStorage";
 import multer from "multer";
@@ -630,7 +630,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Webhook endpoint to receive analyzed data from external system
   app.post("/api/webhooks/post-analysis", async (req, res) => {
     try {
-      console.log('Received webhook data:', req.body);
+      console.log('Received webhook data:', JSON.stringify(req.body, null, 2));
       
       const {
         postId,
@@ -645,25 +645,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
         CaptionLanguage,
         sentimentAnalysis,
         username,
-        Engagements
+        Engagements,
+        social_media,
+        "restaurant name": restaurantName
       } = req.body;
       
-      if (!postId) {
-        res.status(400).json({ message: "postId is required" });
-        return;
-      }
+      let existingPost;
       
-      // Find the post by ID
-      const [existingPost] = await db
-        .select()
-        .from(posts)
-        .where(eq(posts.id, postId))
-        .limit(1);
+      // Try to find post by ID first, then by URL if ID is missing  
+      if (postId) {
+        const result = await db
+          .select()
+          .from(posts)
+          .where(eq(posts.id, postId))
+          .limit(1);
+        existingPost = result[0];
+      } else if (postURL) {
+        // Try to find by URL - check both the original URL and potential variations
+        console.log('Looking for post with URL:', postURL);
+        const result = await db
+          .select()
+          .from(posts)
+          .where(eq(posts.postUrl, postURL))
+          .limit(1);
+        existingPost = result[0];
+        
+        // If not found with exact URL, try to find by URL pattern matching
+        if (!existingPost) {
+          const allPosts = await db
+            .select()
+            .from(posts)
+            .where(ne(posts.postUrl, ''));
+            
+          // Try to match by extracting video ID from URLs
+          const getVideoIdFromUrl = (url: string) => {
+            const match = url.match(/video\/(\d+)/);
+            return match ? match[1] : null;
+          };
+          
+          const incomingVideoId = getVideoIdFromUrl(postURL);
+          if (incomingVideoId) {
+            existingPost = allPosts.find(post => {
+              const postVideoId = getVideoIdFromUrl(post.postUrl || '');
+              return postVideoId === incomingVideoId;
+            });
+          }
+        }
+      }
       
       if (!existingPost) {
-        res.status(404).json({ message: "Post not found" });
+        console.log('Post not found for URL:', postURL);
+        res.status(404).json({ message: "Post not found", searchedUrl: postURL });
         return;
       }
+      
+      console.log('Found post:', existingPost.id, 'for URL:', postURL);
       
       // Prepare update data
       const updateData: any = {};
@@ -686,6 +722,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (CaptionLanguage !== undefined) updateData.captionLanguage = CaptionLanguage;
       if (sentimentAnalysis !== undefined) updateData.sentimentAnalysis = sentimentAnalysis;
       if (username !== undefined) updateData.username = username;
+      if (restaurantName !== undefined) updateData.restaurantName = restaurantName;
       
       // Parse and update post date if provided
       if (postDate) {
@@ -696,19 +733,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
       
+      // Convert string numbers to integers
+      if (views !== undefined) updateData.views = parseInt(views) || 0;
+      if (comments !== undefined) updateData.comments = parseInt(comments) || 0;
+      if (shares !== undefined) updateData.shares = parseInt(shares) || 0;
+      if (saves !== undefined) updateData.saves = parseInt(saves) || 0;
+      if (Engagements !== undefined) updateData.engagements = parseInt(Engagements) || 0;
+      
       // Update the post with analyzed data
       const [updatedPost] = await db
         .update(posts)
         .set(updateData)
-        .where(eq(posts.id, postId))
+        .where(eq(posts.id, existingPost.id))
         .returning();
       
-      console.log(`Post ${postId} updated with analyzed data:`, updateData);
+      console.log(`Post ${existingPost.id} updated with analyzed data:`, updateData);
       
       res.json({ 
         success: true, 
         message: "Post updated successfully", 
-        postId,
+        postId: existingPost.id,
+        originalUrl: existingPost.postUrl,
+        updatedUrl: postURL,
         updatedFields: Object.keys(updateData)
       });
     } catch (error) {
