@@ -293,7 +293,7 @@ export default function SubmitPost() {
           <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🚫 Submissions Currently Closed</h2>
           <div className="bg-red-50 border border-red-200 rounded-xl p-6">
             <p className="text-lg text-red-800 mb-4">
-              Post submissions are not open yet. The competition is not currently active.
+              Post submissions are not open yet, coming soon !
             </p>
             <p className="text-red-700">
               Please check back after 6 October when the next competition round opens!
