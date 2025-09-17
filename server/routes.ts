@@ -665,13 +665,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Webhook endpoint to receive analyzed data from external system
+  // Webhook endpoint to receive analyzed data from external system - FIXED FIELD NAMES
   app.post("/api/webhooks/post-analysis", async (req, res) => {
     try {
       console.log('Received webhook data:', JSON.stringify(req.body, null, 2));
       
+      // Handle array-wrapped data (webhook sends [{...}] instead of {...})
+      const webhookData = Array.isArray(req.body) ? req.body[0] : req.body;
+      
+      // Use exact field names from webhook (no renaming)
       const {
-        postId,
+        postID,
         postURL,
         postDate,
         views,
@@ -686,16 +690,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         Engagements,
         social_media,
         "restaurant name": restaurantName
-      } = req.body;
+      } = webhookData;
       
       let existingPost;
       
       // Try to find post by ID first, then by URL if ID is missing  
-      if (postId) {
+      if (postID) {
+        const postIdNumber = parseInt(postID);
         const result = await db
           .select()
           .from(posts)
-          .where(eq(posts.id, postId))
+          .where(eq(posts.id, postIdNumber))
           .limit(1);
         existingPost = result[0];
       } else if (postURL) {

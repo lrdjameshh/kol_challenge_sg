@@ -1,0 +1,19 @@
+[
+  {
+    "postURL": "https://www.tiktok.com/@mrbeast/video/7492837646817824031",
+    "postDate": "2025-04-13T16:37:23.000Z",
+    "views": 29600000,
+    "comments": 36100,
+    "shares": 24500,
+    "saves": 65501,
+    "caption": "We can stop child labor! @Feastables ",
+    "transcript": "WEBVTT\n\n\n00:00:00.100 --> 00:00:02.900\nThere are over 1.5 million kids in child labor\n\n00:00:02.901 --> 00:00:04.301\nso you can eat cheap chocolate.\n\n00:00:04.302 --> 00:00:06.781\nYou see, Big Chocolate pays their farmers so little\n\n00:00:06.782 --> 00:00:08.421\nthat they make less than a dollar a day\n\n00:00:08.422 --> 00:00:09.861\non average. And as a result,\n\n00:00:09.862 --> 00:00:13.461\n45% of children in cocoa communities work in illegal child labor.\n\n00:00:13.462 --> 00:00:15.821\nAnd I want to tell you three things that Feastables is doing\n\n00:00:15.822 --> 00:00:17.301\nto get these kids out of child labor.\n\n00:00:17.302 --> 00:00:21.181\nFirst, we pay 100% of our cacao farmers a Living Income Reference price,\n\n00:00:21.182 --> 00:00:22.781\nwhich is a benchmark set by Fair Trade\n\n00:00:22.782 --> 00:00:25.021\nto ensure farmers earn enough where they can afford housing,\n\n00:00:25.022 --> 00:00:26.541\nfood and other basic necessities.\n\n00:00:26.542 --> 00:00:29.541\nSecond, 100% of our cacao is Fair Trade certified,\n\n00:00:29.542 --> 00:00:32.101\nwhich is the gold standard for ethical certification.\n\n00:00:32.102 --> 00:00:33.501\nThey have rigorous standards\n\n00:00:33.502 --> 00:00:35.541\nthat protects the livelihoods of small farmers\n\n00:00:35.542 --> 00:00:36.941\nand farm workers. And third,\n\n00:00:36.942 --> 00:00:38.381\nthe farms festivals work with\n\n00:00:38.382 --> 00:00:39.501\nare actively implementing\n\n00:00:39.502 --> 00:00:41.781\nchild labor monitoring and remediation system\n\n00:00:41.782 --> 00:00:43.901\nso the kids can get off the farms and into schools.\n\n00:00:43.902 --> 00:00:46.581\nSo the next time you're in an American chocolate aisle,\n\n00:00:46.582 --> 00:00:47.941\nyou have a decision to make.\n\n00:00:47.942 --> 00:00:51.621\nSupport the status quo, or you can eat Feastables and say,\n\n00:00:51.622 --> 00:00:54.441\nenough is enough. You care how your chocolate is sourced?\n",
+    "CaptionLanguage": "en",
+    "sentimentAnalysis": "Positive",
+    "username": "mrbeast",
+    "social_media": "tiktok",
+    "restaurant name": "Feastables",
+    "Engagements": 126101,
+    "postID": "3"
+  }
+]
