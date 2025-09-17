@@ -19,7 +19,6 @@ import Register from "@/pages/register";
 import VideoPosts from "@/pages/video-posts";
 import Profile from "@/pages/profile";
 import Terms from "@/pages/terms";
-import SocialSetup from "@/pages/social-setup";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import PostsSection from "@/components/PostsSection";
@@ -56,15 +55,6 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route path="/terms" component={Terms} />
-      
-      {/* Social setup - protected route */}
-      <Route path="/social-setup">
-        {() => (
-          <ProtectedRoute>
-            <SocialSetup />
-          </ProtectedRoute>
-        )}
-      </Route>
       {/* Public routes - accessible without login */}
       <Route path="/">
         {() => (
