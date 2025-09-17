@@ -161,6 +161,14 @@ export const insertSocialAccountSchema = createInsertSchema(socialAccounts).omit
   updatedAt: true,
 });
 
+// Schema for creating social accounts via API (excludes userId which comes from auth)
+export const createSocialAccountSchema = createInsertSchema(socialAccounts).omit({
+  id: true,
+  userId: true, // Excluded because it comes from authentication
+  createdAt: true,
+  updatedAt: true,
+});
+
 export type Session = typeof sessions.$inferSelect;
 export type SocialAccount = typeof socialAccounts.$inferSelect;
 export type InsertSocialAccount = z.infer<typeof insertSocialAccountSchema>;

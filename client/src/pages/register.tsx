@@ -244,7 +244,7 @@ export default function Register() {
                       Social Media Accounts
                     </h3>
                     <p className="text-sm text-gray-600">
-                      Add your social media accounts to participate in challenges
+                      Add your social media accounts
                     </p>
                   </div>
                   <Button
@@ -405,7 +405,7 @@ export default function Register() {
 
           <div className="mt-4 p-3 bg-amber-50 rounded-lg">
             <p className="text-xs text-amber-800">
-              <strong>Note:</strong> By creating an account, you accept our Terms & Conditions, and privacy policy.
+              <strong>Note:</strong> By creating an account, you accept our Terms & Conditions and privacy policy. If you do not agree with these terms, please do not create an account.
             </p>
           </div>
         </CardContent>

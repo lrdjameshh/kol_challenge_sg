@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql, and } from "drizzle-orm";
@@ -1075,7 +1075,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/social-accounts", async (req, res) => {
     try {
-      const accountData = insertSocialAccountSchema.parse(req.body);
+      // Get userId from authentication session
+      const token = req.headers.authorization?.replace('Bearer ', '');
+      if (!token) {
+        res.status(401).json({ message: "Authentication required" });
+        return;
+      }
+
+      const session = await storage.getSessionByToken(token);
+      if (!session) {
+        res.status(401).json({ message: "Invalid or expired token" });
+        return;
+      }
+
+      const user = await storage.getUser(session.userId);
+      if (!user) {
+        res.status(401).json({ message: "User not found" });
+        return;
+      }
+
+      // Parse request body without userId (it comes from auth)
+      const accountData = createSocialAccountSchema.parse(req.body);
       
       // Check for duplicate profile URL
       const existingAccount = await db
@@ -1095,9 +1115,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
       
+      // Add userId from session to the account data
+      const socialAccountData = {
+        ...accountData,
+        userId: session.userId
+      };
+      
       const [newAccount] = await db
         .insert(socialAccounts)
-        .values(accountData)
+        .values(socialAccountData)
         .returning();
       res.status(201).json(newAccount);
     } catch (error) {
