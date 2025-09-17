@@ -586,30 +586,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const post = await storage.createPost(postData);
       
-      // Send webhook notification to n8n
+      // Send webhook notification to external system
       try {
         const webhookUrl = process.env.KOL_WEBHOOK_URL;
         if (webhookUrl) {
+          // Get user information for the webhook
+          const user = await storage.getUser(post.userId);
+          
+          // Get social account information if available
+          let socialAccount = null;
+          if (post.socialAccountId) {
+            const [account] = await db
+              .select()
+              .from(socialAccounts)
+              .where(eq(socialAccounts.id, post.socialAccountId))
+              .limit(1);
+            socialAccount = account || null;
+          }
+          
           const webhookData = {
             postId: post.id,
             userId: post.userId,
+            userName: user?.fullName || user?.name || 'Unknown',
+            userEmail: user?.email,
             postUrl: post.postUrl,
+            photoUrl: post.photoUrl,
             platform: post.platform,
+            challengeId: post.challengeId,
             challengeName: post.challengeName,
             contentType: post.contentType,
+            status: post.status,
+            views: post.views,
+            engagements: post.engagements,
+            earnings: post.earnings,
+            points: post.points,
+            rewards: post.rewards,
             submittedAt: post.createdAt,
-            customDescription: post.customDescription
+            customDescription: post.customDescription,
+            restaurantName: post.restaurantName,
+            socialAccount: socialAccount ? {
+              platform: socialAccount.platform,
+              username: socialAccount.username,
+              displayName: socialAccount.displayName,
+              profileUrl: socialAccount.profileUrl
+            } : null
           };
           
-          await fetch(webhookUrl, {
+          const response = await fetch(webhookUrl, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify(webhookData),
+            body: JSON.stringify(webhookData)
           });
           
-          console.log('Webhook notification sent successfully for post:', post.id);
+          if (response.ok) {
+            console.log(`Webhook notification sent successfully for post ${post.id} to ${webhookUrl}`);
+          } else {
+            console.error(`Webhook failed with status ${response.status}:`, await response.text());
+          }
+        } else {
+          console.log('No webhook URL configured (KOL_WEBHOOK_URL not set)');
         }
       } catch (webhookError) {
         // Don't fail the post creation if webhook fails
@@ -741,12 +778,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (saves !== undefined) updateData.saves = parseInt(saves) || 0;
       if (Engagements !== undefined) updateData.engagements = parseInt(Engagements) || 0;
       
+      // Only update if there's data to update
+      if (Object.keys(updateData).length === 0) {
+        console.log(`No updates to apply for post ${existingPost.id}`);
+        res.json({ 
+          success: true, 
+          message: "No updates needed", 
+          postId: existingPost.id
+        });
+        return;
+      }
+
       // Update the post with analyzed data
       const [updatedPost] = await db
         .update(posts)
         .set(updateData)
         .where(eq(posts.id, existingPost.id))
         .returning();
+      
+      if (!updatedPost) {
+        console.error(`Failed to update post ${existingPost.id}`);
+        res.status(500).json({ message: "Failed to update post" });
+        return;
+      }
       
       console.log(`Post ${existingPost.id} updated with analyzed data:`, updateData);
       
