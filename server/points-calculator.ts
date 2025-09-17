@@ -53,8 +53,11 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     for (const [userIdStr, userPosts] of Object.entries(postsByUser)) {
       const userId = Number(userIdStr);
 
-      // --- Step 1: Find top 3 posts by views ---
-      const sortedByViews = [...userPosts].sort(
+      // --- Step 1: Filter to only approved posts, then find top 3 by views ---
+      const approvedPosts = userPosts.filter(post => 
+        String(post.status || '').toLowerCase() === 'approved'
+      );
+      const sortedByViews = [...approvedPosts].sort(
         (a, b) => (b.views || 0) - (a.views || 0)
       );
       const top3Posts = sortedByViews.slice(0, 3);
@@ -64,8 +67,12 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
       );
 
       for (const post of userPosts) {
-        if (post.status === "refused") {
-          // refused posts = 0 points
+        const isApproved = String(post.status || '').toLowerCase() === 'approved';
+        
+        // Only calculate points for approved posts
+        if (!isApproved) {
+          console.log(`Skipping post ${post.id} with status: '${post.status}' (not approved)`);
+          // Non-approved posts = 0 points
           const result: PostCalculationResult = {
             postId: post.id,
             userId: post.userId,
@@ -91,7 +98,7 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
         const engagements = calculateEngagements(post);
         const engagementPoints = calculateEngagementPoints(engagements);
 
-        // --- Step 2: Distribute view points (NO TRANCHE) ---
+        // --- Step 2: Distribute view points only among top 3 approved posts ---
         let viewPoints = 0;
         if (top3Posts.find((p) => p.id === post.id)) {
           const share =
@@ -168,7 +175,7 @@ function calculateEngagements(post: any): number {
 
 
 async function updateUserTotals(): Promise<void> {
-  // Aggregate points by user and update user totals (exclude rejected posts)
+  // Aggregate points by user and update user totals (only approved posts)
   const userAggregates = await db
     .select({
       userId: posts.userId,
@@ -177,7 +184,7 @@ async function updateUserTotals(): Promise<void> {
       totalViews: sum(posts.views)
     })
     .from(posts)
-    .where(sql`${posts.status} != 'rejected'`)
+    .where(sql`LOWER(${posts.status}) = 'approved'`)
     .groupBy(posts.userId);
   
   for (const aggregate of userAggregates) {

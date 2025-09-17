@@ -283,8 +283,8 @@ export class DatabaseStorage implements IStorage {
         email: users.email,
         photo: users.photo,
         totalPoints: users.totalEarnings,
-        totalPosts: sql<number>`COALESCE((SELECT COUNT(*) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalPosts'),
-        totalViews: sql<number>`COALESCE((SELECT SUM(${posts.views}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalViews'),
+        totalPosts: users.totalPosts,
+        totalViews: users.totalViews,
         totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalLikes'),
         primarySocialHandle: sql<string>`(SELECT ${socialAccounts.username} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialHandle'),
         primarySocialPlatform: sql<string>`(SELECT ${socialAccounts.platform} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialPlatform')
