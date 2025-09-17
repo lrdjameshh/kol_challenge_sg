@@ -18,9 +18,10 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Plus, AlertCircle, Upload, CheckCircle } from "lucide-react";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
+import sleepingCharacter from "@assets/sleeping-character.png";
 
 // ✅ COMPETITION CONTROL - Edit this to activate/deactivate submissions
-const SUBMISSIONS_ACTIVE = false; // Change to false to disable submissions
+const SUBMISSIONS_ACTIVE = true; // Change to false to disable submissions
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
@@ -282,6 +283,13 @@ export default function SubmitPost() {
     return (
       <div className="animate-fade-in max-w-2xl mx-auto">
         <div className="text-center py-12">
+          <div className="mb-6">
+            <img 
+              src={sleepingCharacter} 
+              alt="Sleeping character" 
+              className="w-32 h-32 mx-auto"
+            />
+          </div>
           <h2 className="text-4xl font-bold text-hungryhub-dark mb-4">🚫 Submissions Currently Closed</h2>
           <div className="bg-red-50 border border-red-200 rounded-xl p-6">
             <p className="text-lg text-red-800 mb-4">
