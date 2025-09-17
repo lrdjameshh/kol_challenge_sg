@@ -82,7 +82,7 @@ export default function Home() {
                   Singapore's top food influencers compete for the ultimate
                   prize: a{" "}
                   <span className="text-yellow-400 font-semibold">
-                    fully paid 5-day trip to Thailand
+                    fully paid 3-day trip to Thailand
                   </span>
                 </p>
               </div>
@@ -104,7 +104,7 @@ export default function Home() {
                     <Calendar className="w-6 h-6 text-orange-400" />
                   </div>
                   <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-500 bg-clip-text text-transparent">
-                    5
+                    3
                   </div>
                   <div className="text-sm text-gray-400">Days in Thailand</div>
                 </div>
@@ -287,7 +287,7 @@ export default function Home() {
                     Q10: When will winners be announced?
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-300 text-sm">
-                    By 6 November 2025, on HungryHub SG's social media channels
+                    By 16 November 2025, on HungryHub SG's social media channels
                     and via direct contact.
                   </AccordionContent>
                 </AccordionItem>
