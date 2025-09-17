@@ -5,14 +5,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { registerUserSchema, type RegisterUser } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
+import { registerWithSocialSchema, type RegisterWithSocial } from "@shared/schema";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { ObjectUploader } from "@/components/ObjectUploader";
-import { Camera, Upload } from "lucide-react";
+import { Camera, Upload, Plus, Instagram, Music } from "lucide-react";
 import type { UploadResult } from "@uppy/core";
 
 interface RegisterResponse {
@@ -33,14 +34,21 @@ export default function Register() {
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string>("");
 
 
-  const form = useForm<RegisterUser>({
-    resolver: zodResolver(registerUserSchema),
+  const form = useForm<RegisterWithSocial>({
+    resolver: zodResolver(registerWithSocialSchema),
     defaultValues: {
       email: "",
       password: "",
       fullName: "",
       nickname: "",
       photo: "",
+      socialAccounts: [{
+        platform: "tiktok" as const,
+        username: "",
+        displayName: "",
+        profileUrl: "",
+        createdForCampaign: false,
+      }],
     },
   });
 
@@ -69,7 +77,7 @@ export default function Register() {
   };
 
   const registerMutation = useMutation({
-    mutationFn: async (data: RegisterUser): Promise<RegisterResponse> => {
+    mutationFn: async (data: RegisterWithSocial): Promise<RegisterResponse> => {
       const response = await apiRequest("POST", "/api/auth/register", data);
       return await response.json();
     },
@@ -79,11 +87,11 @@ export default function Register() {
       
       toast({
         title: "Registration successful!",
-        description: `Welcome to HungryHub, ${data.user.fullName}! Let's set up your social media accounts.`,
+        description: `Welcome to HungryHub, ${data.user.fullName}! You're all set to start participating in challenges.`,
       });
 
-      // Redirect to social media setup page
-      window.location.href = "/social-setup";
+      // Redirect to home page
+      window.location.href = "/";
     },
     onError: (error: any) => {
       toast({
@@ -94,7 +102,7 @@ export default function Register() {
     },
   });
 
-  const onSubmit = (data: RegisterUser) => {
+  const onSubmit = (data: RegisterWithSocial) => {
     setIsLoading(true);
     registerMutation.mutate(data);
   };
@@ -220,6 +228,111 @@ export default function Register() {
                   </FormItem>
                 )}
               />
+
+              {/* Social Media Account Section */}
+              <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
+                <h3 className="text-lg font-semibold text-hungryhub-dark">
+                  Social Media Account
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Add your social media account to participate in challenges
+                </p>
+                
+                <FormField
+                  control={form.control}
+                  name="socialAccounts.0.platform"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Platform</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select platform" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="tiktok">
+                            <div className="flex items-center">
+                              <Music className="h-4 w-4 mr-2" />
+                              TikTok
+                            </div>
+                          </SelectItem>
+                          <SelectItem value="instagram">
+                            <div className="flex items-center">
+                              <Instagram className="h-4 w-4 mr-2" />
+                              Instagram
+                            </div>
+                          </SelectItem>
+                          <SelectItem value="youtube">YouTube</SelectItem>
+                          <SelectItem value="facebook">Facebook</SelectItem>
+                          <SelectItem value="x">X (Twitter)</SelectItem>
+                          <SelectItem value="linkedin">LinkedIn</SelectItem>
+                          <SelectItem value="threads">Threads</SelectItem>
+                          <SelectItem value="lemon8">Lemon8</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="socialAccounts.0.username"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Username</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="text" 
+                          placeholder="@your_username" 
+                          {...field}
+                          disabled={isLoading}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="socialAccounts.0.displayName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Display Name</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="text" 
+                          placeholder="Your Display Name" 
+                          {...field}
+                          disabled={isLoading}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="socialAccounts.0.profileUrl"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Profile URL</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="url" 
+                          placeholder="https://..." 
+                          {...field}
+                          disabled={isLoading}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
 
               <Button 
                 type="submit" 
