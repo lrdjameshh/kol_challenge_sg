@@ -119,7 +119,23 @@ export const registerWithConfirmSchema = z.object({
   path: ["confirmPassword"],
 });
 
-// Extended registration schema with social media accounts and password confirmation
+// API schema for registration (without confirmPassword, used by backend)
+export const registerWithSocialApiSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  fullName: z.string().min(2, "Full name is required"),
+  nickname: z.string().min(2, "Nickname is required"),
+  photo: z.string().optional(),
+  socialAccounts: z.array(z.object({
+    platform: z.enum(['tiktok', 'instagram', 'linkedin', 'facebook', 'x', 'lemon8', 'pantip', 'youtube', 'threads', 'discord', 'other']),
+    username: z.string().min(1, "Username is required"),
+    displayName: z.string().min(1, "Display name is required"),
+    profileUrl: z.string().url("Must be a valid URL"),
+    createdForCampaign: z.boolean().default(false),
+  })).min(1, "At least one social media account is required")
+});
+
+// Extended registration schema with social media accounts and password confirmation (used by frontend)
 export const registerWithSocialSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6, "Password must be at least 6 characters"),

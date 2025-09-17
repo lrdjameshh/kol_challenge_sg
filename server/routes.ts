@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, registerWithSocialApiSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql, and, ne } from "drizzle-orm";
@@ -62,7 +62,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const registrationData = registerWithSocialSchema.parse(req.body);
+      const registrationData = registerWithSocialApiSchema.parse(req.body);
       
       // Use database transaction to ensure atomicity
       const result = await db.transaction(async (tx) => {
