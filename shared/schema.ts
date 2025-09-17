@@ -89,9 +89,7 @@ export const insertUserSchema = createInsertSchema(users).omit({
 });
 
 export const registerUserSchema = z.object({
-  email: z.string().email().refine((email) => email.endsWith('@hungryhub.com'), {
-    message: "Email must be from hungryhub.com domain"
-  }),
+  email: z.string().email(),
   password: z.string().min(6, "Password must be at least 6 characters"),
   fullName: z.string().min(2, "Full name is required"),
   nickname: z.string().min(2, "Nickname is required"),

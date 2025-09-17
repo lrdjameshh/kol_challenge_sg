@@ -137,7 +137,7 @@ export default function Register() {
                     <FormControl>
                       <Input 
                         type="email" 
-                        placeholder="your.name@hungryhub.com" 
+                        placeholder="your.email@example.com" 
                         {...field}
                         disabled={isLoading}
                       />
