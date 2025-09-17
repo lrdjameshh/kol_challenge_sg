@@ -146,6 +146,7 @@ export const insertPostSchema = createInsertSchema(posts).omit({
 
 export const socialAccounts = pgTable("social_accounts", {
   id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
   platform: text("platform").notNull(), // 'tiktok', 'instagram', 'linkedin', 'facebook', 'x', 'lemon8', 'pantip', 'youtube', 'threads', 'discord', 'other'
   username: text("username").notNull(),
   displayName: text("display_name").notNull(),

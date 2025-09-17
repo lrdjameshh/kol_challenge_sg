@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql, and } from "drizzle-orm";
@@ -14,6 +14,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import os from "os";
 import crypto from "crypto";
+import bcrypt from "bcryptjs";
 
 // Helper function to parse object path
 function parseObjectPath(path: string): {
@@ -60,13 +61,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const userData = registerUserSchema.parse(req.body);
-      const user = await storage.registerUser(userData);
+      const registrationData = registerWithSocialSchema.parse(req.body);
       
-      // Auto-login after registration
-      const session = await storage.createSession(user.id);
+      // Use database transaction to ensure atomicity
+      const result = await db.transaction(async (tx) => {
+        // Create user
+        const { socialAccounts: socialAccountsData, ...userData } = registrationData;
+        
+        // Check if user already exists
+        const existingUser = await tx.select().from(users).where(eq(users.email, userData.email));
+        if (existingUser.length > 0) {
+          throw new Error('User with this email already exists');
+        }
+
+        const hashedPassword = bcrypt.hashSync(userData.password, 10);
+        const [user] = await tx
+          .insert(users)
+          .values({
+            email: userData.email,
+            password: hashedPassword,
+            fullName: userData.fullName,
+            nickname: userData.nickname,
+            photo: userData.photo || null,
+            name: userData.fullName, // For backward compatibility
+          })
+          .returning();
+        
+        // Create social accounts for the user
+        for (const socialAccountData of socialAccountsData) {
+          await tx.insert(socialAccounts).values({
+            ...socialAccountData,
+            userId: user.id,
+            isActive: true
+          });
+        }
+        
+        return user;
+      });
       
-      const { password, ...userWithoutPassword } = user;
+      // Auto-login after successful registration
+      const session = await storage.createSession(result.id);
+      
+      const { password, ...userWithoutPassword } = result;
       res.status(201).json({ user: userWithoutPassword, token: session.token });
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -480,10 +516,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
           .limit(1);
           
         if (reviewAccount.length === 0) {
-          // Create default review account
+          // Find or create a system user first (use first available user as fallback)
+          let systemUser = await db
+            .select()
+            .from(users)
+            .where(eq(users.email, "system@hungryhub.com"))
+            .limit(1);
+            
+          if (systemUser.length === 0) {
+            // Get the first available user as a fallback
+            const firstUser = await db
+              .select()
+              .from(users)
+              .limit(1);
+              
+            if (firstUser.length === 0) {
+              throw new Error("No users available to create system social account");
+            }
+            systemUser = firstUser;
+          }
+          
+          // Create default review account with proper user reference
           const [newAccount] = await db
             .insert(socialAccounts)
             .values({
+              userId: systemUser[0].id,
               platform: "other",
               username: "reviewshh",
               displayName: "HungryHub Review Platform",

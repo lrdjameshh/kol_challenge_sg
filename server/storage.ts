@@ -1,7 +1,8 @@
-import { users, challenges, posts, sessions, prizes, prizeDistributions, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution } from "@shared/schema";
+import { users, challenges, posts, sessions, prizes, prizeDistributions, socialAccounts, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type SocialAccount, type InsertSocialAccount } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql, lt } from "drizzle-orm";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
 export interface IStorage {
   // Authentication
@@ -54,6 +55,10 @@ export interface IStorage {
   // Leaderboard
   getIndividualLeaderboard(): Promise<User[]>;
 
+  // Social Accounts
+  createSocialAccount(socialAccount: InsertSocialAccount): Promise<SocialAccount>;
+  getSocialAccounts(userId: number): Promise<SocialAccount[]>;
+
 }
 
 export class DatabaseStorage implements IStorage {
@@ -96,7 +101,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createSession(userId: number): Promise<Session> {
-    const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    // Generate cryptographically secure token using crypto.randomBytes
+    const token = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days
 
     const [session] = await db
@@ -367,6 +373,23 @@ export class DatabaseStorage implements IStorage {
       throw new Error(`Prize distribution with id ${id} not found`);
     }
     return distribution;
+  }
+
+  // Social Accounts
+  async createSocialAccount(insertSocialAccount: InsertSocialAccount): Promise<SocialAccount> {
+    const [socialAccount] = await db
+      .insert(socialAccounts)
+      .values(insertSocialAccount)
+      .returning();
+    return socialAccount;
+  }
+
+  async getSocialAccounts(userId: number): Promise<SocialAccount[]> {
+    return await db
+      .select()
+      .from(socialAccounts)
+      .where(and(eq(socialAccounts.userId, userId), eq(socialAccounts.isActive, true)))
+      .orderBy(desc(socialAccounts.createdAt));
   }
 
 }
