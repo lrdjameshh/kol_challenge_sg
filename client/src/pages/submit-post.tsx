@@ -20,7 +20,7 @@ import { Plus, AlertCircle, Upload, CheckCircle } from "lucide-react";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 
 // ✅ COMPETITION CONTROL - Edit this to activate/deactivate submissions
-const SUBMISSIONS_ACTIVE = true; // Change to false to disable submissions
+const SUBMISSIONS_ACTIVE = false; // Change to false to disable submissions
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
