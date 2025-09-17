@@ -627,7 +627,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-
+  // Webhook endpoint to receive analyzed data from external system
+  app.post("/api/webhooks/post-analysis", async (req, res) => {
+    try {
+      console.log('Received webhook data:', req.body);
+      
+      const {
+        postId,
+        postURL,
+        postDate,
+        views,
+        comments,
+        shares,
+        saves,
+        caption,
+        transcript,
+        CaptionLanguage,
+        sentimentAnalysis,
+        username,
+        Engagements
+      } = req.body;
+      
+      if (!postId) {
+        res.status(400).json({ message: "postId is required" });
+        return;
+      }
+      
+      // Find the post by ID
+      const [existingPost] = await db
+        .select()
+        .from(posts)
+        .where(eq(posts.id, postId))
+        .limit(1);
+      
+      if (!existingPost) {
+        res.status(404).json({ message: "Post not found" });
+        return;
+      }
+      
+      // Prepare update data
+      const updateData: any = {};
+      
+      // Update standardized URL if provided
+      if (postURL && postURL !== existingPost.postUrl) {
+        updateData.postUrl = postURL;
+      }
+      
+      // Update social media metrics
+      if (views !== undefined) updateData.views = views;
+      if (comments !== undefined) updateData.comments = comments;
+      if (shares !== undefined) updateData.shares = shares;
+      if (saves !== undefined) updateData.saves = saves;
+      if (Engagements !== undefined) updateData.engagements = Engagements;
+      
+      // Update post content data
+      if (caption !== undefined) updateData.caption = caption;
+      if (transcript !== undefined) updateData.transcript = transcript;
+      if (CaptionLanguage !== undefined) updateData.captionLanguage = CaptionLanguage;
+      if (sentimentAnalysis !== undefined) updateData.sentimentAnalysis = sentimentAnalysis;
+      if (username !== undefined) updateData.username = username;
+      
+      // Parse and update post date if provided
+      if (postDate) {
+        try {
+          updateData.postDate = new Date(postDate);
+        } catch (dateError) {
+          console.error('Invalid postDate format:', postDate);
+        }
+      }
+      
+      // Update the post with analyzed data
+      const [updatedPost] = await db
+        .update(posts)
+        .set(updateData)
+        .where(eq(posts.id, postId))
+        .returning();
+      
+      console.log(`Post ${postId} updated with analyzed data:`, updateData);
+      
+      res.json({ 
+        success: true, 
+        message: "Post updated successfully", 
+        postId,
+        updatedFields: Object.keys(updateData)
+      });
+    } catch (error) {
+      console.error("Error processing webhook data:", error);
+      res.status(500).json({ message: "Failed to process webhook data" });
+    }
+  });
 
   app.patch("/api/posts/:id", async (req, res) => {
     try {

@@ -60,6 +60,16 @@ export const posts = pgTable("posts", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
   customDescription: text("custom_description"),
   restaurantName: text("restaurant_name"), // For challenges like "The Underdog Challenge"
+  // Webhook response data fields
+  postDate: timestamp("post_date"), // When the post was published on social media
+  comments: integer("comments").default(0),
+  shares: integer("shares").default(0),
+  saves: integer("saves").default(0),
+  caption: text("caption"), // Post caption from social media
+  transcript: text("transcript"), // Video transcript if available
+  captionLanguage: text("caption_language"), // Language of the caption (e.g., 'th', 'en')
+  sentimentAnalysis: text("sentiment_analysis"), // Sentiment analysis result (e.g., 'Positive', 'Negative')
+  username: text("username"), // Social media username
 });
 
 
