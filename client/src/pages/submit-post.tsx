@@ -21,7 +21,7 @@ import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore
 import sleepingCharacter from "@assets/sleeping-character.png";
 
 // ✅ COMPETITION CONTROL - Edit this to activate/deactivate submissions
-const SUBMISSIONS_ACTIVE = true; // Change to false to disable submissions
+const SUBMISSIONS_ACTIVE = false; // Change to false to disable submissions
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
