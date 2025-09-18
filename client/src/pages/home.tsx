@@ -334,14 +334,14 @@ export default function Home() {
                 <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
                   <span className="text-gray-300">Challenge Launch:</span>
                   <span className="text-white font-semibold">
-                    October 6, 2024
+                    October 6, 2025
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center py-3 border-b border-gray-600/30">
                   <span className="text-gray-300">Submission Deadline:</span>
                   <span className="text-white font-semibold">
-                    October 31, 2024
+                    October 31, 2025
                   </span>
                 </div>
 
