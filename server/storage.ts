@@ -1,6 +1,6 @@
 import { users, challenges, posts, sessions, prizes, prizeDistributions, socialAccounts, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type SocialAccount, type InsertSocialAccount } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, sql, lt } from "drizzle-orm";
+import { eq, desc, and, sql, lt, asc } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
@@ -276,7 +276,8 @@ export class DatabaseStorage implements IStorage {
 
   // Leaderboard
   async getIndividualLeaderboard(): Promise<any[]> {
-    const result = await db
+    // First get users with their earnings data
+    const usersData = await db
       .select({
         id: users.id,
         userName: users.fullName,
@@ -286,12 +287,33 @@ export class DatabaseStorage implements IStorage {
         totalPosts: users.totalPosts,
         totalViews: users.totalViews,
         totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalLikes'),
-        primarySocialHandle: sql<string>`(SELECT ${socialAccounts.username} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialHandle'),
-        primarySocialPlatform: sql<string>`(SELECT ${socialAccounts.platform} FROM ${socialAccounts} WHERE ${socialAccounts.userId} = ${users.id} AND ${socialAccounts.isActive} = true ORDER BY ${socialAccounts.createdAt} ASC LIMIT 1)`.as('primarySocialPlatform')
       })
       .from(users)
       .orderBy(desc(users.totalEarnings));
-    
+
+    // Then get primary social accounts for each user
+    const result = [];
+    for (const user of usersData) {
+      const [socialAccount] = await db
+        .select({
+          username: socialAccounts.username,
+          platform: socialAccounts.platform,
+        })
+        .from(socialAccounts)
+        .where(and(
+          eq(socialAccounts.userId, user.id),
+          eq(socialAccounts.isActive, true)
+        ))
+        .orderBy(asc(socialAccounts.createdAt))
+        .limit(1);
+
+      result.push({
+        ...user,
+        primarySocialHandle: socialAccount?.username || 'N/A',
+        primarySocialPlatform: socialAccount?.platform || 'N/A',
+      });
+    }
+
     return result;
   }
 
