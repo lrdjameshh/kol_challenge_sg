@@ -280,7 +280,7 @@ export class DatabaseStorage implements IStorage {
     const usersData = await db
       .select({
         id: users.id,
-        userName: users.fullName,
+        userName: users.nickname,
         email: users.email,
         photo: users.photo,
         totalPoints: users.totalEarnings,
