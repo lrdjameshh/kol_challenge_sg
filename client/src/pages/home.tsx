@@ -244,24 +244,26 @@ export default function Home() {
               {/* Request Form */}
               <div className="max-w-2xl mx-auto">
                 <form className="space-y-4">
-                  <div>
-                    <label className="block text-white text-sm font-medium mb-2">
-                      Restaurant Name *
-                    </label>
-                    <Input 
-                      placeholder="Enter restaurant name"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                    />
-                  </div>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-white text-sm font-medium mb-2">
+                        Restaurant Name *
+                      </label>
+                      <Input 
+                        placeholder="Enter restaurant name"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      />
+                    </div>
 
-                  <div>
-                    <label className="block text-white text-sm font-medium mb-2">
-                      Your Contact (Email/Social) *
-                    </label>
-                    <Input 
-                      placeholder="How can we reach you for updates?"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                    />
+                    <div>
+                      <label className="block text-white text-sm font-medium mb-2">
+                        Your Contact (Email/Social) *
+                      </label>
+                      <Input 
+                        placeholder="How can we reach you for updates?"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      />
+                    </div>
                   </div>
 
                   <Button 
