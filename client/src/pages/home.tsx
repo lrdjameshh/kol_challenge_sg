@@ -294,143 +294,258 @@ export default function Home() {
         </div>
 
         {/* Discover Restaurants Section */}
-        <div className="px-4 py-20">
+        <div className="px-5 py-5">
           <div className="max-w-6xl mx-auto">
             <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
               <h2 className="text-3xl font-bold text-white mb-4 text-center">
-                🍽️ Discover Restaurants
+                Discover Restaurants
               </h2>
               <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
                 Explore our featured restaurants with exclusive deals and amazing dining experiences across Singapore!
               </p>
 
-              {/* Restaurant Cards - Single Horizontal Scroll */}
-              <ScrollRow>
-                {/* All restaurants in a single row */}
-                {[
-                  {
-                    id: 1,
-                    name: "ShoSha",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6104/photos/177883/RackMultipart20250611-132-1k1b4aj.jpg",
-                    description: "Enjoy Indian and Fusion cuisine at exclusive prices with amazing flavors.",
-                    href: "https://web.hungryhub.com/restaurants/shosha-singapore"
-                  },
-                  {
-                    id: 2,
-                    name: "Crab Wang Imperial",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6125/photos/178678/RackMultipart20250616-138-gnjcqv.jpeg",
-                    description: "Experience exclusive deals on delectable Chinese & Singaporean dishes.",
-                    href: "https://web.hungryhub.com/restaurants/crab-wang-imperial-dining-at-hotel-boss-singapore"
-                  },
-                  {
-                    id: 3,
-                    name: "NOVA",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6057/photos/179137/RackMultipart20250618-130-1l03s23.jpg",
-                    description: "Discover fusion cuisine with exclusive deals & discounts you won't find elsewhere.",
-                    href: "https://web.hungryhub.com/restaurants/nova-singapore"
-                  },
-                  {
-                    id: 4,
-                    name: "China Taste",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5899/photos/170192/RackMultipart20250425-130-149ohvw.jpeg",
-                    description: "Savor authentic Chinese flavors with exclusive deals and discounts.",
-                    href: "https://web.hungryhub.com/restaurants/china-taste-singapore"
-                  },
-                  {
-                    id: 5,
-                    name: "Food Exchange Novotel",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6310/photos/184729/RackMultipart20250730-132-4n6wvl.jpg",
-                    description: "International buffet dining with exclusive Saturday lobster deals.",
-                    href: "https://web.hungryhub.com/restaurants/food-exchange-at-novotel-singapore-on-stevens"
-                  },
-                  {
-                    id: 6,
-                    name: "Nozomi Millenia",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5594/photos/189942/RackMultipart20250910-132-oqzbjt.png",
-                    description: "Premium Japanese cuisine with exclusive buffet and omakase sets.",
-                    href: "https://web.hungryhub.com/restaurants/nozomi-at-millenia-walk-singapore"
-                  },
-                  {
-                    id: 7,
-                    name: "La Brasserie",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6137/photos/179051/RackMultipart20250618-131-17xx6v.jpg",
-                    description: "Experience French dining with exclusive weekend brunch and chef tastings.",
-                    href: "https://web.hungryhub.com/restaurants/la-brasserie-at-the-fullerton-bay-hotel-singapore"
-                  },
-                  {
-                    id: 8,
-                    name: "Shrimp Prawn Seafood",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5211/photos/189369/RackMultipart20250904-136-1byxp5f.png",
-                    description: "Premium Thai seafood with exclusive deals and free lobster offers.",
-                    href: "https://web.hungryhub.com/restaurants/shrimp-prawn-seafood-singapore"
-                  },
-                  {
-                    id: 9,
-                    name: "Morita UNIGORO",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5915/photos/190818/RackMultipart20250918-191-1yxff39.png",
-                    description: "Singapore's first Uni hot pot restaurant with exclusive Japanese fine dining.",
-                    href: "https://web.hungryhub.com/restaurants/morita-unigoro-singapore"
-                  },
-                  {
-                    id: 10,
-                    name: "Neon Pigeon",
-                    image: "https://images.hungryhub.com/uploads/restaurants/6022/photos/175651/RackMultipart20250527-136-14gbydy.jpg",
-                    description: "Modern Japanese cuisine with vibrant ambiance and exclusive deals.",
-                    href: "https://web.hungryhub.com/restaurants/neon-pigeon-singapore"
-                  },
-                  {
-                    id: 11,
-                    name: "Mama Diam 妈妈店",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5735/photos/166300/RackMultipart20250326-130-j41vhd.png",
-                    description: "Hidden speakeasy with authentic Singaporean-Chinese cuisine and secret door.",
-                    href: "https://web.hungryhub.com/restaurants/mama-diam-singapore"
-                  },
-                  {
-                    id: 12,
-                    name: "Fook Kin 福劲",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5376/photos/155799/RackMultipart20250102-190-vio8v4.jpeg",
-                    description: "Experience premium Cantonese roasted meats with signature char siew.",
-                    href: "https://web.hungryhub.com/restaurants/fook-kin-singapore"
-                  },
-                  {
-                    id: 13,
-                    name: "Korat Thai Cafe",
-                    image: "https://images.hungryhub.com/uploads/restaurants/5650/photos/162546/RackMultipart20250228-131-f7mn2p.jpeg",
-                    description: "Experience authentic Thai Isaan cuisine with exclusive deals and traditional flavors.",
-                    href: "https://web.hungryhub.com/restaurants/korat-thai-cafe-singapore"
-                  }
-                ].map((restaurant) => (
-                  <Card key={restaurant.id} className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-start flex-none w-60 md:w-64">
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <img 
-                        src={restaurant.image}
-                        alt={restaurant.name}
-                        className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
-                      />
-                    </div>
-                    <CardContent className="p-3">
-                      <h3 className="text-sm md:text-base font-bold text-white mb-1">{restaurant.name}</h3>
-                      <p className="text-gray-300 text-xs mb-3 line-clamp-2">
-                        {restaurant.description}
-                      </p>
-                      <Button 
-                        asChild
-                        size="sm"
-                        className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
-                      >
-                        <a 
-                          href={restaurant.href} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
+              {/* Restaurant Cards - Two Row Horizontal Scroll */}
+              <div className="space-y-6">
+                {/* First Row - 12 Restaurants */}
+                <ScrollRow>
+                  {[
+                    {
+                      id: 1,
+                      name: "ShoSha",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6104/photos/177883/RackMultipart20250611-132-1k1b4aj.jpg",
+                      description: "Enjoy Indian and Fusion cuisine at exclusive prices with amazing flavors.",
+                      href: "https://web.hungryhub.com/restaurants/shosha-singapore"
+                    },
+                    {
+                      id: 2,
+                      name: "Crab Wang Imperial",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6125/photos/178678/RackMultipart20250616-138-gnjcqv.jpeg",
+                      description: "Experience exclusive deals on delectable Chinese & Singaporean dishes.",
+                      href: "https://web.hungryhub.com/restaurants/crab-wang-imperial-dining-at-hotel-boss-singapore"
+                    },
+                    {
+                      id: 3,
+                      name: "NOVA",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6057/photos/179137/RackMultipart20250618-130-1l03s23.jpg",
+                      description: "Discover fusion cuisine with exclusive deals & discounts you won't find elsewhere.",
+                      href: "https://web.hungryhub.com/restaurants/nova-singapore"
+                    },
+                    {
+                      id: 4,
+                      name: "HighHouse",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6060/photos/179139/RackMultipart20250618-136-800ozf.jpeg",
+                      description: "Innovative fusion cuisine with breathtaking views and stunning rooftop dining.",
+                      href: "https://web.hungryhub.com/en/restaurants/highhouse-singapore/web"
+                    },
+                    {
+                      id: 5,
+                      name: "Fook Kin 福劲",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5376/photos/155799/RackMultipart20250102-190-vio8v4.jpeg",
+                      description: "Experience premium Cantonese roasted meats with signature char siew.",
+                      href: "https://web.hungryhub.com/restaurants/fook-kin-singapore"
+                    },
+                    {
+                      id: 6,
+                      name: "Korat Thai Cafe",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5650/photos/162546/RackMultipart20250228-131-f7mn2p.jpeg",
+                      description: "Experience authentic Thai Isaan cuisine with exclusive deals and traditional flavors.",
+                      href: "https://web.hungryhub.com/restaurants/korat-thai-cafe-singapore"
+                    },
+                    {
+                      id: 7,
+                      name: "China Taste",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5899/photos/170192/RackMultipart20250425-130-149ohvw.jpeg",
+                      description: "Savor authentic Chinese flavors with exclusive deals and discounts.",
+                      href: "https://web.hungryhub.com/restaurants/china-taste-singapore"
+                    },
+                    {
+                      id: 8,
+                      name: "O.BBa Jjajang",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6153/photos/179575/RackMultipart20250623-132-1o2u3ek.png",
+                      description: "Authentic Korean Jjajangmyeon and BBQ with exclusive deals and promotions.",
+                      href: "https://web.hungryhub.com/en/restaurants/o-bba-jjajang-singapore/web"
+                    },
+                    {
+                      id: 9,
+                      name: "Baia Rooftop",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5647/photos/181340/RackMultipart20250704-131-no6no9.png",
+                      description: "Fusion dining with panoramic views and exclusive Golden Hour dining deals.",
+                      href: "https://web.hungryhub.com/en/restaurants/baia-rooftop-dining-lounge-bar-singapore/web"
+                    },
+                    {
+                      id: 10,
+                      name: "Food Exchange Novotel",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6310/photos/184729/RackMultipart20250730-132-4n6wvl.jpg",
+                      description: "International buffet dining with exclusive Saturday lobster deals.",
+                      href: "https://web.hungryhub.com/restaurants/food-exchange-at-novotel-singapore-on-stevens"
+                    },
+                    {
+                      id: 11,
+                      name: "Nozomi Millenia",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5594/photos/189942/RackMultipart20250910-132-oqzbjt.png",
+                      description: "Premium Japanese cuisine with exclusive buffet and omakase sets.",
+                      href: "https://web.hungryhub.com/restaurants/nozomi-at-millenia-walk-singapore"
+                    },
+                    {
+                      id: 12,
+                      name: "La Brasserie",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6137/photos/179051/RackMultipart20250618-131-17xx6v.jpg",
+                      description: "Experience French dining with exclusive weekend brunch and chef tastings.",
+                      href: "https://web.hungryhub.com/restaurants/la-brasserie-at-the-fullerton-bay-hotel-singapore"
+                    }
+                  ].map((restaurant) => (
+                    <Card key={restaurant.id} className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-start flex-none w-60 md:w-64">
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img 
+                          src={restaurant.image}
+                          alt={restaurant.name}
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                        />
+                      </div>
+                      <CardContent className="p-3">
+                        <h3 className="text-sm md:text-base font-bold text-white mb-1">{restaurant.name}</h3>
+                        <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                          {restaurant.description}
+                        </p>
+                        <Button 
+                          asChild
+                          size="sm"
+                          className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
                         >
-                          <ExternalLink className="w-3 h-3 mr-1" />
-                          Visit Restaurant
-                        </a>
-                      </Button>
-                    </CardContent>
-                  </Card>
-                ))}
-              </ScrollRow>
+                          <a 
+                            href={restaurant.href} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="w-3 h-3 mr-1" />
+                            Visit Restaurant
+                          </a>
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </ScrollRow>
+
+                {/* Second Row - 12 Restaurants */}
+                <ScrollRow>
+                  {[
+                    {
+                      id: 13,
+                      name: "Shrimp Prawn Seafood",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5211/photos/189369/RackMultipart20250904-136-1byxp5f.png",
+                      description: "Premium Thai seafood with exclusive deals and free lobster offers.",
+                      href: "https://web.hungryhub.com/restaurants/shrimp-prawn-seafood-singapore"
+                    },
+                    {
+                      id: 14,
+                      name: "Colony Ritz-Carlton",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5412/photos/157818/RackMultipart20250128-148-1ho5cav.jpeg",
+                      description: "Luxury buffet with seven conservatory kitchens and heritage cuisine.",
+                      href: "https://web.hungryhub.com/en/restaurants/colony-at-the-ritz-carlton-millenia-singapore/web"
+                    },
+                    {
+                      id: 15,
+                      name: "Morita UNIGORO",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5915/photos/190818/RackMultipart20250918-191-1yxff39.png",
+                      description: "Singapore's first Uni hot pot restaurant with exclusive Japanese fine dining.",
+                      href: "https://web.hungryhub.com/restaurants/morita-unigoro-singapore"
+                    },
+                    {
+                      id: 16,
+                      name: "Nozomi Star Vista",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5595/photos/189943/RackMultipart20250910-134-1e60m52.png",
+                      description: "Authentic Japanese cuisine with premium buffet and exclusive omakase deals.",
+                      href: "https://web.hungryhub.com/restaurants/nozomi-at-the-star-vista-singapore"
+                    },
+                    {
+                      id: 17,
+                      name: "The Horse's Mouth",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5571/photos/189941/RackMultipart20250910-138-1a6dxjk.png",
+                      description: "Authentic Latin American flavors with all-you-can-eat feast experiences.",
+                      href: "https://web.hungryhub.com/restaurants/the-horse-s-mouth-singapore"
+                    },
+                    {
+                      id: 18,
+                      name: "Absurdities",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6279/photos/184030/RackMultipart20250725-195-1ezajq5.jpg",
+                      description: "Modern takes on Singaporean classics with exclusive omakase experiences.",
+                      href: "https://web.hungryhub.com/restaurants/absurdities-singapore"
+                    },
+                    {
+                      id: 19,
+                      name: "Wonderland Upside Down",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6280/photos/186586/RackMultipart20250818-133-m25ywe.jpg",
+                      description: "Unique experiential dining with Singaporean cuisine and interactive storytelling.",
+                      href: "https://web.hungryhub.com/restaurants/wonderland-upside-down-singapore"
+                    },
+                    {
+                      id: 20,
+                      name: "Firangi Superstar",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6040/photos/176048/RackMultipart20250528-185-dsdcr4.jpg",
+                      description: "Modern Indian cuisine with exclusive lunch and dinner set experiences.",
+                      href: "https://web.hungryhub.com/restaurants/firangi-superstar-singapore"
+                    },
+                    {
+                      id: 21,
+                      name: "Mama Diam 妈妈店",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5735/photos/166300/RackMultipart20250326-130-j41vhd.png",
+                      description: "Hidden speakeasy with authentic Singaporean-Chinese cuisine and secret door.",
+                      href: "https://web.hungryhub.com/restaurants/mama-diam-singapore"
+                    },
+                    {
+                      id: 22,
+                      name: "Neon Pigeon",
+                      image: "https://images.hungryhub.com/uploads/restaurants/6022/photos/175651/RackMultipart20250527-136-14gbydy.jpg",
+                      description: "Modern Japanese cuisine with vibrant ambiance and exclusive deals.",
+                      href: "https://web.hungryhub.com/restaurants/neon-pigeon-singapore"
+                    },
+                    {
+                      id: 23,
+                      name: "HungryHub Explore",
+                      image: "https://images.hungryhub.com/uploads/user/avatar/3708/Profile_Photo_Mid-Res.jpg",
+                      description: "Discover more amazing restaurants and exclusive deals on the HungryHub platform.",
+                      href: "https://web.hungryhub.com/en/restaurants/search/singapore/web?branch_id=511"
+                    },
+                    {
+                      id: 24,
+                      name: "Oscar's at Conrad",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5708/photos/178396/RackMultipart20250612-133-1ysnyf3.png",
+                      description: "International buffet dining with Sea, Smoke & Spice exclusive deals.",
+                      href: "https://web.hungryhub.com/en/restaurants/oscar-s-at-conrad-singapore-marina-bay/web"
+                    }
+                  ].map((restaurant) => (
+                    <Card key={restaurant.id} className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-start flex-none w-60 md:w-64">
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img 
+                          src={restaurant.image}
+                          alt={restaurant.name}
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                        />
+                      </div>
+                      <CardContent className="p-3">
+                        <h3 className="text-sm md:text-base font-bold text-white mb-1">{restaurant.name}</h3>
+                        <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                          {restaurant.description}
+                        </p>
+                        <Button 
+                          asChild
+                          size="sm"
+                          className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                        >
+                          <a 
+                            href={restaurant.href} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="w-3 h-3 mr-1" />
+                            Visit Restaurant
+                          </a>
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </ScrollRow>
+              </div>
             </div>
           </div>
         </div>
