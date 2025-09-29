@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Trophy, Calendar, Camera, MapPin } from "lucide-react";
+import { Trophy, Calendar, Camera, MapPin, Send, Star, CheckCircle, MessageCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 import hungryHubLogo from "@assets/HungryHub Logo_1757934215221.jpg";
@@ -11,6 +11,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import PostsSection from "@/components/PostsSection";
 
 export default function Home() {
@@ -182,6 +185,120 @@ export default function Home() {
       </div>
       {/* Content Sections with Regular Background */}
       <div className="bg-gray-900 min-h-screen">
+        {/* Request a Visit Section */}
+        <div className="px-4 py-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 mb-16">
+              <h2 className="text-3xl font-bold text-white mb-4 text-center">
+                🍴 Request a Visit
+              </h2>
+              <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
+                Want us to review a specific restaurant? Submit your suggestion and we'll consider it for our next content creation visit!
+              </p>
+
+              {/* 3-Step Process */}
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
+                {/* Step 1 */}
+                <Card className="bg-white/10 border-white/20 text-center">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center mx-auto mb-4">
+                      <Send className="w-6 h-6 text-orange-400" />
+                    </div>
+                    <h3 className="text-white font-semibold mb-2">Step 1</h3>
+                    <h4 className="text-lg font-bold text-white mb-3">Request to Review</h4>
+                    <p className="text-gray-300 text-sm">
+                      Submit your restaurant suggestion with details
+                    </p>
+                  </CardContent>
+                </Card>
+
+                {/* Step 2 */}
+                <Card className="bg-white/10 border-white/20 text-center">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-4">
+                      <Star className="w-6 h-6 text-blue-400" />
+                    </div>
+                    <h3 className="text-white font-semibold mb-2">Step 2</h3>
+                    <h4 className="text-lg font-bold text-white mb-3">Get Confirmation</h4>
+                    <p className="text-gray-300 text-sm">
+                      We review and approve your request within 24h
+                    </p>
+                  </CardContent>
+                </Card>
+
+                {/* Step 3 */}
+                <Card className="bg-white/10 border-white/20 text-center">
+                  <CardContent className="p-6">
+                    <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
+                      <Trophy className="w-6 h-6 text-green-400" />
+                    </div>
+                    <h3 className="text-white font-semibold mb-2">Step 3</h3>
+                    <h4 className="text-lg font-bold text-white mb-3">Post & Win</h4>
+                    <p className="text-gray-300 text-sm">
+                      Visit, post content, and enter the competition
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Request Form */}
+              <div className="max-w-2xl mx-auto">
+                <form className="space-y-4">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-white text-sm font-medium mb-2">
+                        Restaurant Name *
+                      </label>
+                      <Input 
+                        placeholder="Enter restaurant name"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-white text-sm font-medium mb-2">
+                        Location/Area
+                      </label>
+                      <Input 
+                        placeholder="e.g., Orchard Road, Chinatown"
+                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-white text-sm font-medium mb-2">
+                      Why should we visit? *
+                    </label>
+                    <Textarea 
+                      placeholder="Tell us what makes this restaurant special, what dishes to try, or why it would make great content..."
+                      rows={4}
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-white text-sm font-medium mb-2">
+                      Your Contact (Email/Social) *
+                    </label>
+                    <Input 
+                      placeholder="How can we reach you for updates?"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                    />
+                  </div>
+
+                  <Button 
+                    type="submit"
+                    className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-black font-semibold py-3 hover:scale-105 transition-all duration-300"
+                  >
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Submit Restaurant Request
+                  </Button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* FAQ Section */}
         <div className="px-4 pb-20">
           <div className="max-w-4xl mx-auto">
