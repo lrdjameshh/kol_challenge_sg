@@ -430,6 +430,99 @@ export default function Home() {
                           </Button>
                         </CardContent>
                       </Card>
+
+                      {/* China Taste */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/5899/photos/170192/RackMultipart20250425-130-149ohvw.jpeg"
+                            alt="China Taste Restaurant"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">China Taste</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Savor authentic Chinese flavors with exclusive deals and discounts.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/china-taste-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Food Exchange at Novotel */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/6310/photos/184729/RackMultipart20250730-132-4n6wvl.jpg"
+                            alt="Food Exchange at Novotel Singapore"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Food Exchange Novotel</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            International buffet dining with exclusive Saturday lobster deals.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/food-exchange-at-novotel-singapore-on-stevens" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Nozomi at Millenia Walk */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/5594/photos/189942/RackMultipart20250910-132-oqzbjt.png"
+                            alt="Nozomi at Millenia Walk"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Nozomi Millenia</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Premium Japanese cuisine with exclusive buffet and omakase sets.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/nozomi-at-millenia-walk-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
                     </div>
                   ))}
                 </InfiniteScrollRow>
@@ -439,6 +532,161 @@ export default function Home() {
                   {/* Duplicate cards for infinite scroll effect */}
                   {[...Array(3)].map((_, setIndex) => (
                     <div key={setIndex} className="flex gap-4">
+                      {/* La Brasserie */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/6137/photos/179051/RackMultipart20250618-131-17xx6v.jpg"
+                            alt="La Brasserie at Fullerton Bay"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">La Brasserie</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Experience French dining with exclusive weekend brunch and chef tastings.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/la-brasserie-at-the-fullerton-bay-hotel-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Shrimp Prawn Seafood */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/5211/photos/189369/RackMultipart20250904-136-1byxp5f.png"
+                            alt="Shrimp Prawn Seafood"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Shrimp Prawn Seafood</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Premium Thai seafood with exclusive deals and free lobster offers.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/shrimp-prawn-seafood-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Morita UNIGORO */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/5915/photos/190818/RackMultipart20250918-191-1yxff39.png"
+                            alt="Morita UNIGORO"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Morita UNIGORO</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Singapore's first Uni hot pot restaurant with exclusive Japanese fine dining.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/morita-unigoro-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Neon Pigeon */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/6022/photos/175651/RackMultipart20250527-136-14gbydy.jpg"
+                            alt="Neon Pigeon"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Neon Pigeon</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Modern Japanese cuisine with vibrant ambiance and exclusive deals.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/neon-pigeon-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Mama Diam */}
+                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
+                        <div className="aspect-[4/3] overflow-hidden">
+                          <img 
+                            src="https://images.hungryhub.com/uploads/restaurants/5735/photos/166300/RackMultipart20250326-130-j41vhd.png"
+                            alt="Mama Diam"
+                            className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                          />
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Mama Diam 妈妈店</h3>
+                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
+                            Hidden speakeasy with authentic Singaporean-Chinese cuisine and secret door.
+                          </p>
+                          <Button 
+                            asChild
+                            size="sm"
+                            className="w-full bg-orange-500 hover:bg-orange-600 text-white text-xs"
+                          >
+                            <a 
+                              href="https://web.hungryhub.com/restaurants/mama-diam-singapore" 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Visit Restaurant
+                            </a>
+                          </Button>
+                        </CardContent>
+                      </Card>
+
                       {/* Fook Kin */}
                       <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
                         <div className="aspect-[4/3] overflow-hidden">
@@ -497,29 +745,6 @@ export default function Home() {
                               <ExternalLink className="w-3 h-3 mr-1" />
                               Visit Restaurant
                             </a>
-                          </Button>
-                        </CardContent>
-                      </Card>
-
-                      {/* More Coming Soon */}
-                      <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg snap-center flex-none w-60 md:w-64">
-                        <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center">
-                          <div className="text-center">
-                            <Star className="w-6 md:w-8 h-6 md:h-8 text-orange-400 mx-auto mb-1" />
-                            <p className="text-white font-semibold text-xs md:text-sm">More Coming</p>
-                          </div>
-                        </div>
-                        <CardContent className="p-3">
-                          <h3 className="text-sm md:text-base font-bold text-white mb-1">Discover More</h3>
-                          <p className="text-gray-300 text-xs mb-3 line-clamp-2">
-                            More amazing restaurants coming soon to our platform!
-                          </p>
-                          <Button 
-                            disabled
-                            size="sm"
-                            className="w-full bg-gray-600 text-gray-300 cursor-not-allowed text-xs"
-                          >
-                            Coming Soon
                           </Button>
                         </CardContent>
                       </Card>
