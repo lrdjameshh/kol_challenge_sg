@@ -190,10 +190,10 @@ export default function Home() {
           <div className="max-w-6xl mx-auto">
             <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 mb-16">
               <h2 className="text-3xl font-bold text-white mb-4 text-center">
-                🍴 Request a Visit
+                 Request a Visit
               </h2>
               <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
-                Want us to review a specific restaurant? Submit your suggestion and we'll consider it for our next content creation visit!
+                Want us to review a specific restaurant? Let us know and we will help you!
               </p>
 
               {/* 3-Step Process */}
@@ -221,7 +221,7 @@ export default function Home() {
                     <h3 className="text-white font-semibold mb-2">Step 2</h3>
                     <h4 className="text-lg font-bold text-white mb-3">Get Confirmation</h4>
                     <p className="text-gray-300 text-sm">
-                      We review and approve your request within 24h
+                      We review and approve your request within 48h
                     </p>
                   </CardContent>
                 </Card>
@@ -244,25 +244,14 @@ export default function Home() {
               {/* Request Form */}
               <div className="max-w-2xl mx-auto">
                 <form className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-white text-sm font-medium mb-2">
-                        Restaurant Name *
-                      </label>
-                      <Input 
-                        placeholder="Enter restaurant name"
-                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-white text-sm font-medium mb-2">
-                        Location/Area
-                      </label>
-                      <Input 
-                        placeholder="e.g., Orchard Road, Chinatown"
-                        className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-white text-sm font-medium mb-2">
+                      Restaurant Name *
+                    </label>
+                    <Input 
+                      placeholder="Enter restaurant name"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                    />
                   </div>
 
                   <div>
