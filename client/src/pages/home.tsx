@@ -186,7 +186,7 @@ export default function Home() {
       {/* Content Sections with Regular Background */}
       <div className="bg-gray-900 min-h-screen">
         {/* Request a Visit Section */}
-        <div className="px-4 py-20">
+        <div className="px-4 py-20 pt-[15px] pb-[15px]">
           <div className="max-w-6xl mx-auto">
             <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 mb-16">
               <h2 className="text-3xl font-bold text-white mb-4 text-center">
