@@ -264,17 +264,6 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  
-                  <div>
-                    <label className="block text-white text-sm font-medium mb-2">
-                      Why should we visit? *
-                    </label>
-                    <Textarea 
-                      placeholder="Tell us what makes this restaurant special, what dishes to try, or why it would make great content..."
-                      rows={4}
-                      className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                    />
-                  </div>
 
                   <div>
                     <label className="block text-white text-sm font-medium mb-2">
