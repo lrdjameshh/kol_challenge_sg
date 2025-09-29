@@ -501,10 +501,10 @@ export default function Home() {
                     },
                     {
                       id: 23,
-                      name: "HungryHub Explore",
-                      image: "https://images.hungryhub.com/uploads/user/avatar/3708/Profile_Photo_Mid-Res.jpg",
-                      description: "Discover more amazing restaurants and exclusive deals on the HungryHub platform.",
-                      href: "https://web.hungryhub.com/en/restaurants/search/singapore/web?branch_id=511"
+                      name: "Edge Pan Pacific",
+                      image: "https://images.hungryhub.com/uploads/restaurants/5465/photos/158333/RackMultipart20250131-140-r4vrn6.JPG",
+                      description: "Theatrical dining with panoramic views, 7 live cooking stations and exclusive buffet deals.",
+                      href: "https://web.hungryhub.com/en/restaurants/edge-at-pan-pacific-hotel-singapore/web"
                     },
                     {
                       id: 24,
