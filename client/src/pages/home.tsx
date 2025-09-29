@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Trophy, Calendar, Camera, MapPin, Send, Star, CheckCircle, MessageCircle } from "lucide-react";
+import { Trophy, Calendar, Camera, MapPin, Send, Star, CheckCircle, MessageCircle, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 import hungryHubLogo from "@assets/HungryHub Logo_1757934215221.jpg";
@@ -274,6 +274,195 @@ export default function Home() {
                     Submit Restaurant Request
                   </Button>
                 </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Discover Restaurants Section */}
+        <div className="px-4 py-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10">
+              <h2 className="text-3xl font-bold text-white mb-4 text-center">
+                🍽️ Discover Restaurants
+              </h2>
+              <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
+                Explore our featured restaurants with exclusive deals and amazing dining experiences across Singapore!
+              </p>
+
+              {/* Restaurant Cards Grid */}
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* ShoSha */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src="https://images.hungryhub.com/uploads/restaurants/6104/photos/177883/RackMultipart20250611-132-1k1b4aj.jpg"
+                      alt="ShoSha Restaurant"
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">ShoSha</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      Enjoy Indian and Fusion cuisine at exclusive prices with amazing flavors and authentic dishes.
+                    </p>
+                    <Button 
+                      asChild
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                    >
+                      <a 
+                        href="https://web.hungryhub.com/restaurants/shosha-singapore" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Visit Restaurant
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Crab Wang Imperial Dining */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src="https://images.hungryhub.com/uploads/restaurants/6125/photos/178678/RackMultipart20250616-138-gnjcqv.jpeg"
+                      alt="Crab Wang Imperial Dining"
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">Crab Wang Imperial Dining</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      Experience exclusive deals and discounts on delectable Chinese & Singaporean dishes.
+                    </p>
+                    <Button 
+                      asChild
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                    >
+                      <a 
+                        href="https://web.hungryhub.com/restaurants/crab-wang-imperial-dining-at-hotel-boss-singapore" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Visit Restaurant
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* NOVA */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src="https://images.hungryhub.com/uploads/restaurants/6057/photos/179137/RackMultipart20250618-130-1l03s23.jpg"
+                      alt="NOVA Restaurant"
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">NOVA</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      Discover fusion cuisine with exclusive deals & discounts you won't find anywhere else.
+                    </p>
+                    <Button 
+                      asChild
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                    >
+                      <a 
+                        href="https://web.hungryhub.com/restaurants/nova-singapore" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Visit Restaurant
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Fook Kin */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src="https://images.hungryhub.com/uploads/restaurants/5376/photos/155799/RackMultipart20250102-190-vio8v4.jpeg"
+                      alt="Fook Kin Restaurant"
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">Fook Kin 福劲</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      Experience premium Cantonese roasted meats with signature char siew and crispy roast pork.
+                    </p>
+                    <Button 
+                      asChild
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                    >
+                      <a 
+                        href="https://web.hungryhub.com/restaurants/fook-kin-singapore" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Visit Restaurant
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Korat Thai Cafe */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden">
+                    <img 
+                      src="https://images.hungryhub.com/uploads/restaurants/5650/photos/162546/RackMultipart20250228-131-f7mn2p.jpeg"
+                      alt="Korat Thai Cafe"
+                      className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">Korat Thai Cafe</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      Experience authentic Thai Isaan cuisine with exclusive deals and traditional flavors.
+                    </p>
+                    <Button 
+                      asChild
+                      className="w-full bg-orange-500 hover:bg-orange-600 text-white"
+                    >
+                      <a 
+                        href="https://web.hungryhub.com/restaurants/korat-thai-cafe-singapore" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Visit Restaurant
+                      </a>
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Placeholder for 6th card - you can add more restaurants */}
+                <Card className="bg-white/10 border-white/20 overflow-hidden hover:scale-105 transition-transform duration-300 shadow-lg">
+                  <div className="aspect-video overflow-hidden bg-gradient-to-br from-orange-500/20 to-yellow-500/20 flex items-center justify-center">
+                    <div className="text-center">
+                      <Star className="w-12 h-12 text-orange-400 mx-auto mb-2" />
+                      <p className="text-white font-semibold">More Coming Soon</p>
+                    </div>
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="text-lg font-bold text-white mb-2">Discover More</h3>
+                    <p className="text-gray-300 text-sm mb-4">
+                      More amazing restaurants and exclusive deals are coming soon to our platform!
+                    </p>
+                    <Button 
+                      disabled
+                      className="w-full bg-gray-600 text-gray-300 cursor-not-allowed"
+                    >
+                      Coming Soon
+                    </Button>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
