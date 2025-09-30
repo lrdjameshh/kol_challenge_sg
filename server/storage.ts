@@ -1,4 +1,4 @@
-import { users, challenges, posts, sessions, prizes, prizeDistributions, socialAccounts, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type SocialAccount, type InsertSocialAccount } from "@shared/schema";
+import { users, challenges, posts, sessions, prizes, prizeDistributions, socialAccounts, restaurantRequests, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type SocialAccount, type InsertSocialAccount, type RestaurantRequest, type InsertRestaurantRequest } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, sql, lt, asc } from "drizzle-orm";
 import bcrypt from "bcryptjs";
@@ -58,6 +58,12 @@ export interface IStorage {
   // Social Accounts
   createSocialAccount(socialAccount: InsertSocialAccount): Promise<SocialAccount>;
   getSocialAccounts(userId: number): Promise<SocialAccount[]>;
+
+  // Restaurant Requests
+  createRestaurantRequest(request: InsertRestaurantRequest): Promise<RestaurantRequest>;
+  getAllRestaurantRequests(): Promise<RestaurantRequest[]>;
+  getRestaurantRequest(id: number): Promise<RestaurantRequest | undefined>;
+  updateRestaurantRequestStatus(id: number, status: string, notes?: string): Promise<RestaurantRequest>;
 
 }
 
@@ -425,6 +431,47 @@ export class DatabaseStorage implements IStorage {
       .from(socialAccounts)
       .where(and(eq(socialAccounts.userId, userId), eq(socialAccounts.isActive, true)))
       .orderBy(desc(socialAccounts.createdAt));
+  }
+
+  // Restaurant Requests
+  async createRestaurantRequest(insertRequest: InsertRestaurantRequest): Promise<RestaurantRequest> {
+    const [request] = await db
+      .insert(restaurantRequests)
+      .values(insertRequest)
+      .returning();
+    return request;
+  }
+
+  async getAllRestaurantRequests(): Promise<RestaurantRequest[]> {
+    return await db
+      .select()
+      .from(restaurantRequests)
+      .orderBy(desc(restaurantRequests.createdAt));
+  }
+
+  async getRestaurantRequest(id: number): Promise<RestaurantRequest | undefined> {
+    const [request] = await db
+      .select()
+      .from(restaurantRequests)
+      .where(eq(restaurantRequests.id, id));
+    return request || undefined;
+  }
+
+  async updateRestaurantRequestStatus(id: number, status: string, notes?: string): Promise<RestaurantRequest> {
+    const [request] = await db
+      .update(restaurantRequests)
+      .set({
+        status,
+        notes: notes || null,
+        updatedAt: new Date(),
+      })
+      .where(eq(restaurantRequests.id, id))
+      .returning();
+    
+    if (!request) {
+      throw new Error(`Restaurant request with id ${id} not found`);
+    }
+    return request;
   }
 
 }

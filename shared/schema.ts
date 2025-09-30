@@ -347,3 +347,24 @@ export const audioExtractionsRelations = relations(audioExtractions, ({ one }) =
     references: [users.id],
   }),
 }));
+
+// Restaurant requests table
+export const restaurantRequests = pgTable("restaurant_requests", {
+  id: serial("id").primaryKey(),
+  restaurantName: text("restaurant_name").notNull(),
+  contactInfo: text("contact_info").notNull(),
+  status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
+  notes: text("notes"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertRestaurantRequestSchema = createInsertSchema(restaurantRequests).omit({
+  id: true,
+  status: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type RestaurantRequest = typeof restaurantRequests.$inferSelect;
+export type InsertRestaurantRequest = z.infer<typeof insertRestaurantRequestSchema>;
