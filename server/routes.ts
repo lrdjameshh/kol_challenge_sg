@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, registerWithSocialApiSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
+import { insertUserSchema, insertPostSchema, insertChallengeSchema, registerUserSchema, registerWithSocialSchema, registerWithSocialApiSchema, loginUserSchema, insertPrizeSchema, insertPrizeDistributionSchema, insertSocialAccountSchema, createSocialAccountSchema, insertRestaurantRequestSchema, prizes, socialAccounts, users, posts } from "@shared/schema";
 import { z } from "zod";
 import { db } from "./db";
 import { eq, count, sum, desc, sql, and, ne } from "drizzle-orm";
@@ -1341,6 +1341,75 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to create social account" });
       }
+    }
+  });
+
+  // Restaurant Request endpoints
+  app.post("/api/restaurant-requests", async (req, res) => {
+    try {
+      const requestData = insertRestaurantRequestSchema.parse(req.body);
+      const newRequest = await storage.createRestaurantRequest(requestData);
+      res.status(201).json(newRequest);
+    } catch (error) {
+      console.error("Error creating restaurant request:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid request data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to submit restaurant request" });
+      }
+    }
+  });
+
+  app.get("/api/restaurant-requests", async (req, res) => {
+    try {
+      const requests = await storage.getAllRestaurantRequests();
+      res.json(requests);
+    } catch (error) {
+      console.error("Error fetching restaurant requests:", error);
+      res.status(500).json({ message: "Failed to fetch restaurant requests" });
+    }
+  });
+
+  app.get("/api/restaurant-requests/:id", async (req, res) => {
+    try {
+      const requestId = parseInt(req.params.id);
+      if (isNaN(requestId)) {
+        res.status(400).json({ message: "Invalid request ID" });
+        return;
+      }
+      
+      const request = await storage.getRestaurantRequest(requestId);
+      if (!request) {
+        res.status(404).json({ message: "Restaurant request not found" });
+        return;
+      }
+      
+      res.json(request);
+    } catch (error) {
+      console.error("Error fetching restaurant request:", error);
+      res.status(500).json({ message: "Failed to fetch restaurant request" });
+    }
+  });
+
+  app.put("/api/restaurant-requests/:id/status", async (req, res) => {
+    try {
+      const requestId = parseInt(req.params.id);
+      if (isNaN(requestId)) {
+        res.status(400).json({ message: "Invalid request ID" });
+        return;
+      }
+
+      const { status, notes } = req.body;
+      if (!status || !['pending', 'approved', 'rejected'].includes(status)) {
+        res.status(400).json({ message: "Invalid status. Must be 'pending', 'approved', or 'rejected'" });
+        return;
+      }
+
+      const updatedRequest = await storage.updateRestaurantRequestStatus(requestId, status, notes);
+      res.json(updatedRequest);
+    } catch (error) {
+      console.error("Error updating restaurant request:", error);
+      res.status(500).json({ message: "Failed to update restaurant request" });
     }
   });
 
