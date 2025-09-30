@@ -2,8 +2,10 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Calendar, Camera, MapPin, Send, Star, CheckCircle, MessageCircle, ExternalLink } from "lucide-react";
-import React from "react";
-import { useQuery } from "@tanstack/react-query";
+import React, { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore_skyline_background_5d7ef77b.png";
 import hungryHubLogo from "@assets/HungryHub Logo_1757934215221.jpg";
 import {
@@ -34,6 +36,49 @@ export default function Home() {
   const { data: users } = useQuery({
     queryKey: ["/api/users"],
   });
+
+  const { toast } = useToast();
+  const [restaurantName, setRestaurantName] = useState("");
+  const [contactInfo, setContactInfo] = useState("");
+
+  const restaurantRequestMutation = useMutation({
+    mutationFn: async (data: { restaurantName: string; contactInfo: string }) => {
+      return await apiRequest("POST", "/api/restaurant-requests", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Request Submitted!",
+        description: "We'll review your restaurant request and get back to you within 48 hours.",
+      });
+      setRestaurantName("");
+      setContactInfo("");
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Submission Failed",
+        description: error.message || "Failed to submit your request. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleRestaurantRequestSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!restaurantName.trim() || !contactInfo.trim()) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in both restaurant name and contact information.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    restaurantRequestMutation.mutate({
+      restaurantName: restaurantName.trim(),
+      contactInfo: contactInfo.trim(),
+    });
+  };
 
   return (
     <div className="min-h-screen">
@@ -257,15 +302,19 @@ export default function Home() {
 
               {/* Request Form */}
               <div className="max-w-2xl mx-auto">
-                <form className="space-y-4">
+                <form className="space-y-4" onSubmit={handleRestaurantRequestSubmit}>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-white text-sm font-medium mb-2">
                         Restaurant Name *
                       </label>
                       <Input 
+                        value={restaurantName}
+                        onChange={(e) => setRestaurantName(e.target.value)}
                         placeholder="Enter restaurant name"
                         className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                        data-testid="input-restaurant-name"
+                        required
                       />
                     </div>
 
@@ -274,18 +323,24 @@ export default function Home() {
                         Your Contact (Email/Social) *
                       </label>
                       <Input 
+                        value={contactInfo}
+                        onChange={(e) => setContactInfo(e.target.value)}
                         placeholder="How can we reach you for updates?"
                         className="bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                        data-testid="input-contact-info"
+                        required
                       />
                     </div>
                   </div>
 
                   <Button 
                     type="submit"
-                    className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-black font-semibold py-3 hover:scale-105 transition-all duration-300"
+                    disabled={restaurantRequestMutation.isPending}
+                    className="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 text-black font-semibold py-3 hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    data-testid="button-submit-restaurant-request"
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
-                    Submit Restaurant Request
+                    {restaurantRequestMutation.isPending ? "Submitting..." : "Submit Restaurant Request"}
                   </Button>
                 </form>
               </div>
