@@ -31,6 +31,9 @@ export default function Prizes() {
 
   const { data: teams } = useQuery<Department[]>({
     queryKey: ["/api/leaderboard/team"],
+    staleTime: 60000, // 60 seconds - refetch after 1 minute
+    refetchOnMount: true, // Always refetch when component mounts
+    refetchOnWindowFocus: true, // Refetch when user returns to tab
   });
 
   const distributePrizeMutation = useMutation({

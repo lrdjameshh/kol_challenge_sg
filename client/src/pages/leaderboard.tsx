@@ -100,6 +100,9 @@ export default function Leaderboard() {
 
   const { data: userLeaderboard, isLoading: userLoading } = useQuery<UserLeaderboard[]>({
     queryKey: ["/api/leaderboard/individual"],
+    staleTime: 60000, // 60 seconds - refetch after 1 minute
+    refetchOnMount: true, // Always refetch when component mounts
+    refetchOnWindowFocus: true, // Refetch when user returns to tab
   });
 
   const { data: userDetails, isLoading: detailsLoading } = useQuery<UserDetails>({

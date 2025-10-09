@@ -74,6 +74,9 @@ export default function AdminDatabase() {
 
   const { data: teams } = useQuery<TeamLeaderboard[]>({
     queryKey: ["/api/leaderboard/team"],
+    staleTime: 60000, // 60 seconds - refetch after 1 minute
+    refetchOnMount: true, // Always refetch when component mounts
+    refetchOnWindowFocus: true, // Refetch when user returns to tab
   });
 
   const { data: departments, isLoading: departmentsLoading } = useQuery<DepartmentWithLead[]>({
