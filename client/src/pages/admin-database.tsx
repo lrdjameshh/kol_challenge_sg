@@ -148,6 +148,22 @@ export default function AdminDatabase() {
     },
   });
 
+  const sendPostsWebhookMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch("/api/send-posts-webhook", {
+        method: "POST",
+      });
+      if (!response.ok) throw new Error("Failed to send posts to webhook");
+      return response.json();
+    },
+    onSuccess: (data) => {
+      alert(`Posts sent successfully! ${data.totalPosts} posts sent to n8n webhook.`);
+    },
+    onError: (error) => {
+      alert(`Failed to send posts: ${error.message}`);
+    },
+  });
+
   const distributePrizeMutation = useMutation({
     mutationFn: async ({ prizeId, winnerTeamId, notes }: {
       prizeId: number;
@@ -363,9 +379,19 @@ export default function AdminDatabase() {
             onClick={() => calculatePointsMutation.mutate()}
             disabled={calculatePointsMutation.isPending}
             className="bg-blue-600 hover:bg-blue-700"
+            data-testid="button-calculate-points"
           >
             <Database className="h-4 w-4 mr-2" />
             {calculatePointsMutation.isPending ? "Calculating..." : "Calculate Points Manually"}
+          </Button>
+          <Button 
+            onClick={() => sendPostsWebhookMutation.mutate()}
+            disabled={sendPostsWebhookMutation.isPending}
+            className="bg-green-600 hover:bg-green-700"
+            data-testid="button-check-posts"
+          >
+            <Database className="h-4 w-4 mr-2" />
+            {sendPostsWebhookMutation.isPending ? "Sending..." : "Check Posts"}
           </Button>
         </div>
       </div>

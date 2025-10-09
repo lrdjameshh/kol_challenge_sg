@@ -1229,6 +1229,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Send posts to n8n webhook
+  app.post("/api/send-posts-webhook", async (req, res) => {
+    try {
+      console.log("Sending posts to n8n webhook");
+      
+      // Fetch all posts with user and social account information
+      const allPosts = await db
+        .select({
+          // Post fields
+          id: posts.id,
+          userId: posts.userId,
+          challengeId: posts.challengeId,
+          challengeName: posts.challengeName,
+          platform: posts.platform,
+          contentType: posts.contentType,
+          socialAccountId: posts.socialAccountId,
+          postUrl: posts.postUrl,
+          photoUrl: posts.photoUrl,
+          status: posts.status,
+          views: posts.views,
+          engagements: posts.engagements,
+          earnings: posts.earnings,
+          points: posts.points,
+          rewards: posts.rewards,
+          createdAt: posts.createdAt,
+          customDescription: posts.customDescription,
+          restaurantName: posts.restaurantName,
+          postDate: posts.postDate,
+          comments: posts.comments,
+          shares: posts.shares,
+          saves: posts.saves,
+          caption: posts.caption,
+          transcript: posts.transcript,
+          captionLanguage: posts.captionLanguage,
+          sentimentAnalysis: posts.sentimentAnalysis,
+          username: posts.username,
+          // User fields
+          userName: users.name,
+          userEmail: users.email,
+          userFullName: users.fullName,
+          userNickname: users.nickname,
+          userPhoto: users.photo,
+          // Social account fields
+          socialAccountUsername: socialAccounts.username,
+          socialAccountPlatform: socialAccounts.platform,
+          socialAccountDisplayName: socialAccounts.displayName,
+          socialAccountProfileUrl: socialAccounts.profileUrl,
+          socialAccountCreatedForCampaign: socialAccounts.createdForCampaign,
+          socialAccountIsActive: socialAccounts.isActive,
+        })
+        .from(posts)
+        .leftJoin(users, eq(posts.userId, users.id))
+        .leftJoin(socialAccounts, eq(posts.socialAccountId, socialAccounts.id))
+        .orderBy(desc(posts.createdAt));
+
+      // Send to n8n webhook
+      const webhookUrl = "https://n8n.hungryhub.com/webhook/KOL_campaign";
+      const webhookResponse = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          posts: allPosts,
+          totalCount: allPosts.length,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+
+      if (!webhookResponse.ok) {
+        throw new Error(`Webhook returned ${webhookResponse.status}: ${webhookResponse.statusText}`);
+      }
+
+      const webhookResult = await webhookResponse.json();
+      
+      res.json({ 
+        message: "Posts sent to webhook successfully",
+        totalPosts: allPosts.length,
+        webhookResponse: webhookResult
+      });
+    } catch (error: any) {
+      console.error("Error sending posts to webhook:", error);
+      res.status(500).json({ 
+        message: "Failed to send posts to webhook",
+        error: error.message 
+      });
+    }
+  });
+
   // Social accounts endpoints
   app.get("/api/social-accounts", async (req, res) => {
     try {

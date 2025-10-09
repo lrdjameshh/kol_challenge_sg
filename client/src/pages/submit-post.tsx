@@ -21,7 +21,7 @@ import backgroundImage from "@assets/generated_images/Thailand_temples_Singapore
 import sleepingCharacter from "@assets/sleeping-character.png";
 
 // ✅ COMPETITION CONTROL - Edit this to activate/deactivate submissions
-const SUBMISSIONS_ACTIVE = false; // Change to false to disable submissions
+const SUBMISSIONS_ACTIVE = true; // Change to false to disable submissions
 
 // Create dynamic form schema that considers social account platform
 const createFormSchema = (socialAccounts: SocialAccount[] | undefined) => z.object({
@@ -340,7 +340,7 @@ export default function SubmitPost() {
               {/* Competition Badge */}
               <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500/20 to-yellow-500/20 backdrop-blur-sm border border-orange-400/30 rounded-full px-6 py-3">
                 <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
-                <span className="text-green-400 font-medium">Individual Competition Live</span>
+                <span className="text-green-400 font-medium">Competition is Live</span>
               </div>
             </div>
 
