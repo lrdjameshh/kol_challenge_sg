@@ -29,6 +29,8 @@ The backend is developed with Node.js and Express.js in TypeScript, following a 
 -   **Role-Based Access Control**: Admin panel access is restricted to specific users.
 -   **UI/UX**: Features entertaining UX elements like animated titles, gradient buttons, hover effects, and a professional tabbed interface for resources.
 -   **Image Handling**: File upload functionality for profile images using object storage with a 5MB limit.
+-   **n8n Webhook Integration**: Admin "Check Posts" button sends all post data to n8n webhook at https://n8n.hungryhub.com/webhook/KOL_campaign for external processing.
+-   **Production Cache Fix**: Leaderboard queries configured with 60-second staleTime and refetch triggers to ensure fresh data in production (previously cached indefinitely causing stale leaderboards).
 
 ### Database Schema
 
