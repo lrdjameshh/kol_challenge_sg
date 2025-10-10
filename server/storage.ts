@@ -292,7 +292,7 @@ export class DatabaseStorage implements IStorage {
         totalPoints: users.totalEarnings,
         totalPosts: users.totalPosts,
         totalViews: users.totalViews,
-        totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND ${posts.status} = 'approved'), 0)`.as('totalLikes'),
+        totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND (${posts.status} = 'approved' OR ${posts.status} = 'validated')), 0)`.as('totalLikes'),
       })
       .from(users)
       .orderBy(desc(users.totalEarnings));

@@ -893,7 +893,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })
         .from(posts)
         .leftJoin(users, eq(posts.userId, users.id))
-        .where(sql`${posts.challengeId} = ${challengeId} AND ${posts.status} = 'approved'`)
+        .where(sql`${posts.challengeId} = ${challengeId} AND (${posts.status} = 'approved' OR ${posts.status} = 'validated')`)
         .orderBy(desc(posts.points));
 
       res.json({

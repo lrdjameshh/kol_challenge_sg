@@ -51,7 +51,7 @@ export const posts = pgTable("posts", {
   socialAccountId: integer("social_account_id").references(() => socialAccounts.id),
   postUrl: text("post_url"), // Optional for review content type
   photoUrl: text("photo_url"), // For review content type photos
-  status: text("status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
+  status: text("status").notNull().default("pending"), // 'pending', 'approved', 'validated', 'rejected'
   views: integer("views").notNull().default(0),
   engagements: integer("engagements").notNull().default(0),
   earnings: integer("earnings").notNull().default(0),

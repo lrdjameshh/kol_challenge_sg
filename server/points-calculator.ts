@@ -53,10 +53,11 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
     for (const [userIdStr, userPosts] of Object.entries(postsByUser)) {
       const userId = Number(userIdStr);
 
-      // --- Step 1: Filter to only approved posts, then find top 3 by views ---
-      const approvedPosts = userPosts.filter(post => 
-        String(post.status || '').toLowerCase() === 'approved'
-      );
+      // --- Step 1: Filter to only approved/validated posts, then find top 3 by views ---
+      const approvedPosts = userPosts.filter(post => {
+        const status = String(post.status || '').toLowerCase();
+        return status === 'approved' || status === 'validated';
+      });
       const sortedByViews = [...approvedPosts].sort(
         (a, b) => (b.views || 0) - (a.views || 0)
       );
@@ -67,12 +68,13 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
       );
 
       for (const post of userPosts) {
-        const isApproved = String(post.status || '').toLowerCase() === 'approved';
+        const status = String(post.status || '').toLowerCase();
+        const isApproved = status === 'approved' || status === 'validated';
         
-        // Only calculate points for approved posts
+        // Only calculate points for approved/validated posts
         if (!isApproved) {
-          console.log(`Skipping post ${post.id} with status: '${post.status}' (not approved)`);
-          // Non-approved posts = 0 points
+          console.log(`Skipping post ${post.id} with status: '${post.status}' (not approved/validated)`);
+          // Non-approved/validated posts = 0 points
           const result: PostCalculationResult = {
             postId: post.id,
             userId: post.userId,
@@ -175,11 +177,11 @@ function calculateEngagements(post: any): number {
 
 
 async function updateUserTotals(): Promise<void> {
-  // Get all approved posts
+  // Get all approved/validated posts
   const allApprovedPosts = await db
     .select()
     .from(posts)
-    .where(sql`LOWER(${posts.status}) = 'approved'`);
+    .where(sql`LOWER(${posts.status}) IN ('approved', 'validated')`);
 
   // Group posts by user
   const postsByUser: Record<number, any[]> = {};
