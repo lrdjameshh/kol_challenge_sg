@@ -323,6 +323,12 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
+  async getTeamLeaderboard(): Promise<any[]> {
+    // TODO: Implement team leaderboard when departments system is added
+    // For now, return empty array to prevent frontend errors
+    return [];
+  }
+
 
   // Prizes
   async getPrize(id: number): Promise<Prize | undefined> {

@@ -916,6 +916,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get("/api/leaderboard/team", async (req, res) => {
+    try {
+      const leaderboard = await storage.getTeamLeaderboard();
+      res.json(leaderboard);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch team leaderboard" });
+    }
+  });
+
 
 
   // Prizes
