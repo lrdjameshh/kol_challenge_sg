@@ -1,6 +1,6 @@
 import { users, challenges, posts, sessions, prizes, prizeDistributions, socialAccounts, restaurantRequests, type User, type Session, type InsertUser, type InsertSession, type RegisterUser, type LoginUser, type Challenge, type InsertChallenge, type Post, type InsertPost, type Prize, type InsertPrize, type PrizeDistribution, type InsertPrizeDistribution, type SocialAccount, type InsertSocialAccount, type RestaurantRequest, type InsertRestaurantRequest } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, sql, lt, asc } from "drizzle-orm";
+import { eq, desc, and, or, sql, lt, asc } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
@@ -282,7 +282,7 @@ export class DatabaseStorage implements IStorage {
 
   // Leaderboard
   async getIndividualLeaderboard(): Promise<any[]> {
-    // First get users with their earnings data
+    // Get users with their basic data
     const usersData = await db
       .select({
         id: users.id,
@@ -292,14 +292,25 @@ export class DatabaseStorage implements IStorage {
         totalPoints: users.totalEarnings,
         totalPosts: users.totalPosts,
         totalViews: users.totalViews,
-        totalLikes: sql<number>`COALESCE((SELECT SUM(${posts.engagements}) FROM ${posts} WHERE ${posts.userId} = ${users.id} AND (${posts.status} = 'approved' OR ${posts.status} = 'validated')), 0)`.as('totalLikes'),
       })
       .from(users)
       .orderBy(desc(users.totalEarnings));
 
-    // Then get primary social accounts for each user
+    // Build result with social accounts and calculated likes
     const result = [];
     for (const user of usersData) {
+      // Get total likes for this user
+      const likesResult = await db
+        .select({ total: sql<number>`COALESCE(SUM(${posts.engagements}), 0)` })
+        .from(posts)
+        .where(and(
+          eq(posts.userId, user.id),
+          or(eq(posts.status, 'approved'), eq(posts.status, 'validated'))
+        ));
+      
+      const totalLikes = likesResult[0]?.total || 0;
+
+      // Get primary social account
       const [socialAccount] = await db
         .select({
           username: socialAccounts.username,
@@ -315,6 +326,7 @@ export class DatabaseStorage implements IStorage {
 
       result.push({
         ...user,
+        totalLikes,
         primarySocialHandle: socialAccount?.username || 'N/A',
         primarySocialPlatform: socialAccount?.platform || 'N/A',
       });
