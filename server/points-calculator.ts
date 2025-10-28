@@ -2,17 +2,8 @@ import { db } from "./db";
 import { posts, users } from "@shared/schema";
 import { eq, sum, count, sql } from "drizzle-orm";
 
-// View-based points system - ONLY views count for points
-export const VIEW_POINT_TRANCHES = [
-  { min: 10, max: 9999, points: 200 },
-  { min: 10000, max: 49999, points: 700 },
-  { min: 50000, max: 99999, points: 1800 },
-  { min: 100000, max: 249999, points: 2800 },
-  { min: 250000, max: 499999, points: 3600 },
-  { min: 500000, max: 699999, points: 4800 },
-  { min: 700000, max: 999999, points: 5400 },
-  { min: 1000000, max: Infinity, points: 6000 }
-] as const;
+// Points = Views (direct 1:1 mapping)
+// No tranches, no multipliers - just raw view count
 
 export interface PostCalculationResult {
   postId: number;
@@ -47,9 +38,9 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
         continue;
       }
 
-      // Calculate points ONLY based on views
+      // Points = Views (1:1 mapping)
       const views = post.views || 0;
-      const viewPoints = calculateViewPoints(views);
+      const viewPoints = views; // Direct mapping: points = views
 
       await db
         .update(posts)
@@ -80,20 +71,6 @@ export async function calculatePostPoints(): Promise<PostCalculationResult[]> {
 }
 
 
-function calculateViewPoints(views: number): number {
-  // Posts with less than 10 views get 0 points
-  if (views < 10) {
-    return 0;
-  }
-  
-  for (const tranche of VIEW_POINT_TRANCHES) {
-    if (views >= tranche.min && (tranche.max === Infinity || views <= tranche.max)) {
-      return tranche.points;
-    }
-  }
-  // If views exceed the highest tranche, return the highest points
-  return VIEW_POINT_TRANCHES[VIEW_POINT_TRANCHES.length - 1].points;
-}
 
 
 
