@@ -16,14 +16,18 @@ The frontend is built with React and TypeScript, utilizing Vite for development 
 
 ### Backend Architecture
 
-The backend is developed with Node.js and Express.js in TypeScript, following a RESTful API pattern. It uses Neon PostgreSQL for persistent storage, managed via Drizzle ORM. The database schema is centralized in `shared/schema.ts`. ESBuild is used for server bundling.
+The backend is developed with Node.js and Express.js in TypeScript, following a RESTful API pattern. It uses a dual-database architecture:
+- **PostgreSQL (Neon)**: Primary database for all data, managed via Drizzle ORM. Source of truth for leaderboards and existing queries.
+- **MongoDB**: Secondary database for Posts collection only, enabling easy access for n8n and external automation tools.
+
+The database schema is centralized in `shared/schema.ts`. ESBuild is used for server bundling.
 
 ### Key Features and Design Decisions
 
 -   **Bilingual Implementation**: Full English/Thai translation with dynamic language toggle and real-time switching without page refresh.
 -   **Team-Based Competition**: Focus on team-only competition for rewards, eliminating individual leaderboards and cash rewards.
 -   **Dynamic Challenges**: Database-driven weekly challenges with varying requirements, tips, and judging criteria, revealed based on Bangkok timezone. Includes bonus challenges like "Reply to Comment" for interactive content creation and main challenges like "Hook Me Up" focusing on scroll-stopping hooks.
--   **Comprehensive Points System**: New tranche-based points calculation system with view ranges (10-9,999: 200pts to 700k-1M: 5,400pts) and engagement ranges (10-99: 200pts to 7k+: 4,000pts), plus content type base points and new account bonuses. Posts with less than 10 views or 10 engagements receive 0 points for those metrics.
+-   **Comprehensive Points System**: Simple 1:1 points calculation where points = views (direct mapping). Posts are calculated and totals updated via automated scheduler.
 -   **Prize Distribution System**: Admin interface for managing and distributing prizes based on team standings, with smart challenge filtering.
 -   **Social Media Accounts Management**: Team-based system for tracking social accounts with platform selection and bonus multipliers.
 -   **Role-Based Access Control**: Admin panel access is restricted to specific users.
