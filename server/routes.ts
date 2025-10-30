@@ -15,6 +15,7 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
+import { createMongoPost } from "./mongodb";
 
 // Helper function to parse object path
 function parseObjectPath(path: string): {
@@ -585,6 +586,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const post = await storage.createPost(postData);
+      
+      // Write to MongoDB for external tool access (n8n, etc.)
+      try {
+        await createMongoPost({
+          postId: post.id,
+          userId: post.userId,
+          challengeId: post.challengeId || undefined,
+          challengeName: post.challengeName,
+          platform: post.platform,
+          contentType: post.contentType,
+          socialAccountId: post.socialAccountId || undefined,
+          postUrl: post.postUrl || undefined,
+          photoUrl: post.photoUrl || undefined,
+          status: post.status,
+          views: post.views,
+          engagements: post.engagements,
+          earnings: post.earnings,
+          points: post.points,
+          rewards: post.rewards || undefined,
+          createdAt: post.createdAt || new Date(),
+          customDescription: post.customDescription || undefined,
+          restaurantName: post.restaurantName || undefined,
+        });
+      } catch (mongoError) {
+        // Don't fail the post creation if MongoDB write fails
+        console.error('⚠️ Failed to write post to MongoDB (non-critical):', mongoError);
+      }
       
       // Send webhook notification to external system
       try {
@@ -1579,40 +1607,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { views, engagements } = req.body;
       
-      // Import the calculation functions
-      const { ENGAGEMENT_POINT_TRANCHES } = await import("./points-calculator");
-      
-      // Calculate view points (simplified calculation for testing)
-      let viewPoints = 0;
-      if (views >= 10) {
-        // Simplified view points calculation for testing
-        viewPoints = Math.min(views, 1000); // Cap at 1000 points
-      }
-      
-      // Calculate engagement points
-      let engagementPoints = 0;
-      if (engagements >= 10) {
-        for (const tranche of ENGAGEMENT_POINT_TRANCHES) {
-          if (engagements >= tranche.min && (tranche.max === Infinity || engagements <= tranche.max)) {
-            engagementPoints = tranche.points;
-            break;
-          }
-        }
-      }
-      
-      const basePoints = 50; // Default content type points
-      const total = basePoints + viewPoints + engagementPoints;
+      // New points calculation: points = views (1:1 mapping)
+      const totalPoints = views || 0;
       
       res.json({
         views,
         engagements,
-        basePoints,
-        viewPoints,
-        engagementPoints,
-        totalPoints: total,
+        totalPoints,
+        calculation: "points = views (1:1 direct mapping)",
         breakdown: {
-          viewTranche: views >= 10 ? { min: 10, max: Infinity, points: Math.min(views, 1000) } : null,
-          engagementTranche: engagements >= 10 ? ENGAGEMENT_POINT_TRANCHES.find((t: { min: number; max: number; points: number }) => engagements >= t.min && (t.max === Infinity || engagements <= t.max)) : null
+          formula: "points = views",
+          viewsProvided: views,
+          pointsCalculated: totalPoints
         }
       });
     } catch (error) {
