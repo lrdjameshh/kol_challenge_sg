@@ -15,7 +15,7 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
-import { createMongoPost, getAllMongoPosts } from "./mongodb";
+import { createMongoPost, getAllMongoPosts, checkDuplicateUrl } from "./mongodb";
 
 // Helper function to parse object path
 function parseObjectPath(path: string): {
@@ -555,28 +555,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         postData.socialAccountId = reviewAccount[0].id;
       }
       
-      // Check for duplicate post URL (only if postUrl is provided)
+      // Check for duplicate post URL in MongoDB (checks both post_url and unfurled_url)
       if (postData.postUrl) {
-        const existingPost = await db
-          .select()
-          .from(posts)
-          .where(eq(posts.postUrl, postData.postUrl))
-          .limit(1);
+        const duplicatePost = await checkDuplicateUrl(postData.postUrl);
         
-        if (existingPost.length > 0) {
-          const postUser = await db
-            .select({ userName: users.fullName })
-            .from(users)
-            .where(eq(users.id, existingPost[0].userId))
-            .limit(1);
-          
+        if (duplicatePost) {
           res.status(409).json({ 
-            message: "This social media link has already been submitted",
+            message: "Duplicate post - This URL has already been submitted",
             duplicatePost: {
-              platform: existingPost[0].platform,
-              challengeName: existingPost[0].challengeName,
-              userName: postUser[0]?.userName || "Unknown",
-              submittedAt: existingPost[0].createdAt
+              platform: duplicatePost.platform,
+              challengeName: duplicatePost.challenge_name,
+              userName: duplicatePost.username || "Unknown",
+              submittedAt: duplicatePost.created_at
             }
           });
           return;

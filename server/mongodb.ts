@@ -14,6 +14,7 @@ export interface MongoPost extends Document {
   content_type: string;
   social_account_id?: number;
   post_url?: string;
+  unfurled_url?: string;
   photo_url?: string;
   status: string;
   views: number;
@@ -148,6 +149,25 @@ export async function getAllMongoPosts(): Promise<MongoPost[]> {
     return await collection.find({}).sort({ created_at: -1 }).toArray();
   } catch (error) {
     console.error('❌ Failed to get posts from MongoDB:', error);
+    throw error;
+  }
+}
+
+/**
+ * Check if a post URL already exists in MongoDB (checks both post_url and unfurled_url)
+ */
+export async function checkDuplicateUrl(url: string): Promise<MongoPost | null> {
+  try {
+    const collection = await getPostsCollection();
+    const duplicate = await collection.findOne({
+      $or: [
+        { post_url: url },
+        { unfurled_url: url }
+      ]
+    });
+    return duplicate;
+  } catch (error) {
+    console.error('❌ Failed to check for duplicate URL in MongoDB:', error);
     throw error;
   }
 }
