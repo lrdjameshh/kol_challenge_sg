@@ -4,35 +4,35 @@ import { MongoClient, Db, Collection, Document } from 'mongodb';
 let client: MongoClient | null = null;
 let db: Db | null = null;
 
-// MongoDB Post interface matching PostgreSQL schema
+// MongoDB Post interface with snake_case field names
 export interface MongoPost extends Document {
-  postId: number; // PostgreSQL post ID for reference
-  userId: number;
-  challengeId?: number;
-  challengeName: string;
+  post_id: number; // PostgreSQL post ID for reference
+  user_id: number;
+  challenge_id?: number;
+  challenge_name: string;
   platform: string;
-  contentType: string;
-  socialAccountId?: number;
-  postUrl?: string;
-  photoUrl?: string;
+  content_type: string;
+  social_account_id?: number;
+  post_url?: string;
+  photo_url?: string;
   status: string;
   views: number;
   engagements: number;
   earnings: number;
   points: number;
   rewards?: string;
-  createdAt: Date;
-  customDescription?: string;
-  restaurantName?: string;
+  created_at: Date;
+  custom_description?: string;
+  restaurant_name?: string;
   // Webhook response data fields
-  postDate?: Date;
+  post_date?: Date;
   comments?: number;
   shares?: number;
   saves?: number;
   caption?: string;
   transcript?: string;
-  captionLanguage?: string;
-  sentimentAnalysis?: string;
+  caption_language?: string;
+  sentiment_analysis?: string;
   username?: string;
 }
 
@@ -94,7 +94,7 @@ export async function createMongoPost(postData: Omit<MongoPost, '_id'>): Promise
       throw new Error('Failed to retrieve inserted post');
     }
     
-    console.log(`✅ Post ${postData.postId} saved to MongoDB`);
+    console.log(`✅ Post ${postData.post_id} saved to MongoDB`);
     return insertedPost;
   } catch (error) {
     console.error('❌ Failed to create post in MongoDB:', error);
@@ -109,7 +109,7 @@ export async function updateMongoPost(postId: number, updates: Partial<MongoPost
   try {
     const collection = await getPostsCollection();
     const result = await collection.updateOne(
-      { postId },
+      { post_id: postId },
       { $set: updates }
     );
     
@@ -132,9 +132,22 @@ export async function updateMongoPost(postId: number, updates: Partial<MongoPost
 export async function getMongoPost(postId: number): Promise<MongoPost | null> {
   try {
     const collection = await getPostsCollection();
-    return await collection.findOne({ postId });
+    return await collection.findOne({ post_id: postId });
   } catch (error) {
     console.error('❌ Failed to get post from MongoDB:', error);
+    throw error;
+  }
+}
+
+/**
+ * Get all posts from MongoDB
+ */
+export async function getAllMongoPosts(): Promise<MongoPost[]> {
+  try {
+    const collection = await getPostsCollection();
+    return await collection.find({}).sort({ created_at: -1 }).toArray();
+  } catch (error) {
+    console.error('❌ Failed to get posts from MongoDB:', error);
     throw error;
   }
 }

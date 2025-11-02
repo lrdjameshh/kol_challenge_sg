@@ -15,7 +15,7 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
-import { createMongoPost } from "./mongodb";
+import { createMongoPost, getAllMongoPosts } from "./mongodb";
 
 // Helper function to parse object path
 function parseObjectPath(path: string): {
@@ -369,41 +369,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Posts
+  // Posts - Fetch from MongoDB
   app.get("/api/posts", async (req, res) => {
     try {
-      const postsList = await db
-        .select({
-          id: posts.id,
-          userId: posts.userId,
-          challengeId: posts.challengeId,
-          challengeName: posts.challengeName,
-          platform: posts.platform,
-          contentType: posts.contentType,
-          socialAccountId: posts.socialAccountId,
-          postUrl: posts.postUrl,
-          photoUrl: posts.photoUrl,
-          status: posts.status,
-          views: posts.views,
-          engagements: posts.engagements,
-          earnings: posts.earnings,
-          points: posts.points,
-          rewards: posts.rewards,
-          createdAt: posts.createdAt,
-          customDescription: posts.customDescription,
-          userName: users.fullName,
-
-          socialAccountUsername: socialAccounts.username,
-          socialAccountDisplayName: socialAccounts.displayName,
-        })
-        .from(posts)
-        .leftJoin(users, eq(posts.userId, users.id))
-        .leftJoin(socialAccounts, eq(posts.socialAccountId, socialAccounts.id))
-        .orderBy(desc(posts.createdAt));
+      const mongoPosts = await getAllMongoPosts();
+      
+      // Transform MongoDB posts to match expected frontend format
+      const postsList = mongoPosts.map(post => ({
+        id: post.post_id,
+        userId: post.user_id,
+        challengeId: post.challenge_id,
+        challengeName: post.challenge_name,
+        platform: post.platform,
+        contentType: post.content_type,
+        socialAccountId: post.social_account_id,
+        postUrl: post.post_url,
+        photoUrl: post.photo_url,
+        status: post.status,
+        views: post.views,
+        engagements: post.engagements,
+        earnings: post.earnings,
+        points: post.points,
+        rewards: post.rewards,
+        createdAt: post.created_at,
+        customDescription: post.custom_description,
+        restaurantName: post.restaurant_name,
+        userName: post.username,
+        socialAccountUsername: post.username,
+        socialAccountDisplayName: post.username,
+      }));
       
       res.json(postsList);
     } catch (error) {
-      console.error("Error fetching posts:", error);
+      console.error("Error fetching posts from MongoDB:", error);
       res.status(500).json({ message: "Failed to fetch posts" });
     }
   });
