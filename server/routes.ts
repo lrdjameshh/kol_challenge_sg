@@ -611,6 +611,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         contentType: postData.contentType,
         customDescription: postData.customDescription,
         restaurantName: postData.restaurantName,
+        social_account_id: postData.socialAccountId,
         socialAccount: socialAccount ? {
           platform: socialAccount.platform,
           username: socialAccount.username,
