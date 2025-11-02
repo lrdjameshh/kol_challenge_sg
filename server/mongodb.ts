@@ -74,11 +74,11 @@ export async function getMongoDb(): Promise<Db> {
 }
 
 /**
- * Get posts collection
+ * Get posts collection (ambassador_pg)
  */
 export async function getPostsCollection(): Promise<Collection<MongoPost>> {
   const database = await getMongoDb();
-  return database.collection<MongoPost>('posts');
+  return database.collection<MongoPost>('ambassador_pg');
 }
 
 /**
