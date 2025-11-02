@@ -585,110 +585,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
       
-      const post = await storage.createPost(postData);
+      // Get user information for webhook payload
+      const user = await storage.getUser(postData.userId);
       
-      // Write to MongoDB for external tool access (n8n, etc.)
-      try {
-        await createMongoPost({
-          postId: post.id,
-          userId: post.userId,
-          challengeId: post.challengeId || undefined,
-          challengeName: post.challengeName,
-          platform: post.platform,
-          contentType: post.contentType,
-          socialAccountId: post.socialAccountId || undefined,
-          postUrl: post.postUrl || undefined,
-          photoUrl: post.photoUrl || undefined,
-          status: post.status,
-          views: post.views,
-          engagements: post.engagements,
-          earnings: post.earnings,
-          points: post.points,
-          rewards: post.rewards || undefined,
-          createdAt: post.createdAt || new Date(),
-          customDescription: post.customDescription || undefined,
-          restaurantName: post.restaurantName || undefined,
-        });
-      } catch (mongoError) {
-        // Don't fail the post creation if MongoDB write fails
-        console.error('⚠️ Failed to write post to MongoDB (non-critical):', mongoError);
+      // Get social account information if available
+      let socialAccount = null;
+      if (postData.socialAccountId) {
+        const [account] = await db
+          .select()
+          .from(socialAccounts)
+          .where(eq(socialAccounts.id, postData.socialAccountId))
+          .limit(1);
+        socialAccount = account || null;
       }
       
-      // Send webhook notification to external system
-      try {
-        const webhookUrl = process.env.KOL_WEBHOOK_URL;
-        if (webhookUrl) {
-          // Get user information for the webhook
-          const user = await storage.getUser(post.userId);
-          
-          // Get social account information if available
-          let socialAccount = null;
-          if (post.socialAccountId) {
-            const [account] = await db
-              .select()
-              .from(socialAccounts)
-              .where(eq(socialAccounts.id, post.socialAccountId))
-              .limit(1);
-            socialAccount = account || null;
-          }
-          
-          const webhookData = {
-            postId: post.id,
-            userId: post.userId,
-            userName: user?.fullName || user?.name || 'Unknown',
-            userEmail: user?.email,
-            postUrl: post.postUrl,
-            photoUrl: post.photoUrl,
-            platform: post.platform,
-            challengeId: post.challengeId,
-            challengeName: post.challengeName,
-            contentType: post.contentType,
-            status: post.status,
-            views: post.views,
-            engagements: post.engagements,
-            earnings: post.earnings,
-            points: post.points,
-            rewards: post.rewards,
-            submittedAt: post.createdAt,
-            customDescription: post.customDescription,
-            restaurantName: post.restaurantName,
-            socialAccount: socialAccount ? {
-              platform: socialAccount.platform,
-              username: socialAccount.username,
-              displayName: socialAccount.displayName,
-              profileUrl: socialAccount.profileUrl
-            } : null
-          };
-          
-          const response = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(webhookData)
-          });
-          
-          if (response.ok) {
-            console.log(`Webhook notification sent successfully for post ${post.id} to ${webhookUrl}`);
-          } else {
-            console.error(`Webhook failed with status ${response.status}:`, await response.text());
-          }
-        } else {
-          console.log('No webhook URL configured (KOL_WEBHOOK_URL not set)');
-        }
-      } catch (webhookError) {
-        // Don't fail the post creation if webhook fails
-        console.error('Failed to send webhook notification:', webhookError);
+      // Call webhook
+      const webhookUrl = 'https://n8n.hungryhub.com/webhook/campaign';
+      const webhookData = {
+        userId: postData.userId,
+        userName: user?.fullName || user?.name || 'Unknown',
+        userEmail: user?.email,
+        postUrl: postData.postUrl,
+        photoUrl: postData.photoUrl,
+        platform: postData.platform,
+        challengeId: postData.challengeId,
+        challengeName: postData.challengeName,
+        contentType: postData.contentType,
+        customDescription: postData.customDescription,
+        restaurantName: postData.restaurantName,
+        socialAccount: socialAccount ? {
+          platform: socialAccount.platform,
+          username: socialAccount.username,
+          displayName: socialAccount.displayName,
+          profileUrl: socialAccount.profileUrl
+        } : null
+      };
+      
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(webhookData)
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Webhook processing failed: ${response.status}`);
       }
       
-      res.status(201).json(post);
+      res.status(201).json({
+        message: "Post has been sent for review"
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         console.log("Validation errors:", error.errors);
         res.status(400).json({ message: "Invalid post data", errors: error.errors });
       } else {
         console.error("Post creation error:", error);
-        res.status(500).json({ message: "Failed to create post" });
+        res.status(500).json({ 
+          message: error instanceof Error ? error.message : "Failed to create post"
+        });
       }
     }
   });
