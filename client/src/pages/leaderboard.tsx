@@ -173,6 +173,50 @@ export default function Leaderboard() {
         </div>
       </div>
 
+      {/* Challenge Champions Banner */}
+      <div className="mb-8 bg-gradient-to-r from-orange-400 via-orange-500 to-red-500 rounded-2xl p-8 shadow-xl" data-testid="champions-banner">
+        <div className="text-center mb-6">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <Trophy className="h-8 w-8 text-white" />
+            <h2 className="text-3xl font-bold text-white">Challenge Champions!</h2>
+            <Trophy className="h-8 w-8 text-white" />
+          </div>
+          <p className="text-white/90 text-lg">Top 3 Posts Challenge Winners</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          {/* 1st Place - Winner */}
+          <div className="bg-white/95 backdrop-blur rounded-xl p-6 text-center transform hover:scale-105 transition-transform" data-testid="winner-card-1">
+            <div className="text-4xl mb-3">🥇</div>
+            <h3 className="text-xl font-bold text-gray-900 mb-2">RoadTrippers.asia</h3>
+            <div className="text-3xl font-bold text-orange-600 mb-1">496.9K views</div>
+            <p className="text-sm text-gray-600">Top 3 posts</p>
+          </div>
+
+          {/* 2nd Place - Runner Up */}
+          <div className="bg-white/90 backdrop-blur rounded-xl p-6 text-center transform hover:scale-105 transition-transform" data-testid="winner-card-2">
+            <div className="text-4xl mb-3">🥈</div>
+            <h3 className="text-xl font-bold text-gray-900 mb-2">Myfoodiegallerysg</h3>
+            <div className="text-3xl font-bold text-gray-600 mb-1">448.8K views</div>
+            <p className="text-sm text-gray-600">Top 3 videos</p>
+          </div>
+
+          {/* 3rd Place - Placeholder */}
+          <div className="bg-white/85 backdrop-blur rounded-xl p-6 text-center transform hover:scale-105 transition-transform" data-testid="winner-card-3">
+            <div className="text-4xl mb-3">🥉</div>
+            <h3 className="text-xl font-bold text-gray-900 mb-2">Coming Soon</h3>
+            <div className="text-2xl font-bold text-orange-400 mb-1">-</div>
+            <p className="text-sm text-gray-600">Keep creating!</p>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <p className="text-white text-lg font-medium">
+            Congratulations to <span className="font-bold">RoadTrippers.asia</span> for dominating with an outstanding 496.9K total views!
+          </p>
+          <p className="text-white/80 text-sm mt-2">🎉 Exceptional performance across all top 3 posts! 🎉</p>
+        </div>
+      </div>
 
       {/* Individual Leaderboard */}
       <div className="mb-12">
